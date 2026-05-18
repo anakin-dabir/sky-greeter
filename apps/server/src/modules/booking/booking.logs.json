@@ -1,0 +1,35 @@
+[
+  {
+    "merchant_id": "MLG9448K5PSWB",
+    "type": "payment.updated",
+    "event_id": "8e463787-afff-3eab-b592-5b79bf736a4a",
+    "created_at": "2025-11-18T02:07:22.335Z",
+    "data": {
+      "type": "payment",
+      "id": "TLZm5cgU5FKS4uNKkOkw2VqOHMMZY",
+      "object": {
+        "payment": {
+          "amount_money": { "amount": 110, "currency": "USD" },
+          "application_details": {
+            "application_id": "sandbox-sq0idb-lky4CaPAWmDnHY3YtYxINg",
+            "square_product": "ECOMMERCE_API"
+          },
+          "capabilities": ["EDIT_AMOUNT_UP", "EDIT_AMOUNT_DOWN", "EDIT_TIP_AMOUNT_UP", "EDIT_TIP_AMOUNT_DOWN"],
+          "created_at": "2025-11-18T02:07:20.688Z",
+          "external_details": { "source": "Developer Control Panel", "type": "CARD" },
+          "id": "TLZm5cgU5FKS4uNKkOkw2VqOHMMZY",
+          "location_id": "L945QTY55RWKA",
+          "note": "fuck",
+          "order_id": "A2r59gBMhz7OGGvbAS2ZqsTh6e4F",
+          "receipt_number": "TLZm",
+          "receipt_url": "https://squareupsandbox.com/receipt/preview/TLZm5cgU5FKS4uNKkOkw2VqOHMMZY",
+          "source_type": "EXTERNAL",
+          "status": "COMPLETED",
+          "total_money": { "amount": 110, "currency": "USD" },
+          "updated_at": "2025-11-18T02:07:20.788Z",
+          "version": 1
+        }
+      }
+    }
+  }
+]

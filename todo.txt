@@ -1,0 +1,50 @@
+User Dashboard Booking Flow: 
+Login + Registration with Google
+Forgot Password Flow 
+User Dashboard access point after logging in (For User) 
+How it works page missing 
+Airports finalized in booking flow
+Currently User can proceed with no passengers, implement validations
+Flight time shows up in single digit like "3:5" instead of "03:05" 
+If the user selects "Yes" for having a driver drop them off, we are supposed to ask for more details as per design 
+Age of primary passenger cannot be below 12 (currently user can select below that in the dropdown)
+
+Website: 
+Access Points for Admin Logins (in the footer)
+
+User Dashboard: 
+Live analytics + Recent activity not live
+Profile Picture not being uploaded/updated
+Notifications not functional
+Disable multi language till operational
+
+Admin Dashboard: 
+Responsiveness issue - Sidebar content overflowing vertically, implement scroll bar
+Live analytics + Recent activity not live
+Booking cancelation request not showing in admin
+Assign functionality not functional
+Edit booking modal - Changes not being saved
+Search by, part of the filter is missing
+Customer tab - Contact user button not functional
+Custom overview needs to be live
+Remove user and message user not functional
+Payment accept and reject not functional
+Admin profile not updating
+Add new user not functional
+Edit current user modal is empty
+Notifications - Set Preferences and Mark as read not functional
+We need the full address of the customers
+Disable multi language till operational
+
+Concierge Dashboard: 
+Analytics need to be live
+Assignments are not functional
+Payment request is not functional 
+We need SSN, Full Address and Front & back pictures of concierge's driver's license 
+Notifications need to be functional 
+Disable multi language till operational
+
+App: 
+Attach the app with the backend
+Complete Remaining Screens: Traveller preferences, Change password, Support, contact support, Terms and conditions
+Fix bugs and polishing

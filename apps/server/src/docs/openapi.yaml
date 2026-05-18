@@ -1,0 +1,660 @@
+openapi: 3.0.0
+info:
+  title: Worldwide Greeter API Documentation
+  version: 1.0.0
+  description: MERN Stack API Handover Documentation
+
+servers:
+  - url: https://api.worldwidegreeter.com 
+    description: Production Server
+    
+  - url: http://localhost:5000/api
+    description: Local Server
+  
+
+tags:
+  - name: System
+    description: Health & diagnostics
+
+  - name: Auth Web
+    description: Authentication & session management for web
+
+  - name: Auth App
+    description: Authentication & session management for app
+
+  - name: Booking
+    description: >
+      Booking lifecycle APIs: create booking (WEB/APP), list bookings (role-aware),
+      view booking details, check payment status, request cancellation, and rate concierge.
+
+  - name: Booking Admin
+    description: >
+      Admin-only booking operations (SUPER_ADMIN): approvals, rejection, concierge assignment,
+      dispatch list and dispatch-status updates, and managing cancellation requests.
+
+  - name: Booking Concierge
+    description: >
+      Concierge actions on assigned bookings (CONCIERGE): accept/reject/cancel assignments
+      and mark assignments as completed.
+
+  - name: Call
+    description: >
+      Twilio Programmable Voice: generate an access token for in-app calling and handle the
+      TwiML voice webhook that routes the call to the concierge's phone.
+
+  - name: Profile
+    description: >
+      Profile endpoints for updating the currently authenticated user's profile
+      (including optional profile image upload) and profile-related lookups.
+
+  - name: Profile Admin
+    description: >
+      Admin-only profile operations: list customer profiles (with analytics),
+      fetch a single user profile, fetch concierges available for assignment,
+      concierge profile/jobs/reviews/payments, and customer account management.
+
+  - name: Pricing
+    description: >
+      Public pricing endpoints: active policy, active pricing, and pricing/payout quotes.
+
+  - name: Pricing Admin
+    description: >
+      Admin pricing management: list/create/update/delete pricing configs and
+      partial updates to pricing policy sections.
+
+  - name: Payout
+    description: >
+      Concierge payout requests: create payout request and view payout request history
+      with cursor pagination.
+
+  - name: Payout Admin
+    description: >
+      Admin payout operations: view all payout requests and accept/reject pending requests.
+  
+  - name: Service
+    description: >
+      Service catalog utilities. Currently includes price calculation for a service
+      based on number of adults.
+
+  - name: Notification
+    description: >
+      User notifications: list notifications (cursor pagination + read/unread filters),
+      unread count, and mark read actions.
+
+  - name: Session
+    description: >
+      Session management endpoints: list active sessions for the authenticated user
+      and end all other active sessions (keep current session).
+
+  - name: Wallet
+    description: >
+      Concierge wallet APIs: fetch current wallet balance and summary stats
+      (total earnings, total withdrawals).
+
+  - name: Admin Users
+    description: >
+      SUPER_ADMIN user management: list internal users, create/update/delete internal users,
+      resend invitation links, and list concierges.
+
+  - name: Analytics
+    description: >
+      Analytics endpoints for dashboards: KPI cards, yearly charts, and leaderboards
+      (top airports + top services). Requires authentication.
+
+  - name: Concierge Applications
+    description: >
+      Public concierge application submission + SUPER_ADMIN review workflow
+      (list, approve, reject).
+
+  - name: Chat
+    description: >
+      Real-time messaging APIs: initialize conversations, fetch inbox/messages,
+      send messages, and mark conversations as read.
+      All endpoints require authentication.
+
+  - name: Partner Applications
+    description: >
+      Car Service Partner onboarding lifecycle: public application submission,
+      admin review (list/get/KPIs), approve/deny, and modification + resubmission flow.
+
+  - name: Jobs
+    description: >
+      Job postings management (admin) + public website jobs feed.
+      Admin endpoints create/update jobs and expose KPIs + applicant stats.
+      Public endpoints expose Active jobs only.
+
+  - name: Blog
+    description: >
+      Public website blog feed for recent posts, paginated post listing,
+      and individual blog post detail.
+
+  - name: Job Applications
+    description: >
+      Career job applications submitted from the website (multipart: resume + optional photo),
+      plus admin endpoints to list applications and update application status.
+
+  - name: Stripe
+    description: >
+      Stripe payment integration status (Super Admin only).
+
+  - name: Map
+    description: >
+      Route calculation utilities (Google Routes API v2).
+      Returns decoded polyline path + distance + duration for booking/concierge routing.
+
+
+
+
+
+paths:
+  /v1/ping:
+    $ref: ./apis/system.yaml#/ping
+
+  # =========================
+  # AUTH (WEB)
+  # =========================
+  /v1/auth/google:
+    $ref: ./apis/auth.yaml#/googleWeb
+
+  /v1/auth/user/login:
+    $ref: ./apis/auth.yaml#/userLoginWeb
+  /v1/auth/admin/login:
+    $ref: ./apis/auth.yaml#/adminLoginWeb
+  /v1/auth/concierge/login:
+    $ref: ./apis/auth.yaml#/conciergeLoginWeb
+
+  /v1/auth/user/register:
+    $ref: ./apis/auth.yaml#/userRegisterWeb
+
+  /v1/auth/user/verify-account/{token}:
+    $ref: ./apis/auth.yaml#/verifyAccount
+
+  /v1/auth/user/forgot-password:
+    $ref: ./apis/auth.yaml#/forgotPasswordWeb
+  /v1/auth/user/reset-password/verify/{token}:
+    $ref: ./apis/auth.yaml#/verifyResetPasswordTokenWeb
+  /v1/auth/user/reset-password:
+    $ref: ./apis/auth.yaml#/resetPasswordWeb
+
+  /v1/auth/change-password:
+    $ref: ./apis/auth.yaml#/changePasswordWeb
+
+  /v1/auth/session/user:
+    $ref: ./apis/auth.yaml#/meWeb
+  /v1/auth/session/refresh:
+    $ref: ./apis/auth.yaml#/refreshWeb
+  /v1/auth/session/logout:
+    $ref: ./apis/auth.yaml#/logoutWeb
+
+  # =========================
+  # AUTH (APP)
+  # =========================
+  /v1/auth/app/google:
+    $ref: ./apis/auth.yaml#/googleApp
+
+  /v1/auth/app/user/login:
+    $ref: ./apis/auth.yaml#/userLoginApp
+  /v1/auth/app/concierge/login:
+    $ref: ./apis/auth.yaml#/conciergeLoginApp
+
+  /v1/auth/app/register:
+    $ref: ./apis/auth.yaml#/userRegisterApp
+  /v1/auth/app/resend-otp:
+    $ref: ./apis/auth.yaml#/resendOtpApp
+  /v1/auth/app/verify-otp:
+    $ref: ./apis/auth.yaml#/verifyOtpApp
+
+  /v1/auth/app/forgot-password:
+    $ref: ./apis/auth.yaml#/forgotPasswordApp
+  /v1/auth/app/reset-password/verify-otp:
+    $ref: ./apis/auth.yaml#/verifyResetOtpApp
+  /v1/auth/app/reset-password:
+    $ref: ./apis/auth.yaml#/resetPasswordApp
+
+  /v1/auth/app/session/user:
+    $ref: ./apis/auth.yaml#/meApp
+  /v1/auth/app/session/refresh:
+    $ref: ./apis/auth.yaml#/refreshApp
+  /v1/auth/app/session/logout:
+    $ref: ./apis/auth.yaml#/logoutApp
+
+  /v1/auth/app/push-token:
+    $ref: ./apis/auth.yaml#/updatePushTokenApp
+
+  # =========================
+  # Booking
+  # =========================
+  /v1/booking:
+    $ref: ./apis/booking.yaml#/bookingRoot
+
+  /v1/booking/app:
+    $ref: ./apis/booking.yaml#/bookingCreateApp
+
+  /v1/booking/add-ons:
+    $ref: ./apis/booking.yaml#/bookingAddOns
+
+  /v1/booking/stats:
+    $ref: ./apis/booking.yaml#/bookingStats
+
+  /v1/booking/quote:
+    $ref: ./apis/booking.yaml#/bookingQuote
+
+  /v1/booking/{id}:
+    $ref: ./apis/booking.yaml#/bookingById
+
+  /v1/booking/status/{id}:
+    $ref: ./apis/booking.yaml#/bookingStatus
+
+  /v1/booking/dashboard:
+    $ref: ./apis/booking.yaml#/customerDashboardBookings
+
+  /v1/booking/dashboard/{id}:
+    $ref: ./apis/booking.yaml#/customerDashboardBookingById
+
+  /v1/booking/{id}/tracking:
+    $ref: ./apis/booking.yaml#/bookingTracking
+
+  /v1/booking/flight-webhook:
+    $ref: ./apis/booking.yaml#/flightWebhook
+
+  /v1/booking/{id}/flight-status:
+    $ref: ./apis/booking.yaml#/flightStatus
+
+  /v1/booking/stripe-webhook:
+    $ref: ./apis/booking.yaml#/stripeWebhook
+
+  /v1/booking/{id}/modify:
+    $ref: ./apis/booking.yaml#/modifyBooking
+
+  /v1/booking/{id}/cancellation/request:
+    $ref: ./apis/booking.yaml#/cancellationRequest
+
+  /v1/booking/{id}/rate:
+    $ref: ./apis/booking.yaml#/rateConcierge
+
+  /v1/booking/{id}/rate-client:
+    $ref: ./apis/booking.yaml#/rateClient
+
+  /v1/booking/recentActivity:
+    $ref: ./apis/booking.yaml#/recentActivity
+
+  /v1/booking/admin/payment-transactions:
+    $ref: ./apis/booking.yaml#/adminPaymentTransactions
+
+  /v1/booking/admin/revenue-stats:
+    $ref: ./apis/booking.yaml#/adminRevenueStats
+
+  /v1/booking/{id}/admin-details:
+    $ref: ./apis/booking.yaml#/adminBookingDetails
+
+  /v1/booking/pending-approvals:
+    $ref: ./apis/booking.yaml#/pendingApprovals
+
+  /v1/booking/{id}/approve:
+    $ref: ./apis/booking.yaml#/approveBooking
+
+  /v1/booking/{id}/reject:
+    $ref: ./apis/booking.yaml#/rejectBooking
+
+  /v1/booking/{id}/assign:
+    $ref: ./apis/booking.yaml#/assignBooking
+
+  /v1/booking/{id}/reassign:
+    $ref: ./apis/booking.yaml#/reassignBooking
+
+  /v1/booking/{id}/update:
+    $ref: ./apis/booking.yaml#/updateBookingDetails
+
+  /v1/booking/{id}/status:
+    $ref: ./apis/booking.yaml#/updateBookingStatus
+
+  /v1/booking/{id}/payment-status:
+    $ref: ./apis/booking.yaml#/updateBookingPaymentStatus
+
+  /v1/booking/dispatch:
+    $ref: ./apis/booking.yaml#/dispatchList
+
+  /v1/booking/{id}/dispatch-status:
+    $ref: ./apis/booking.yaml#/dispatchStatus
+
+  /v1/booking/cancellation-requests:
+    $ref: ./apis/booking.yaml#/cancellationRequests
+
+  /v1/booking/{id}/cancellation/accept:
+    $ref: ./apis/booking.yaml#/cancellationAccept
+
+  /v1/booking/{id}/cancellation/reject:
+    $ref: ./apis/booking.yaml#/cancellationReject
+
+  /v1/booking/concierge-stats:
+    $ref: ./apis/booking.yaml#/conciergeStats
+
+  /v1/booking/concierge/assignments:
+    $ref: ./apis/booking.yaml#/conciergeAssignments
+
+  /v1/booking/concierge/assignments/{id}:
+    $ref: ./apis/booking.yaml#/conciergeAssignmentById
+
+  /v1/booking/concierge/assignments/{id}/tracking:
+    $ref: ./apis/booking.yaml#/conciergeAssignmentTracking
+
+  /v1/booking/{id}/tracking/location:
+    $ref: ./apis/booking.yaml#/updateConciergeLocation
+
+  /v1/booking/{id}/assignment/status:
+    $ref: ./apis/booking.yaml#/conciergeAssignmentStatus
+
+  /v1/booking/{id}/assignment/accept:
+    $ref: ./apis/booking.yaml#/assignmentAccept
+
+  /v1/booking/{id}/assignment/reject:
+    $ref: ./apis/booking.yaml#/assignmentReject
+
+  /v1/booking/{id}/assignment/start:
+    $ref: ./apis/booking.yaml#/assignmentStart
+
+  /v1/blog/posts:
+    $ref: ./apis/blog.yaml#/blogPublicList
+
+  /v1/blog/posts/recent:
+    $ref: ./apis/blog.yaml#/blogRecentList
+
+  /v1/blog/posts/{slug}:
+    $ref: ./apis/blog.yaml#/blogPublicGet
+
+  /v1/booking/{id}/assignment/cancel:
+    $ref: ./apis/booking.yaml#/assignmentCancel
+
+  /v1/booking/{id}/assignment/flag:
+    $ref: ./apis/booking.yaml#/assignmentFlag
+
+
+  /v1/profile:
+    $ref: ./apis/profile.yaml#/profileRoot
+
+  /v1/profile/verification:
+    $ref: ./apis/profile.yaml#/profileVerification
+
+  /v1/profile/customers:
+    $ref: ./apis/profile.yaml#/profileRoot
+
+  /v1/profile/{id}:
+    $ref: ./apis/profile.yaml#/profileById
+
+  /v1/profile/getConciergesToAssign:
+    $ref: ./apis/profile.yaml#/getConciergesToAssign
+
+  /v1/profile/concierges/{id}:
+    $ref: ./apis/profile.yaml#/conciergeProfile
+
+  /v1/profile/concierges/{id}/jobs:
+    $ref: ./apis/profile.yaml#/conciergeJobs
+
+  /v1/profile/concierges/{id}/reviews:
+    $ref: ./apis/profile.yaml#/conciergeReviews
+
+  /v1/profile/concierges/{id}/payments:
+    $ref: ./apis/profile.yaml#/conciergePayments
+
+  /v1/profile/customers/{id}/bookings:
+    $ref: ./apis/profile.yaml#/customerBookingHistory
+
+  /v1/profile/customers/{id}/bookings/last:
+    $ref: ./apis/profile.yaml#/customerLastBooking
+
+  /v1/profile/customers/{id}/kyc:
+    $ref: ./apis/profile.yaml#/customerKyc
+
+  /v1/profile/customers/{id}/flag:
+    $ref: ./apis/profile.yaml#/customerFlag
+
+  /v1/profile/customers/{id}/suspend:
+    $ref: ./apis/profile.yaml#/customerSuspend
+
+  /v1/profile/customers/{id}/remove:
+    $ref: ./apis/profile.yaml#/customerRemove
+
+  /v1/payout/requests:
+    $ref: ./apis/payout.yaml#/payoutRequests
+
+  /v1/payout/request:
+    $ref: ./apis/payout.yaml#/payoutRequestCreate
+
+  /v1/payout/{id}/reject:
+    $ref: ./apis/payout.yaml#/payoutReject
+
+  /v1/payout/{id}/accept:
+    $ref: ./apis/payout.yaml#/payoutAccept
+
+  /v1/service/getPrice/{serviceType}/{noOfAdults}:
+    $ref: ./apis/service.yaml#/serviceGetPrice
+
+  /v1/notification:
+    $ref: ./apis/notification.yaml#/notificationList
+
+  /v1/notification/unread-count:
+    $ref: ./apis/notification.yaml#/notificationUnreadCount
+
+  /v1/notification/{id}/read:
+    $ref: ./apis/notification.yaml#/notificationMarkOneRead
+
+  /v1/notification/read-all:
+    $ref: ./apis/notification.yaml#/notificationMarkAllRead
+
+  /v1/sessions:
+    $ref: ./apis/session.yaml#/sessionList
+
+  /v1/sessions/end-all:
+    $ref: ./apis/session.yaml#/sessionEndAll
+
+  /v1/wallet:
+    $ref: ./apis/wallet.yaml#/walletGet
+
+  /v1/admin/users:
+    $ref: ./apis/admin-users.yaml#/adminUsersList
+  /v1/admin/users/{id}/resend-invite:
+    $ref: ./apis/admin-users.yaml#/adminUsersResendInvite
+  /v1/admin/users/{id}:
+    $ref: ./apis/admin-users.yaml#/adminUsersUpdateOrDelete  
+  /v1/admin/users/concierges:
+    $ref: ./apis/admin-users.yaml#/adminUsersConcierges
+
+  /v1/analytics/kpis:
+    $ref: ./apis/analytics.yaml#/analyticsKpis
+
+  /v1/analytics/charts:
+    $ref: ./apis/analytics.yaml#/analyticsCharts
+
+  /v1/analytics/leaderboard:
+    $ref: ./apis/analytics.yaml#/analyticsLeaderboard
+
+  /v1/concierge-applications/apply:
+    $ref: ./apis/concierge-applications.yaml#/conciergeApply
+
+  /v1/concierge-applications:
+    $ref: ./apis/concierge-applications.yaml#/conciergeApplicationsList
+
+  /v1/concierge-applications/{id}/approve:
+    $ref: ./apis/concierge-applications.yaml#/conciergeApplicationApprove
+
+  /v1/concierge-applications/{id}/reject:
+    $ref: ./apis/concierge-applications.yaml#/conciergeApplicationReject
+
+  /v1/chat/support:
+    $ref: ./apis/chat.yaml#/chatSupport
+
+  /v1/chat/init:
+    $ref: ./apis/chat.yaml#/chatInit
+
+  /v1/chat/conversation/{id}:
+    $ref: ./apis/chat.yaml#/chatGetConversationById
+
+  /v1/chat/messages:
+    $ref: ./apis/chat.yaml#/chatGetMessages
+
+  /v1/chat/inbox:
+    $ref: ./apis/chat.yaml#/chatGetInbox
+
+  /v1/chat/message:
+    $ref: ./apis/chat.yaml#/chatSendMessage
+
+  /v1/chat/message/read:
+    $ref: ./apis/chat.yaml#/chatMarkRead
+
+  
+  /v1/partner-applications:
+    $ref: ./apis/partner-applications.yaml#/partnerApplicationCreateOrList  
+
+  /v1/partner-applications/edit:
+    $ref: ./apis/partner-applications.yaml#/partnerApplicationEditTokenGet
+
+  /v1/partner-applications/{id}/resubmit:
+    $ref: ./apis/partner-applications.yaml#/partnerApplicationResubmit
+
+  /v1/partner-applications/kpis:
+    $ref: ./apis/partner-applications.yaml#/partnerApplicationKpis
+
+  /v1/partner-applications/{id}:
+    $ref: ./apis/partner-applications.yaml#/partnerApplicationGetById
+
+  /v1/partner-applications/{id}/approve:
+    $ref: ./apis/partner-applications.yaml#/partnerApplicationApprove
+
+  /v1/partner-applications/{id}/deny:
+    $ref: ./apis/partner-applications.yaml#/partnerApplicationDeny
+
+  /v1/partner-applications/{id}/request-modification:
+    $ref: ./apis/partner-applications.yaml#/partnerApplicationRequestModification
+
+  /v1/jobs/public:
+    $ref: ./apis/jobs.yaml#/jobsPublicList
+
+  /v1/jobs/public/{jobCode}:
+    $ref: ./apis/jobs.yaml#/jobsPublicGet
+
+  /v1/jobs/kpis:
+    $ref: ./apis/jobs.yaml#/jobsAdminKpis
+
+  /v1/jobs:
+    $ref: ./apis/jobs.yaml#/jobsAdminCreateOrList  
+
+  /v1/jobs/{jobCode}:
+    $ref: ./apis/jobs.yaml#/jobsAdminGetOrUpdate   
+
+  /v1/jobs/{jobCode}/status:
+    $ref: ./apis/jobs.yaml#/jobsAdminUpdateStatus
+
+  /v1/job-applications:
+    $ref: ./apis/job-applications.yaml#/jobApplicationCreateOrList
+
+  /v1/job-applications/{id}/status:
+    $ref: ./apis/job-applications.yaml#/jobApplicationUpdateStatus
+
+  /v1/stripe/status:
+    get:
+      tags: [Stripe]
+      summary: Check Stripe configuration status
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Stripe config status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string }
+                  message: { type: string }
+                  data: { type: object }
+
+  # =========================
+  # Pricing
+  # =========================
+  /v1/pricing/calculator/policy:
+    $ref: ./apis/pricing.yaml#/pricingCalculatorPolicy
+
+  /v1/pricing/calculator/quote:
+    $ref: ./apis/pricing.yaml#/pricingCalculatorQuote
+
+  /v1/pricing/calculator/payout:
+    $ref: ./apis/pricing.yaml#/pricingCalculatorPayout
+
+  /v1/pricing/calculator/policy/{section}:
+    $ref: ./apis/pricing.yaml#/pricingPolicySection
+
+  /v1/pricing:
+    $ref: ./apis/pricing.yaml#/pricingRoot
+
+  /v1/pricing/active:
+    $ref: ./apis/pricing.yaml#/pricingActive
+
+  /v1/pricing/{id}:
+    $ref: ./apis/pricing.yaml#/pricingById
+
+  /v1/map/calculate-route:
+    $ref: ./apis/map.yaml#/mapCalculateRoute
+
+  /v1/call/token:
+    $ref: ./apis/call.yaml#/callToken
+
+  /v1/call/voice:
+    $ref: ./apis/call.yaml#/callVoiceWebhook
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: >
+        accessToken: Main access token. Provide the JWT in the 'Authorization' header 
+        using the format: 'Bearer <token>'. This token is used for 
+        role-based access control (RBAC).
+
+    cookieRefresh:
+      type: apiKey
+      in: cookie
+      name: refreshToken
+      description: >
+        refreshToken: Used to rotate access tokens when they expire. This is an 
+        HttpOnly cookie and is automatically handled by the 
+        /auth/refresh endpoint.
+
+  schemas: 
+    User:
+      $ref: ./schemas/models.yaml#/User
+    Booking:
+      $ref: ./schemas/models.yaml#/Booking
+    Service:
+      $ref: ./schemas/models.yaml#/Service
+    Wallet:
+      $ref: ./schemas/models.yaml#/Wallet
+    Transaction:
+      $ref: ./schemas/models.yaml#/Transaction
+    Payout:
+      $ref: ./schemas/models.yaml#/Payout
+    Chat:
+      $ref: ./schemas/models.yaml#/Chat
+    Message:
+      $ref: ./schemas/models.yaml#/Message
+    Notification:
+      $ref: ./schemas/models.yaml#/Notification
+    Log:
+      $ref: ./schemas/models.yaml#/Log
+    Analytics:
+      $ref: ./schemas/models.yaml#/Analytics
+    Session:
+      $ref: ./schemas/models.yaml#/Session
+    ConciergeApplication:
+      $ref: ./schemas/models.yaml#/ConciergeApplication
+    JobApplication:
+      $ref: ./schemas/models.yaml#/JobApplication
+    PartnerApplication:
+      $ref: ./schemas/models.yaml#/PartnerApplication
+    BlogPost:
+      $ref: ./schemas/models.yaml#/BlogPost
+    MongoId:
+      $ref: ./schemas/models.yaml#/MongoId
+    DateTime:
+      $ref: ./schemas/models.yaml#/DateTime

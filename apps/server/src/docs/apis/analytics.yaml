@@ -1,0 +1,81 @@
+analyticsKpis:
+  get:
+    tags: [Analytics]
+    summary: Dashboard KPI cards
+    description: >
+      Returns KPI cards for the current user based on role:
+      - Admin roles: platform totals (bookings, revenue, GMV, avg commission) with trends (vs last month).
+      - Customer: user totals (trips, spent, avg trip cost, avg rating).
+      - Concierge: concierge totals (completed jobs, earnings, avg earn/job, avg rating) with trends.
+    security:
+      - bearerAuth: []
+    responses:
+      "200":
+        description: KPI cards
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/AnalyticsKpisResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+analyticsCharts:
+  get:
+    tags: [Analytics]
+    summary: Yearly charts data (12 months)
+    description: >
+      Returns a 12-point dataset (Jan-Dec) for the requested year (or current year).
+      Fields depend on role:
+      - Admin: count, revenue, gmv, avgValue (= revenue/count)
+      - Customer: count, spent, avgValue (= spent/count)
+      - Concierge: count, earnings, avgValue (= earnings/count)
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: year
+        in: query
+        required: false
+        description: Year for the chart dataset (defaults to current year).
+        schema:
+          type: integer
+          minimum: 2000
+          maximum: 2100
+        example: 2026
+    responses:
+      "200":
+        description: Chart dataset
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/AnalyticsChartsResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+analyticsLeaderboard:
+  get:
+    tags: [Analytics]
+    summary: Leaderboards (top airports + top services)
+    description: >
+      Returns top 5 airports and top 5 services (by booking count, TOTAL period).
+      Airports include a `value` field which may represent revenue or GMV (depending on stored stats).
+      Services include `percentage` share of total top-service count.
+    security:
+      - bearerAuth: []
+    responses:
+      "200":
+        description: Leaderboards
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/AnalyticsLeaderboardsResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }

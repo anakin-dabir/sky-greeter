@@ -1,0 +1,245 @@
+partnerApplicationCreateOrList:
+  post:
+    tags: [Partner Applications]
+    summary: Submit partner application (public)
+    description: >
+      Public partner application submission. Supports optional company logo upload (multipart/form-data).
+      Body can be nested or flattened; backend unflattens it before saving.
+    requestBody:
+      required: true
+      content:
+        multipart/form-data:
+          schema:
+            $ref: ../schemas/schemas.yaml#/PartnerApplicationCreateMultipart
+    responses:
+      "201":
+        description: Application submitted
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/PartnerApplicationCreateResponse
+  get:
+    tags: [Partner Applications]
+    summary: List applications (admin)
+    description: >
+      Lists applications sorted by newest first. Supports filtering by status and search by company/owner name.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN, ADMIN_MANAGER]
+    parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Application status filter or "all".
+          enum: [all, pending, approved, modification, denied]
+        example: "pending"
+      - name: search
+        in: query
+        required: false
+        schema: { type: string }
+        example: "Rocky"
+    responses:
+      "200":
+        description: List returned
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/PartnerApplicationListResponse
+
+
+partnerApplicationEditTokenGet:
+  get:
+    tags: [Partner Applications]
+    summary: Get application by edit token (public)
+    description: >
+      Used by the emailed modification link. Returns the application if token is valid,
+      not used, not expired, and application is in MODIFICATION state.
+    parameters:
+      - name: token
+        in: query
+        required: true
+        schema: { type: string }
+        example: "f2a2c0f7d0f14b0db2d6f40c5d1f6a3d6d9c9a2b9d3e4c5f6a7b8c9d0e1f2a3b"
+    responses:
+      "200":
+        description: Application returned
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/PartnerApplicationPublicGetResponse
+      "400":
+        description: Invalid/expired token
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+partnerApplicationResubmit:
+  post:
+    tags: [Partner Applications]
+    summary: Resubmit after modification request (public)
+    description: >
+      Creates a NEW application document from a MODIFICATION state application.
+      Requires `token` and supports optional logo upload (multipart/form-data).
+      Original application's edit token is invalidated (used=true).
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: "^[a-fA-F0-9]{24}$"
+        example: "65b3a2d3f1c2a9e4b7c1d0aa"
+    requestBody:
+      required: true
+      content:
+        multipart/form-data:
+          schema:
+            $ref: ../schemas/schemas.yaml#/PartnerApplicationResubmitMultipart
+    responses:
+      "200":
+        description: Resubmitted (new application created)
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/PartnerApplicationAdminGetResponse
+
+partnerApplicationKpis:
+  get:
+    tags: [Partner Applications]
+    summary: KPIs (admin)
+    description: >
+      Counts by status: approved, pending, modification, denied.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN, ADMIN_MANAGER]
+    responses:
+      "200":
+        description: KPI counts
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/PartnerApplicationKpisResponse
+
+partnerApplicationGetById:
+  get:
+    tags: [Partner Applications]
+    summary: Get application by id (admin)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN, ADMIN_MANAGER]
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: "^[a-fA-F0-9]{24}$"
+        example: "65b3a2d3f1c2a9e4b7c1d0aa"
+    responses:
+      "200":
+        description: Application returned
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/PartnerApplicationAdminGetResponse
+      "404":
+        description: Not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+partnerApplicationApprove:
+  post:
+    tags: [Partner Applications]
+    summary: Approve (admin)
+    description: >
+      Status transition: pending -> approved. Writes decision metadata, audit log, and sends approval email.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN, ADMIN_MANAGER]
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: "^[a-fA-F0-9]{24}$"
+        example: "65b3a2d3f1c2a9e4b7c1d0aa"
+    responses:
+      "200":
+        description: Approved
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/PartnerApplicationAdminGetResponse
+      "400":
+        description: Invalid transition / not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+partnerApplicationDeny:
+  post:
+    tags: [Partner Applications]
+    summary: Deny (admin)
+    description: >
+      Status transition: pending -> denied. Stores denial reason, writes audit log, and sends denial email.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN, ADMIN_MANAGER]
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: "^[a-fA-F0-9]{24}$"
+        example: "65b3a2d3f1c2a9e4b7c1d0aa"
+    requestBody:
+      required: false
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/PartnerApplicationDenyRequest
+    responses:
+      "200":
+        description: Denied
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/PartnerApplicationAdminGetResponse
+
+partnerApplicationRequestModification:
+  post:
+    tags: [Partner Applications]
+    summary: Request modification (admin)
+    description: >
+      Moves pending -> modification, generates an edit token (valid 7 days),
+      writes audit log, and emails the edit link to the company email.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN, ADMIN_MANAGER]
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: "^[a-fA-F0-9]{24}$"
+        example: "65b3a2d3f1c2a9e4b7c1d0aa"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/PartnerApplicationModificationRequest
+    responses:
+      "200":
+        description: Modification requested
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/PartnerApplicationAdminGetResponse
+

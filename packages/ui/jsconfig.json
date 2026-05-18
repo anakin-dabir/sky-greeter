@@ -1,0 +1,6 @@
+{
+  "compilerOptions": {
+    "jsx": "react-jsx"
+  },
+  "include": ["src", "../config", "../../apps/server/src/utils/uploadToR2.js"]
+}

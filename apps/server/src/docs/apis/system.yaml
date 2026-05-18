@@ -1,0 +1,11 @@
+ping:
+  get:
+    tags: [System]
+    summary: Health check
+    responses:
+      "200":
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/PingResponse

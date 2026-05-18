@@ -1,0 +1,588 @@
+# =========================
+# AUTH (WEB)
+# =========================
+
+googleWeb:
+  post:
+    tags: [Auth Web]
+    summary: Google login (WEB)
+    description: >
+      Logs in customer via Google OAuth and sets httpOnly cookies (accessToken + refreshToken).
+      Response is { message, data: user } (no "status" field).
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/OAuthRequest
+          example:
+            accessToken: "ya29.a0AWY..."
+    responses:
+      "200":
+        description: Logged in (cookies set)
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/WebLoginResponse
+      "403":
+        description: Google OAuth verification failed
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericErrorResponse
+
+userLoginWeb:
+  post:
+    tags: [Auth Web]
+    summary: Customer login (WEB)
+    description: >
+      Sets auth cookies and returns { message, data: user }.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/LoginRequest
+    responses:
+      "200":
+        description: Logged in (cookies set)
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/WebLoginResponse
+      "404":
+        description: Invalid email/password or unauthorized role
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericErrorResponse
+
+adminLoginWeb:
+  post:
+    tags: [Auth Web]
+    summary: Admin login (WEB)
+    description: >
+      Sets auth cookies and returns { message, data: user }.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/LoginRequest
+    responses:
+      "200":
+        description: Logged in (cookies set)
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/WebLoginResponse
+      "404":
+        description: Invalid email/password or unauthorized role
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericErrorResponse
+
+conciergeLoginWeb:
+  post:
+    tags: [Auth Web]
+    summary: Concierge login (WEB)
+    description: >
+      Sets auth cookies and returns { message, data: user }.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/LoginRequest
+    responses:
+      "200":
+        description: Logged in (cookies set)
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/WebLoginResponse
+      "404":
+        description: Invalid email/password or unauthorized role
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericErrorResponse
+
+userRegisterWeb:
+  post:
+    tags: [Auth Web]
+    summary: Customer register (WEB)
+    description: >
+      Creates/updates unverified user and sends verification link (email).
+      Returns sendResponse(200, responseMessage) => { status, message }.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/RegisterRequest
+    responses:
+      "200":
+        description: Created / verification sent
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericSuccessResponse
+      "409":
+        description: User already exists and verified
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericErrorResponse
+
+verifyAccount:
+  get:
+    tags: [Auth Web]
+    summary: Verify account (WEB link)
+    parameters:
+      - in: path
+        name: token
+        required: true
+        schema: { type: string }
+        description: Verification token from email link.
+    responses:
+      "200":
+        description: Verified successfully
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericSuccessResponse
+      "400":
+        description: Token invalid/expired/used
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericErrorResponse
+
+forgotPasswordWeb:
+  post:
+    tags: [Auth Web]
+    summary: Forgot password (WEB)
+    description: >
+      Always returns 200 with cooldown + resendAttemptsLeft (even if email not found).
+      Sends reset link for WEB, OTP flow for APP.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/EmailOnlyRequest
+    responses:
+      "200":
+        description: Email sent if account exists
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/ForgotPasswordResponse
+
+verifyResetPasswordTokenWeb:
+  get:
+    tags: [Auth Web]
+    summary: Verify reset token (WEB)
+    parameters:
+      - in: path
+        name: token
+        required: true
+        schema: { type: string }
+        description: Reset token from email link.
+    responses:
+      "200":
+        description: Token valid
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/VerifyTokenResponse
+      "400":
+        description: Invalid/expired token
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericErrorResponse
+
+resetPasswordWeb:
+  post:
+    tags: [Auth Web]
+    summary: Reset password (WEB)
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/ResetPasswordRequest
+    responses:
+      "200":
+        description: Password reset
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericSuccessResponse
+      "400":
+        description: Invalid/expired/used token
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericErrorResponse
+
+changePasswordWeb:
+  patch:
+    tags: [Auth Web]
+    summary: Change password (WEB)
+    security:
+      - bearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/ChangePasswordRequest
+    responses:
+      "200":
+        description: Password updated
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericSuccessResponse
+      "401":
+        description: Missing/expired access token
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericErrorResponse
+
+meWeb:
+  get:
+    tags: [Auth Web]
+    summary: Current session user (WEB)
+    security:
+      - bearerAuth: []
+      - cookieRefresh: []
+    responses:
+      "200":
+        description: Current user (sendResponse with data = user)
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/AppAuthMeResponse
+      "401":
+        description: Access token missing/expired
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericErrorResponse
+      "403":
+        description: Session expired
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericErrorResponse
+
+refreshWeb:
+  post:
+    tags: [Auth Web]
+    summary: Refresh session (WEB)
+    description: Uses refreshToken cookie; sets new accessToken cookie.
+    security:
+      - bearerAuth: []
+      - cookieRefresh: []
+    responses:
+      "200":
+        description: Refreshed
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string, example: success }
+      "403":
+        description: Session expired (cookies cleared)
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericErrorResponse
+
+logoutWeb:
+  post:
+    tags: [Auth Web]
+    summary: Logout (WEB)
+    security:
+      - bearerAuth: []
+      - cookieRefresh: []
+    description: Clears cookies and invalidates session.
+    responses:
+      "200":
+        description: Logged out
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericSuccessResponse
+
+# =========================
+# AUTH (APP)
+# =========================
+
+googleApp:
+  post:
+    tags: [Auth App]
+    summary: Google login (APP)
+    description: >
+      Returns { status, message, data: { user, accessToken, refreshToken } }.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/OAuthRequest
+    responses:
+      "200":
+        description: Logged in
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/AppAuthResponse
+
+userLoginApp:
+  post:
+    tags: [Auth App]
+    summary: Customer login (APP)
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/LoginRequest
+    responses:
+      "200":
+        description: Logged in
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/AppAuthResponse
+
+conciergeLoginApp:
+  post:
+    tags: [Auth App]
+    summary: Concierge login (APP)
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/LoginRequest
+    responses:
+      "200":
+        description: Logged in
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/AppAuthResponse
+
+userRegisterApp:
+  post:
+    tags: [Auth App]
+    summary: Register (APP)
+    description: Sends OTP email, returns { status, message }.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/RegisterRequest
+    responses:
+      "200":
+        description: Verification code sent
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericSuccessResponse
+
+resendOtpApp:
+  post:
+    tags: [Auth App]
+    summary: Resend OTP (APP)
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/ResendOtpRequest
+    responses:
+      "200":
+        description: OTP resent (rate limited)
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericSuccessResponse
+
+verifyOtpApp:
+  post:
+    tags: [Auth App]
+    summary: Verify OTP (APP)
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/VerifyOtpRequest
+    responses:
+      "200":
+        description: Verified + tokens
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/AppAuthResponse
+
+forgotPasswordApp:
+  post:
+    tags: [Auth App]
+    summary: Forgot password (APP)
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/EmailOnlyRequest
+    responses:
+      "200":
+        description: OTP sent if account exists
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/ForgotPasswordResponse
+
+verifyResetOtpApp:
+  post:
+    tags: [Auth App]
+    summary: Verify reset OTP (APP)
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/VerifyResetOtpRequest
+    responses:
+      "200":
+        description: Returns email + reset token
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/VerifyTokenResponse
+
+resetPasswordApp:
+  post:
+    tags: [Auth App]
+    summary: Reset password (APP)
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/ResetPasswordRequest
+    responses:
+      "200":
+        description: Password reset
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericSuccessResponse
+
+meApp:
+  get:
+    tags: [Auth App]
+    summary: Current session user (APP)
+    security:
+      - bearerAuth: []
+      - cookieRefresh: []
+    responses:
+      "200":
+        description: Current user (sendResponse with data = user)
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/AppAuthMeResponse
+      "401":
+        description: Missing/expired token
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericErrorResponse
+
+refreshApp:
+  post:
+    tags: [Auth App]
+    summary: Refresh (APP)
+    security:
+      - bearerAuth: []
+      - cookieRefresh: []
+    description: Returns a new accessToken using refreshToken (sent by client).
+    requestBody:
+      required: false
+      content:
+        application/json:
+          schema:
+            type: object
+            description: Optional; refreshToken may be provided via cookie/header/body depending on client.
+            properties:
+              refreshToken: { type: string }
+    responses:
+      "200":
+        description: New access token
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/AppAccessTokenResponse
+      "403":
+        description: Session expired
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericErrorResponse
+
+logoutApp:
+  post:
+    tags: [Auth App]
+    summary: Logout (APP)
+    security:
+      - bearerAuth: []
+      - cookieRefresh: []
+    description: Invalidates session; optionally removes push token using deviceId.
+    requestBody:
+      required: false
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              deviceId: { type: string }
+    responses:
+      "200":
+        description: Logged out
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericSuccessResponse
+
+updatePushTokenApp:
+  post:
+    tags: [Auth App]
+    summary: Update push token (APP)
+    security:
+      - bearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/UpdatePushTokenRequest
+    responses:
+      "200":
+        description: Updated
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/GenericSuccessResponse

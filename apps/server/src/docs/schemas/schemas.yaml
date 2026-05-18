@@ -1,0 +1,2586 @@
+OAuthRequest:
+  type: object
+  description: Google OAuth payload used by /auth/google endpoints.
+  properties:
+    accessToken:
+      type: string
+      description: Google access token OR Google ID token (both supported).
+      example: "ya29.a0AWY..."
+  required: [accessToken]
+
+LoginRequest:
+  type: object
+  description: Email/password login payload.
+  properties:
+    email:
+      type: string
+      format: email
+      example: "user@example.com"
+    password:
+      type: string
+      example: "P@ssw0rd123!"
+  required: [email, password]
+
+RegisterRequest:
+  type: object
+  description: >
+    Customer/concierge registration payload. Some fields become required depending on role (e.g., SSN/city for concierge).
+  properties:
+    firstName: { type: string, example: "John" }
+    lastName: { type: string, nullable: true, example: "Doe" }
+    email: { type: string, format: email, example: "john@example.com" }
+    phoneNo: { type: string, example: "+1 555 123 4567" }
+    password: { type: string, example: "P@ssw0rd123!" }
+    role:
+      type: string
+      description: Optional; defaults to CUSTOMER if not provided.
+      example: "CUSTOMER"
+    ssn:
+      type: string
+      nullable: true
+      description: Required if role=CONCIERGE (format XXX-XX-XXXX).
+      example: "123-45-6789"
+    city: { type: string, nullable: true, example: "New York" }
+    country: { type: string, nullable: true, example: "USA" }
+    address: { type: string, nullable: true, example: "123 Main St" }
+  required: [firstName, email, phoneNo, password]
+
+EmailOnlyRequest:
+  type: object
+  description: Payload containing only an email address.
+  properties:
+    email: { type: string, format: email, example: "user@example.com" }
+  required: [email]
+
+ResetPasswordRequest:
+  type: object
+  description: Reset password using a previously issued reset token.
+  properties:
+    token: { type: string, description: Reset token, example: "eyJhbGciOi..." }
+    password: { type: string, example: "NewP@ssw0rd123!" }
+  required: [token, password]
+
+ChangePasswordRequest:
+  type: object
+  description: Change password for an authenticated user.
+  properties:
+    password: { type: string, description: Current password }
+    newPassword: { type: string, description: New password }
+  required: [password, newPassword]
+
+ResendOtpRequest:
+  type: object
+  description: Resend verification OTP to email (APP flow).
+  properties:
+    email: { type: string, format: email }
+  required: [email]
+
+VerifyOtpRequest:
+  type: object
+  description: Verify account OTP (APP flow).
+  properties:
+    email: { type: string, format: email }
+    otp: { type: string, description: 6-digit code, example: "123456" }
+  required: [email, otp]
+
+VerifyResetOtpRequest:
+  type: object
+  description: Verify reset-password OTP (APP flow).
+  properties:
+    email: { type: string, format: email }
+    otp: { type: string, description: 6-digit code, example: "123456" }
+  required: [email, otp]
+
+UpdatePushTokenRequest:
+  type: object
+  description: Mobile push token subscription payload.
+  properties:
+    deviceId: { type: string, example: "device-123" }
+    token: { type: string, description: FCM token, example: "fcm_abc..." }
+    platform:
+      type: string
+      enum: [android, ios]
+      example: "android"
+    voipToken:
+      type: string
+      nullable: true
+      example: "voip_abc..."
+  required: [deviceId, token, platform]
+
+# -------------------------
+# Responses
+# -------------------------
+
+WebLoginResponse:
+  type: object
+  description: WEB login response (cookies are set server-side).
+  properties:
+    message: { type: string, example: "User logged in successfully" }
+    data:
+      $ref: "./models.yaml#/User"
+  required: [message, data]
+
+GenericSuccessResponse:
+  type: object
+  properties:
+    status: { type: string, example: success }
+    message: { type: string, nullable: true, example: "OK" }
+    data: { nullable: true }
+  required: [status]
+
+GenericErrorResponse:
+  type: object
+  properties:
+    status: { type: string, example: error }
+    message: { type: string, example: "Something went wrong" }
+    errors:
+      type: array
+      nullable: true
+      items:
+        type: object
+        properties:
+          field: { type: string, example: "email" }
+          message: { type: string, example: "Invalid email" }
+  required: [status, message]
+
+AppAuthResponse:
+  type: object
+  description: APP login response includes tokens in body.
+  properties:
+    status: { type: string, example: success }
+    message: { type: string, example: "User logged in successfully" }
+    data:
+      type: object
+      properties:
+        user: { $ref: "./models.yaml#/User" }
+        accessToken: { type: string, example: "eyJhbGciOi..." }
+        refreshToken: { type: string, example: "eyJhbGciOi..." }
+      required: [user, accessToken, refreshToken]
+  required: [status, data]
+
+AppAccessTokenResponse:
+  type: object
+  description: APP refresh response.
+  properties:
+    status: { type: string, example: success }
+    data:
+      type: object
+      properties:
+        accessToken: { type: string, example: "eyJhbGciOi..." }
+      required: [accessToken]
+  required: [status, data]
+
+AppAuthMeResponse:
+  type: object
+  description: /session/user response (sendResponse with data=user).
+  properties:
+    status: { type: string, example: success }
+    data:
+      $ref: "./models.yaml#/User"
+  required: [status, data]
+
+ForgotPasswordResponse:
+  type: object
+  description: Forgot-password response with cooldown + remaining attempts (always 200).
+  properties:
+    status: { type: string, example: success }
+    message:
+      type: string
+      example: "If an account exists, a reset link has been sent."
+    data:
+      type: object
+      properties:
+        cooldown: { type: number, example: 60 }
+        resendAttemptsLeft: { type: number, example: 2 }
+  required: [status, message]
+
+VerifyTokenResponse:
+  type: object
+  description: Returned by reset-token verification endpoints.
+  properties:
+    status: { type: string, example: success }
+    message: { type: string, nullable: true, example: "Reset token is valid" }
+    data:
+      type: object
+      properties:
+        email: { type: string, format: email, example: "user@example.com" }
+        token: { type: string, nullable: true, example: "eyJhbGciOi..." }
+  required: [status, data]
+
+PingResponse:
+  type: object
+  description: Response returned by the health check endpoint.
+  properties:
+    pong:
+      type: boolean
+      description: Always true if the API is reachable.
+      example: true
+  required: [pong]
+
+# -------------------------
+# Common params
+# -------------------------
+PathMongoId:
+  name: id
+  in: path
+  required: true
+  description: Mongo ObjectId (booking id)
+  schema:
+    type: string
+    pattern: "^[a-fA-F0-9]{24}$"
+  example: "65b3a2d3f1c2a9e4b7c1d0aa"
+
+QueryPage:
+  name: page
+  in: query
+  required: false
+  schema: { type: string }
+  example: "1"
+
+QueryLimit:
+  name: limit
+  in: query
+  required: false
+  schema: { type: string }
+  example: "10"
+
+QueryBookingStatus:
+  name: status
+  in: query
+  required: false
+  description: Booking status filter (values come from BOOKING_STATUSES_MAP).
+  schema:
+    type: string
+  example: "PENDING"
+
+QueryFlightDateGte:
+  name: flight.dateTime[gte]
+  in: query
+  required: false
+  description: Filter bookings where flight.dateTime >= this ISO date-time.
+  schema:
+    type: string
+    format: date-time
+  example: "2026-01-01T00:00:00.000Z"
+
+QueryFlightDateLte:
+  name: flight.dateTime[lte]
+  in: query
+  required: false
+  description: Filter bookings where flight.dateTime <= this ISO date-time.
+  schema:
+    type: string
+    format: date-time
+  example: "2026-01-31T23:59:59.000Z"
+
+# -------------------------
+# Common responses
+# -------------------------
+SuccessResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, nullable: true }
+    data: {}
+  required: [status]
+
+ErrorResponse:
+  type: object
+  properties:
+    status: { type: string, example: "error" }
+    message: { type: string, example: "Something went wrong" }
+    errors:
+      type: array
+      nullable: true
+      items:
+        type: object
+        properties:
+          field: { type: string, example: "flight.dateTime" }
+          message: { type: string, example: "Invalid date" }
+  required: [status, message]
+
+NumericPaginationMeta:
+  type: object
+  properties:
+    currentPage: { type: integer, example: 1 }
+    totalPages: { type: integer, example: 5 }
+    totalDocuments: { type: integer, example: 42 }
+    hasNextPage: { type: boolean, example: true }
+    hasPrevPage: { type: boolean, example: false }
+    skip: { type: integer, example: 0 }
+
+# -------------------------
+# Booking DTO (API-safe)
+# (keep it minimal; you can expand later)
+# -------------------------
+Booking:
+  type: object
+  description: >
+    Booking document returned by APIs. Shape can vary by role/endpoint due to select/populate.
+  properties:
+    _id:
+      type: string
+      pattern: "^[a-fA-F0-9]{24}$"
+    serviceType: { type: string, example: "Arrival Meet & Greet" }
+    reservationType: { type: string, example: "WEB" }
+    status: { type: string, example: "PENDING" }
+    subStatus: { type: string, example: "AWAITING_ASSIGNMENT" }
+    dispatchStatus: { type: string, nullable: true, example: "UNASSIGNED" }
+    flight:
+      type: object
+      properties:
+        type: { type: string, example: "Arrival" }
+        flightNo: { type: string, example: "EK202" }
+        airline: { type: string, example: "Emirates" }
+        dateTime: { type: string, format: date-time }
+        airport:
+          type: object
+          properties:
+            name: { type: string, example: "JFK International Airport" }
+            code: { type: string, example: "JFK" }
+            city: { type: string, example: "New York" }
+            lat: { type: number, example: 40.6413 }
+            lng: { type: number, example: -73.7781 }
+    passenger:
+      type: object
+      properties:
+        firstName: { type: string, example: "John" }
+        lastName: { type: string, example: "Doe" }
+        email: { type: string, format: email }
+        phoneNo: { type: string, example: "+1 555 123 4567" }
+        note: { type: string, example: "Wheelchair assistance needed" }
+    extras:
+      type: object
+      properties:
+        adults: { type: integer, example: 1 }
+        children: { type: integer, example: 0 }
+        infants: { type: integer, example: 0 }
+        bags: { type: integer, example: 2 }
+        pets: { type: integer, example: 0 }
+    price:
+      type: object
+      properties:
+        basePrice: { type: number, example: 150 }
+        currency: { type: string, example: "USD" }
+    cancellation:
+      type: object
+      nullable: true
+      properties:
+        requested: { type: boolean, example: true }
+        requestedAt: { type: string, format: date-time, nullable: true }
+        reason: { type: string, nullable: true }
+        cancelledAt: { type: string, format: date-time, nullable: true }
+
+# -------------------------
+# Requests (match Zod)
+# -------------------------
+CreateBookingRequest:
+  type: object
+  required: [reservationType, serviceType, flight, passenger, extras]
+  properties:
+    reservationType: { type: string, example: "WEB" }
+    serviceType: { type: string, example: "Arrival Meet & Greet" }
+    flight:
+      type: object
+      required: [airport, type, flightNo, airline, dateTime, driverDropoff]
+      properties:
+        airport:
+          type: object
+          required: [name, code, city, lat, lng]
+          properties:
+            name: { type: string }
+            code: { type: string }
+            city: { type: string }
+            lat: { type: number }
+            lng: { type: number }
+        type: { type: string, example: "Arrival" }
+        flightNo: { type: string, example: "EK202" }
+        airline: { type: string, example: "Emirates" }
+        dateTime: { type: string, format: date-time, example: "2026-01-15T10:20:30.000Z" }
+        driverDropoff: { type: boolean, example: false }
+        driver:
+          type: object
+          nullable: true
+          properties:
+            companyName: { type: string }
+            confirmationNo: { type: string }
+            name: { type: string }
+            phoneNo: { type: string }
+    passenger:
+      type: object
+      required: [pnr, firstName, lastName, gender, age, language, email, phoneNo, note]
+      properties:
+        pnr: { type: string, example: "ABC123" }
+        firstName: { type: string }
+        lastName: { type: string }
+        gender: { type: string, example: "Male" }
+        age: { type: integer, example: 30 }
+        language: { type: string, example: "en" }
+        email: { type: string, format: email }
+        phoneNo: { type: string }
+        note: { type: string }
+    extras:
+      type: object
+      properties:
+        adults: { type: integer, default: 1 }
+        children: { type: integer, default: 0 }
+        infants: { type: integer, default: 0 }
+        bags: { type: integer, default: 0 }
+        pets: { type: integer, default: 0 }
+
+RateConciergeRequest:
+  type: object
+  required: [rating]
+  properties:
+    rating: { type: number, example: 5 }
+
+AssignBookingRequest:
+  type: object
+  required: [userId]
+  properties:
+    userId:
+      type: string
+      pattern: "^[a-fA-F0-9]{24}$"
+      description: Concierge user id
+
+UpdateDispatchStatusRequest:
+  type: object
+  required: [dispatchStatus]
+  properties:
+    dispatchStatus:
+      type: string
+      enum: [PENDING, UNASSIGNED, ASSIGNED, ACCEPTED, ON_THE_WAY, EN_ROUTE, ON_LOCATION, ON_SITE, IN_PROGRESS, WITH_CLIENT, COMPLETED, DONE, NO_SHOW]
+
+AcceptCancellationRequest:
+  type: object
+  properties:
+    refundAmount:
+      type: number
+      description: Optional refund amount (USD)
+      example: 25
+
+RejectBookingRequest:
+  type: object
+  properties:
+    reason:
+      type: string
+      example: "Flight time not serviceable"
+
+MarkCompleteRequest:
+  type: object
+  properties:
+    rating:
+      type: number
+      example: 5
+
+SquareWebhookRequest:
+  type: object
+  description: Minimal webhook envelope (you can expand later).
+  properties:
+    data:
+      type: object
+
+# -------------------------
+# Responses (match controller)
+# -------------------------
+CreateBookingWebResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Order created successfully!" }
+    data:
+      type: object
+      properties:
+        url: { type: string, example: "https://checkout.square.site/pay/..." }
+  required: [status]
+
+CreateBookingAppResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Order created successfully!" }
+    data:
+      type: object
+      properties:
+        url: { type: string }
+        bookingId: { type: string, pattern: "^[a-fA-F0-9]{24}$" }
+        orderId: { type: string, example: "order_123" }
+  required: [status]
+
+BookingPaymentStatusResponse:
+  type: object
+  properties:
+    status:
+      type: string
+      description: Payment status (Square)
+      example: "COMPLETED"
+  required: [status]
+
+CancellationRequestResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Cancellation Request has been successful" }
+    data:
+      type: object
+      properties:
+        _id: { type: string, pattern: "^[a-fA-F0-9]{24}$" }
+        cancellation: { type: object }
+        subStatus: { type: string }
+  required: [status]
+
+RateConciergeResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Booking rated successfully" }
+    data:
+      type: object
+      properties:
+        reviews:
+          type: object
+          properties:
+            userReview: { type: number, example: 5 }
+  required: [status]
+
+BookingGetOneResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Document retrieved successfully" }
+    data:
+      $ref: "#/Booking"
+  required: [status]
+
+BookingListNumericResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    data:
+      type: array
+      items: { $ref: "#/Booking" }
+    meta:
+      $ref: "#/NumericPaginationMeta"
+  required: [status, data]
+
+BookingDashboardCounts:
+  type: object
+  properties:
+    upcoming: { type: integer, example: 4 }
+    past: { type: integer, example: 8 }
+    cancelled: { type: integer, example: 1 }
+  required: [upcoming, past, cancelled]
+
+BookingDashboardListItem:
+  type: object
+  properties:
+    _id: { type: string, example: "67f0aee0c116ab4d1f7d2d11" }
+    id: { type: string, example: "WG2026-FGDH34JF" }
+    bookingId: { type: string, example: "WG2026-FGDH34JF" }
+    status: { type: string, example: "ASSIGNED" }
+    bookingStatus: { type: string, example: "PENDING" }
+    priority: { type: string, nullable: true, example: "High Priority" }
+    serviceType: { type: string, example: "Arrival Service" }
+    passenger:
+      type: object
+      properties:
+        name: { type: string, example: "Ezekiel Olayiwola" }
+        avatar: { type: string, nullable: true }
+    airport: { type: string, example: "DEN" }
+    flight: { type: string, example: "UA 345423" }
+    dateTime: { type: string, example: "Feb 23, 2026 14:32" }
+    request: { type: string, example: "Client mentioned they have mobility assistance requirements." }
+    specialServices:
+      type: array
+      items: { type: string }
+    concierge:
+      type: object
+      nullable: true
+      properties:
+        name: { type: string, example: "Ava Martinez" }
+        avatar: { type: string, nullable: true }
+        status: { type: string, example: "ASSIGNED" }
+    membership: { type: string, example: "Gold" }
+    price: { type: string, example: "$900.00" }
+    paymentStatus: { type: string, example: "Paid" }
+    date: { type: string, example: "02-23-2026" }
+    time: { type: string, example: "7:30 PM" }
+    duration: { type: string, example: "-" }
+    tab:
+      type: string
+      enum: [upcoming, past, cancelled]
+
+BookingDashboardDetail:
+  type: object
+  properties:
+    _id: { type: string, example: "67f0aee0c116ab4d1f7d2d11" }
+    id: { type: string, example: "WG2026-FKGJ039KF" }
+    bookingId: { type: string, example: "WG2026-FKGJ039KF" }
+    status: { type: string, example: "COMPLETED" }
+    bookingStatus: { type: string, example: "COMPLETED" }
+    priority: { type: string, nullable: true, example: "High Priority" }
+    reservationType: { type: string, nullable: true, example: "Departure" }
+    serviceType: { type: string, nullable: true, example: "Curbside Assistance" }
+    package: { type: string, example: "Gold" }
+    pickupLocation: { type: string, nullable: true, example: "Gate B12" }
+    dropOffLocation: { type: string, nullable: true, example: "Gate D45" }
+    assignmentDateTime: { type: string, example: "Feb 24, 2026 10:31" }
+    flight:
+      type: object
+      properties:
+        code: { type: string, nullable: true, example: "DEN" }
+        name: { type: string, nullable: true, example: "Denver International Airport" }
+        location: { type: string, nullable: true, example: "Stonewall, USA" }
+        airline: { type: string, nullable: true, example: "United Airline" }
+        airlineLogo: { type: string, nullable: true }
+        flightNumber: { type: string, nullable: true, example: "UAD 345450T" }
+        gate: { type: string, nullable: true, example: "Gate B12" }
+        terminal: { type: string, nullable: true, example: "West" }
+        scheduledDateTime: { type: string, nullable: true, example: "Feb 23, 2026 14:32" }
+        status: { type: string, nullable: true, example: "Landed" }
+    passenger:
+      type: object
+      properties:
+        firstName: { type: string, nullable: true, example: "Ezekiel" }
+        lastName: { type: string, nullable: true, example: "Olayiwola" }
+        title: { type: string, nullable: true, example: "Mr." }
+        age: { type: integer, nullable: true, example: 67 }
+        email: { type: string, nullable: true, example: "ezeydesign1@gmail.com" }
+        phone: { type: string, nullable: true, example: "+1 303 328 7104" }
+        language: { type: string, nullable: true, example: "English" }
+        gender: { type: string, nullable: true, example: "Male" }
+        counts:
+          type: object
+          properties:
+            adults: { type: integer, example: 2 }
+            children: { type: integer, example: 1 }
+            infants: { type: integer, example: 0 }
+            bags: { type: integer, example: 1 }
+            pets: { type: integer, example: 1 }
+            carSeats: { type: integer, example: 1 }
+        carSeatDetails:
+          type: object
+          properties:
+            count: { type: integer, example: 2 }
+            childrenAge: { type: string, nullable: true, example: "2 Years" }
+            childrenWeight: { type: string, nullable: true, example: "15kg" }
+        travelingWithChildren: { type: boolean, example: true }
+        lookingForCarSeat: { type: boolean, example: true }
+        specialServices:
+          type: array
+          items: { type: string }
+        instructions: { type: string, nullable: true }
+    coordination:
+      type: object
+      properties:
+        locationType: { type: string, nullable: true, example: "Stonewall, USA" }
+        terminal: { type: string, nullable: true, example: "Terminal AB12" }
+        date: { type: string, nullable: true, example: "2026-02-15" }
+        zone: { type: string, nullable: true, example: "Area B12" }
+        time: { type: string, nullable: true, example: "14:30" }
+        chauffeur:
+          type: object
+          properties:
+            company: { type: string, nullable: true, example: "Rocky's Limo Worldwide" }
+            name: { type: string, nullable: true, example: "Smith Jerry" }
+            confirmationNo: { type: string, nullable: true, example: "RKY-86576-7563" }
+            plateNo: { type: string, nullable: true, example: "DEN 345 LA" }
+            phone: { type: string, nullable: true, example: "+1 (303) 328 7104" }
+        driverName: { type: string, nullable: true, example: "Michael Olayiwola" }
+        emergencyContact: { type: string, nullable: true, example: "+1 (303) 328 7104" }
+        additionalNotes: { type: string, nullable: true }
+    billing:
+      type: object
+      properties:
+        packagePrice: { type: number, example: 650 }
+        serviceFee: { type: number, example: 100 }
+        travelCalculation: { type: number, example: 0 }
+        timeAdjustment: { type: number, example: 0 }
+        airportAdjustment: { type: number, example: 0 }
+        addOns:
+          type: array
+          items:
+            type: object
+            properties:
+              label: { type: string, example: "Wheelchair Assistance" }
+              price: { type: number, example: 50 }
+        discount: { type: number, example: -40 }
+        tax: { type: number, example: 0 }
+        total: { type: number, example: 905 }
+        transactionId: { type: string, nullable: true, example: "TXN/WG20/BQ/887654321" }
+        bookingDate: { type: string, nullable: true, example: "Feb 14, 2026 14:00" }
+        paymentStatus: { type: string, example: "Paid" }
+        receiptUrl: { type: string, nullable: true }
+    concierge:
+      type: object
+      properties:
+        name: { type: string, nullable: true, example: "Ezekiel Olayiwola" }
+        rating: { type: number, example: 4.8 }
+        avatar: { type: string, nullable: true }
+        status: { type: string, example: "ASSIGNED" }
+        phone: { type: string, nullable: true, example: "+2349103287104" }
+        email: { type: string, nullable: true, example: "ezeydesign1@gmail.com" }
+
+BookingDashboardListResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    data:
+      type: array
+      items: { $ref: "#/BookingDashboardListItem" }
+    summary:
+      type: object
+      properties:
+        counts:
+          $ref: "#/BookingDashboardCounts"
+    meta:
+      $ref: "#/NumericPaginationMeta"
+  required: [status, data, meta]
+
+BookingDashboardDetailResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Customer dashboard booking fetched" }
+    data:
+      $ref: "#/BookingDashboardDetail"
+  required: [status, data]
+
+RecentActivityResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    data:
+      type: array
+      items: { $ref: "#/Booking" }
+  required: [status, data]
+
+PendingApprovalsResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Pending approvals fetched" }
+    data:
+      type: array
+      items: { $ref: "#/Booking" }
+  required: [status]
+
+ApproveBookingResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Booking approved" }
+    data: { $ref: "#/Booking" }
+  required: [status]
+
+RejectBookingResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Booking rejected" }
+    data: { $ref: "#/Booking" }
+  required: [status]
+
+AssignmentActionResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Assignment has been accepted" }
+    data:
+      type: object
+      nullable: true
+      properties:
+        status: { type: string, example: "ACTIVE" }
+        subStatus: { type: string, example: "ACTIVE" }
+  required: [status]
+
+AssignmentCompleteResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Assignment has been completed" }
+    data:
+      type: object
+      properties:
+        status: { type: string, example: "COMPLETED" }
+        subStatus: { type: string, example: "COMPLETED" }
+  required: [status]
+
+
+UpdateProfileRequest:
+  type: object
+  description: >
+    Profile update payload for the currently authenticated user.
+    Sent as multipart/form-data to allow optional image upload.
+  properties:
+    firstName:
+      type: string
+      description: User first name (optional).
+      example: "John"
+    lastName:
+      type: string
+      description: User last name (optional).
+      example: "Doe"
+    phoneNo:
+      type: string
+      description: Phone number (optional).
+      example: "+1 555 123 4567"
+    profile.specialRequest:
+      type: string
+      description: Optional special request / preference text.
+      example: "Wheelchair assistance"
+    profile.bio:
+      type: string
+      description: Optional short bio (admin-visible).
+      example: "Frequent traveler."
+    address.address:
+      type: string
+      description: Street address line.
+      example: "123 Main St"
+    address.city:
+      type: string
+      description: City name.
+      example: "New York"
+    address.country:
+      type: string
+      description: Country name.
+      example: "USA"
+    img_url:
+      type: string
+      format: binary
+      description: >
+        Optional profile image file upload (JPG/PNG/WEBP). Field name must be `img_url`.
+
+UpdateProfileResponse:
+  type: object
+  description: Standard response wrapper returning the updated user document.
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Profile Updated Successfully" }
+    data:
+      $ref: ../schemas/models.yaml#/User
+  required: [status]
+
+ProfileGetOneResponse:
+  type: object
+  description: Admin getOne wrapper for a user profile.
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Document retrieved successfully" }
+    data:
+      $ref: ../schemas/models.yaml#/User
+  required: [status]
+
+ProfileListItem:
+  type: object
+  description: >
+    Customer profile list item for admin listing (fields are projection-based in backend).
+  properties:
+    _id:
+      type: string
+      pattern: "^[a-fA-F0-9]{24}$"
+    firstName: { type: string }
+    lastName: { type: string }
+    email: { type: string, format: email }
+    phoneNo: { type: string }
+    createdAt: { type: string, format: date-time }
+    img_url: { type: string, nullable: true }
+    profile:
+      type: object
+      properties:
+        specialRequest: { type: string, nullable: true }
+    analytics:
+      type: object
+      description: Derived analytics attached by pipeline.
+      properties:
+        count: { type: number, example: 12 }
+        rating: { type: number, example: 4.8 }
+        spent: { type: number, example: 560 }
+
+ProfileListNumericResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    data:
+      type: array
+      items: { $ref: "#/ProfileListItem" }
+    meta:
+      $ref: ../schemas/schemas.yaml#/NumericPaginationMeta
+  required: [status, data]
+
+ConciergeAssignListItem:
+  type: object
+  description: Concierge item returned for assignment lookup.
+  properties:
+    _id:
+      type: string
+      pattern: "^[a-fA-F0-9]{24}$"
+    firstName: { type: string }
+    lastName: { type: string }
+    email: { type: string, format: email }
+    phoneNo: { type: string }
+    img_url: { type: string, nullable: true }
+    createdAt: { type: string, format: date-time }
+    address:
+      type: object
+      properties:
+        address: { type: string, nullable: true }
+        city: { type: string, nullable: true }
+    analytics:
+      type: object
+      properties:
+        count: { type: number, example: 7 }
+        rating: { type: number, example: 4.6 }
+
+ConciergeAssignListNumericResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    data:
+      type: array
+      items: { $ref: "#/ConciergeAssignListItem" }
+    meta:
+      $ref: ../schemas/schemas.yaml#/NumericPaginationMeta
+  required: [status, data]
+
+
+RequestPayoutRequest:
+  type: object
+  description: Request a payout from concierge wallet balance.
+  required: [amount, payoutMethod]
+  properties:
+    amount:
+      type: number
+      description: Amount to withdraw (must be <= wallet balance).
+      example: 50
+    payoutMethod:
+      type: string
+      description: Payout method label (e.g., Bank Transfer, PayPal, Wise).
+      example: "Bank Transfer"
+
+Payout:
+  type: object
+  description: Payout request record.
+  properties:
+    _id:
+      type: string
+      pattern: "^[a-fA-F0-9]{24}$"
+    user:
+      oneOf:
+        - type: string
+          pattern: "^[a-fA-F0-9]{24}$"
+        - type: object
+          description: Populated user (admin view).
+          properties:
+            _id: { type: string, pattern: "^[a-fA-F0-9]{24}$" }
+            firstName: { type: string, example: "John" }
+            lastName: { type: string, example: "Doe" }
+            img_url: { type: string, nullable: true }
+    amount:
+      type: number
+      example: 50
+    payoutMethod:
+      type: string
+      example: "Bank Transfer"
+    status:
+      type: string
+      description: Payout status.
+      example: "PENDING"
+    notes:
+      type: string
+      nullable: true
+      example: "Rejected By Admin"
+    createdAt:
+      type: string
+      format: date-time
+      example: "2026-01-15T10:20:30.000Z"
+    updatedAt:
+      type: string
+      format: date-time
+      example: "2026-01-15T10:25:30.000Z"
+
+RequestPayoutResponse:
+  type: object
+  description: Standard response wrapper for payout request creation.
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Payout request created successfully" }
+    data:
+      $ref: "#/Payout"
+  required: [status]
+
+PayoutActionResponse:
+  type: object
+  description: Response for accept/reject payout actions.
+  properties:
+    status: { type: string, example: "success" }
+    message:
+      type: string
+      example: "Payout request accepted and processed successfully"
+    data:
+      $ref: "#/Payout"
+  required: [status]
+
+PayoutListCursorMeta:
+  type: object
+  description: Cursor pagination metadata.
+  properties:
+    hasMore: { type: boolean, example: true }
+    nextCursor:
+      type: string
+      format: date-time
+      nullable: true
+      example: "2026-01-15T10:20:30.000Z"
+
+PayoutListCursorResponse:
+  type: object
+  description: Cursor-paginated payout list response.
+  properties:
+    status: { type: string, example: "success" }
+    data:
+      type: array
+      items: { $ref: "#/Payout" }
+    meta:
+      $ref: "#/PayoutListCursorMeta"
+  required: [status, data]
+
+ServicePrice:
+  type: object
+  description: Computed price for a service.
+  properties:
+    basePrice:
+      type: number
+      description: Base price computed for the requested number of adults.
+      example: 150
+    currency:
+      type: string
+      description: ISO currency code.
+      example: "USD"
+  required: [basePrice, currency]
+
+ServicePriceResponse:
+  type: object
+  description: Standard sendResponse wrapper for service price lookup.
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Price fetched successfully" }
+    data:
+      $ref: "#/ServicePrice"
+  required: [status]
+
+Notification:
+  type: object
+  description: Notification record delivered via realtime/push and retrievable via API.
+  properties:
+    _id:
+      type: string
+      pattern: "^[a-fA-F0-9]{24}$"
+    user:
+      type: string
+      pattern: "^[a-fA-F0-9]{24}$"
+      description: Target user id.
+    title:
+      type: string
+      description: Notification title.
+      example: "Booking Update"
+    message:
+      type: string
+      description: Human-readable message.
+      example: "Your booking has been approved."
+    type:
+      type: string
+      description: Notification type/category (from your NOTIFICATION_EVENTS map).
+      example: "BOOKING"
+    read:
+      type: boolean
+      description: Whether the user has marked this notification as read.
+      example: false
+    data:
+      type: object
+      description: Event payload object (shape depends on the event).
+      additionalProperties: true
+    createdAt:
+      type: string
+      format: date-time
+      example: "2026-01-15T10:20:30.000Z"
+
+NotificationCursorMeta:
+  type: object
+  properties:
+    hasMore: { type: boolean, example: true }
+    nextCursor:
+      type: string
+      format: date-time
+      nullable: true
+      example: "2026-01-15T10:20:30.000Z"
+
+NotificationListCursorResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    data:
+      type: array
+      items: { $ref: "#/Notification" }
+    meta:
+      $ref: "#/NotificationCursorMeta"
+  required: [status, data]
+
+NotificationUnreadCountResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    data:
+      type: object
+      properties:
+        unreadCount: { type: integer, example: 5 }
+      required: [unreadCount]
+  required: [status, data]
+
+NotificationActionResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Notification marked as read" }
+  required: [status]
+
+NotificationMarkAllReadResponse:
+  type: object
+  description: >
+    Response for mark-all-read. Your controller returns updated user (as implemented).
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Marked all notifications as read" }
+    data:
+      $ref: ../schemas/models.yaml#/User
+  required: [status]
+
+Session:
+  type: object
+  description: >
+    Auth session record used for refresh/access token lifecycle.
+    Returned by session listing (excluding `user` field).
+  properties:
+    _id:
+      type: string
+      pattern: "^[a-fA-F0-9]{24}$"
+    deviceId:
+      type: string
+      nullable: true
+      description: Client-provided device identifier (if stored).
+      example: "android-8f0c2a"
+    deviceType:
+      type: string
+      nullable: true
+      description: Device/platform label (if stored).
+      example: "APP"
+    ip:
+      type: string
+      nullable: true
+      description: Last known IP address (if stored).
+      example: "203.0.113.10"
+    exp:
+      type: integer
+      description: Expiration unix timestamp (seconds).
+      example: 1768459200
+    createdAt:
+      type: string
+      format: date-time
+      example: "2026-01-15T10:20:30.000Z"
+    updatedAt:
+      type: string
+      format: date-time
+      example: "2026-01-15T10:25:30.000Z"
+    isActive:
+      type: boolean
+      nullable: true
+      description: >
+        Added by pipeline for the current session (true for current session).
+      example: true
+
+SessionListResponse:
+  type: object
+  description: Response wrapper for active session listing.
+  properties:
+    status: { type: string, example: "success" }
+    data:
+      type: array
+      items: { $ref: "#/Session" }
+  required: [status, data]
+
+SessionEndAllResponse:
+  type: object
+  description: Response for ending all sessions except current.
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Sessions has been ended successfully" }
+  required: [status]
+
+WalletSummary:
+  type: object
+  description: Concierge wallet summary (API-safe projection).
+  properties:
+    balance:
+      type: number
+      description: Current available wallet balance.
+      example: 125
+    totalEarnings:
+      type: number
+      description: Total earnings accumulated (booking credits).
+      example: 560
+    totalWithdrawal:
+      type: number
+      description: Total number of withdrawals processed (payout debits count).
+      example: 2
+  required: [balance, totalEarnings, totalWithdrawal]
+
+WalletGetResponse:
+  type: object
+  description: sendResponse wrapper for wallet summary.
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Wallet fetched successfully" }
+    data:
+      $ref: "#/WalletSummary"
+  required: [status]
+
+AdminUserListItem:
+  type: object
+  description: Admin/internal user list projection used in admin listing endpoints.
+  properties:
+    _id: { type: string, pattern: "^[a-fA-F0-9]{24}$" }
+    firstName: { type: string, example: "John" }
+    lastName: { type: string, example: "Doe" }
+    email: { type: string, format: email, example: "admin@worldwidegreeter.com" }
+    role: { type: string, example: "SUPER_ADMIN" }
+    phoneNo: { type: string, example: "+1 555 123 4567" }
+    createdAt: { type: string, format: date-time, example: "2026-01-15T10:20:30.000Z" }
+    address:
+      type: object
+      properties:
+        city: { type: string, nullable: true, example: "New York" }
+        country: { type: string, nullable: true, example: "USA" }
+        address: { type: string, nullable: true, example: "123 Main St" }
+    profile:
+      type: object
+      properties:
+        bio: { type: string, nullable: true, example: "Ops lead." }
+
+AdminUserListNumericMeta:
+  type: object
+  description: Numeric pagination meta (as returned by your generic getAll numeric mode).
+  properties:
+    currentPage: { type: integer, example: 1 }
+    totalPages: { type: integer, example: 3 }
+    totalDocuments: { type: integer, example: 25 }
+    hasNextPage: { type: boolean, example: true }
+    hasPrevPage: { type: boolean, example: false }
+    skip: { type: integer, example: 0 }
+
+AdminUserListNumericResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    data:
+      type: array
+      items: { $ref: "#/AdminUserListItem" }
+    meta:
+      $ref: "#/AdminUserListNumericMeta"
+  required: [status, data, meta]
+
+CreateInternalUserRequest:
+  type: object
+  description: Payload to create an internal user (invite flow).
+  required: [email, firstName, lastName, role]
+  properties:
+    email: { type: string, format: email, example: "ops@worldwidegreeter.com" }
+    firstName: { type: string, example: "Sarah" }
+    lastName: { type: string, example: "Khan" }
+    role:
+      type: string
+      description: Internal role for the new user (must be supported by your system).
+      example: "CONCIERGE"
+    phoneNo: { type: string, nullable: true, example: "+1 555 222 3333" }
+    address:
+      type: object
+      properties:
+        address: { type: string, nullable: true }
+        city: { type: string, nullable: true }
+        country: { type: string, nullable: true }
+    profile:
+      type: object
+      properties:
+        bio: { type: string, nullable: true }
+
+CreateInternalUserResponse:
+  type: object
+  description: Response wrapper for internal user creation (returns created user doc).
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "User created & invitation sent" }
+    data:
+      $ref: ../schemas/models.yaml#/User
+  required: [status]
+
+UpdateInternalUserRequest:
+  type: object
+  description: Fields to update for an internal user.
+  properties:
+    firstName: { type: string }
+    lastName: { type: string }
+    phoneNo: { type: string }
+    role: { type: string }
+    address:
+      type: object
+      properties:
+        address: { type: string }
+        city: { type: string }
+        country: { type: string }
+    profile:
+      type: object
+      properties:
+        bio: { type: string }
+
+AdminUserActionResponse:
+  type: object
+  description: Generic action response for admin user endpoints that only return message.
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Invitation resent" }
+  required: [status]
+
+AnalyticsTrend:
+  type: object
+  description: Trend info comparing current month vs last month.
+  properties:
+    percentage:
+      type: number
+      description: Absolute percent change (1 decimal).
+      example: 12.5
+    direction:
+      type: string
+      enum: [up, down, neutral]
+      example: "up"
+    period:
+      type: string
+      example: "vs last month"
+  required: [percentage, direction, period]
+
+AnalyticsCard:
+  type: object
+  description: A single KPI card.
+  properties:
+    value:
+      type: number
+      description: The primary KPI value (total).
+      example: 120
+    label:
+      type: string
+      description: Human-readable label.
+      example: "Total Bookings"
+    description:
+      type: string
+      nullable: true
+      description: Optional supporting text (e.g., "Based on X Reviews").
+      example: "Based on 25 Reviews"
+    trend:
+      $ref: "#/AnalyticsTrend"
+  required: [value, label]
+
+AnalyticsKpis:
+  type: object
+  description: KPI cards returned by /kpis.
+  properties:
+    volume: { $ref: "#/AnalyticsCard" }
+    financial: { $ref: "#/AnalyticsCard" }
+    scale: { $ref: "#/AnalyticsCard" }
+    quality: { $ref: "#/AnalyticsCard" }
+    efficiency: { $ref: "#/AnalyticsCard" }
+  additionalProperties: false
+
+AnalyticsKpisResponse:
+  type: object
+  description: sendResponse wrapper for KPI cards.
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, nullable: true, example: "" }
+    data: { $ref: "#/AnalyticsKpis" }
+  required: [status, data]
+
+AnalyticsChartPoint:
+  type: object
+  description: One month datapoint for charts.
+  properties:
+    month:
+      type: string
+      description: Month short name (Jan..Dec).
+      example: "Jan"
+    period:
+      type: string
+      description: Period key in YYYY-MM.
+      example: "2026-01"
+    count:
+      type: integer
+      description: Completed bookings/trips count.
+      example: 14
+    revenue:
+      type: number
+      description: Admin only - platform revenue for the month.
+      nullable: true
+      example: 320
+    gmv:
+      type: number
+      description: Admin only - gross merchandise value for the month.
+      nullable: true
+      example: 1500
+    spent:
+      type: number
+      description: Customer only - total spent for the month.
+      nullable: true
+      example: 500
+    earnings:
+      type: number
+      description: Concierge only - total earnings for the month.
+      nullable: true
+      example: 400
+    avgValue:
+      type: number
+      description: Computed average value for the month (money/count).
+      example: 23
+  required: [month, period, count, avgValue]
+
+AnalyticsChartsResponse:
+  type: object
+  description: sendResponse wrapper for yearly chart data.
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, nullable: true, example: "" }
+    data:
+      type: array
+      items: { $ref: "#/AnalyticsChartPoint" }
+  required: [status, data]
+
+AnalyticsLeaderboardAirportItem:
+  type: object
+  properties:
+    code: { type: string, example: "JFK" }
+    name: { type: string, example: "John F. Kennedy International Airport" }
+    bookings: { type: integer, example: 22 }
+    value:
+      type: number
+      description: Revenue/GMV value displayed alongside airport bookings.
+      example: 1200
+  required: [code, name, bookings, value]
+
+AnalyticsLeaderboardServiceItem:
+  type: object
+  properties:
+    id: { type: string, example: "meet-and-greet" }
+    name: { type: string, example: "Meet & Greet" }
+    bookings: { type: integer, example: 40 }
+    percentage:
+      type: number
+      description: Share of bookings among the top services (0-100).
+      example: 35.5
+  required: [id, name, bookings, percentage]
+
+AnalyticsLeaderboards:
+  type: object
+  properties:
+    airports:
+      type: array
+      items: { $ref: "#/AnalyticsLeaderboardAirportItem" }
+    services:
+      type: array
+      items: { $ref: "#/AnalyticsLeaderboardServiceItem" }
+  required: [airports, services]
+
+AnalyticsLeaderboardsResponse:
+  type: object
+  description: sendResponse wrapper for leaderboards.
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Leaderboards fetched successfully" }
+    data: { $ref: "#/AnalyticsLeaderboards" }
+  required: [status, data]
+
+ConciergeApplicationCreateRequest:
+  type: object
+  description: Payload for public concierge application submission.
+  required: [firstName, lastName, email, phoneNo, ssn, city, country, address]
+  properties:
+    firstName: { type: string, example: "John" }
+    lastName: { type: string, example: "Doe" }
+    email: { type: string, format: email, example: "john@example.com" }
+    phoneNo: { type: string, example: "+1 555 123 4567" }
+    ssn:
+      type: string
+      description: Government identifier submitted by applicant (sensitive).
+      example: "123-45-6789"
+    city: { type: string, example: "New York" }
+    country: { type: string, example: "USA" }
+    address: { type: string, example: "123 Main St" }
+    notes: { type: string, nullable: true, example: "I have airport operations experience." }
+    licenseFront:
+      type: string
+      nullable: true
+      description: Optional base64 or URL (currently not stored; upload is commented out).
+    licenseBack:
+      type: string
+      nullable: true
+      description: Optional base64 or URL (currently not stored; upload is commented out).
+    profileImage:
+      type: string
+      nullable: true
+      description: Optional base64 or URL (currently not stored; upload is commented out).
+
+ConciergeApplication:
+  type: object
+  description: Concierge application record.
+  properties:
+    _id: { type: string, pattern: "^[a-fA-F0-9]{24}$" }
+    firstName: { type: string }
+    lastName: { type: string }
+    email: { type: string, format: email }
+    phoneNo: { type: string }
+    ssn: { type: string }
+    city: { type: string }
+    country: { type: string }
+    address: { type: string }
+    notes: { type: string, nullable: true }
+    status:
+      type: string
+      description: Application status.
+      example: "PENDING"
+    reviewedAt:
+      type: string
+      format: date-time
+      nullable: true
+    reviewedBy:
+      type: string
+      pattern: "^[a-fA-F0-9]{24}$"
+      nullable: true
+    createdAt:
+      type: string
+      format: date-time
+      example: "2026-01-15T10:20:30.000Z"
+
+ConciergeApplicationCreateResponse:
+  type: object
+  description: sendResponse wrapper for application submission.
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Application submitted successfully" }
+    data: { $ref: "#/ConciergeApplication" }
+  required: [status]
+
+ConciergeApplicationListResponse:
+  type: object
+  description: sendResponse wrapper for listing applications (admin).
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Applications retrieved" }
+    data:
+      type: array
+      items: { $ref: "#/ConciergeApplication" }
+  required: [status, data]
+
+ConciergeApplicationApproveResponse:
+  type: object
+  description: sendResponse wrapper for approving an application (returns created concierge user).
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Application approved" }
+    data:
+      $ref: ../schemas/models.yaml#/User
+  required: [status]
+
+ConciergeApplicationRejectResponse:
+  type: object
+  description: sendResponse wrapper for rejecting an application.
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Application rejected" }
+  required: [status]
+
+ChatParticipant:
+  type: object
+  description: Minimal user fields populated into chat responses.
+  properties:
+    _id: { type: string, pattern: "^[a-fA-F0-9]{24}$" }
+    firstName: { type: string, example: "John" }
+    lastName: { type: string, example: "Doe" }
+    img_url: { type: string, nullable: true, example: "https://cdn.worldwidegreeter.com/u/1.png" }
+    role: { type: string, example: "CUSTOMER" }
+  required: [_id]
+
+ChatLastMessage:
+  type: object
+  description: Conversation lastMessage snapshot.
+  properties:
+    content: { type: string, example: "On my way." }
+    sender: { type: string, pattern: "^[a-fA-F0-9]{24}$" }
+    createdAt: { type: string, format: date-time, example: "2026-01-15T10:20:30.000Z" }
+    type:
+      type: string
+      description: TEXT or ATTACHMENT (attachment if attachments array non-empty on message create).
+      enum: [TEXT, ATTACHMENT]
+      example: "TEXT"
+
+ChatConversation:
+  type: object
+  description: Conversation between 2 users (direct chat).
+  properties:
+    _id: { type: string, pattern: "^[a-fA-F0-9]{24}$" }
+    uid:
+      type: string
+      description: Stable uid generated by sorting participant ids and joining with underscore.
+      example: "65b3a2d3f1c2a9e4b7c1d0aa_65b3a2d3f1c2a9e4b7c1d0bb"
+    participants:
+      type: array
+      items: { $ref: "#/ChatParticipant" }
+    unreadCounts:
+      type: object
+      description: Map of userId -> unread count.
+      additionalProperties:
+        type: integer
+        example: 0
+    lastMessage:
+      $ref: "#/ChatLastMessage"
+    createdAt: { type: string, format: date-time, nullable: true }
+    updatedAt: { type: string, format: date-time, nullable: true }
+
+ChatAttachment:
+  type: object
+  description: Message attachment (if present in MessageModel).
+  properties:
+    url: { type: string, example: "https://cdn.worldwidegreeter.com/file.png" }
+    type:
+      type: string
+      enum: [image, video, file]
+      example: "image"
+  required: [url, type]
+
+ChatMessage:
+  type: object
+  description: Chat message record.
+  properties:
+    _id: { type: string, pattern: "^[a-fA-F0-9]{24}$" }
+    conversation: { type: string, pattern: "^[a-fA-F0-9]{24}$" }
+    sender: { type: string, pattern: "^[a-fA-F0-9]{24}$" }
+    content: { type: string, example: "Hello" }
+    attachments:
+      type: array
+      items: { $ref: "#/ChatAttachment" }
+    createdAt: { type: string, format: date-time, example: "2026-01-15T10:20:30.000Z" }
+
+ChatInitRequest:
+  type: object
+  required: [targetUserId]
+  properties:
+    targetUserId:
+      type: string
+      pattern: "^[a-fA-F0-9]{24}$"
+      example: "65b3a2d3f1c2a9e4b7c1d0bb"
+
+ChatSendMessageRequest:
+  type: object
+  required: [conversationId, targetUserId, content]
+  properties:
+    conversationId:
+      type: string
+      pattern: "^[a-fA-F0-9]{24}$"
+      example: "65b3a2d3f1c2a9e4b7c1d0aa"
+    targetUserId:
+      type: string
+      pattern: "^[a-fA-F0-9]{24}$"
+      example: "65b3a2d3f1c2a9e4b7c1d0bb"
+    content:
+      type: string
+      minLength: 1
+      example: "On my way."
+
+ChatMarkReadRequest:
+  type: object
+  required: [conversationId]
+  properties:
+    conversationId:
+      type: string
+      pattern: "^[a-fA-F0-9]{24}$"
+      example: "65b3a2d3f1c2a9e4b7c1d0aa"
+
+ChatConversationResponse:
+  type: object
+  description: sendResponse wrapper for returning a conversation.
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, nullable: true }
+    data: { $ref: "#/ChatConversation" }
+  required: [status, data]
+
+ChatMessageResponse:
+  type: object
+  description: sendResponse wrapper for returning a message.
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, nullable: true }
+    data: { $ref: "#/ChatMessage" }
+  required: [status, data]
+
+ChatMessagesCursorResponse:
+  type: object
+  description: Cursor pagination response from generic getAll (cursor mode).
+  properties:
+    status: { type: string, example: "success" }
+    data:
+      type: array
+      items: { $ref: "#/ChatMessage" }
+    meta:
+      type: object
+      properties:
+        hasMore: { type: boolean, example: true }
+        nextCursor:
+          type: string
+          format: date-time
+          nullable: true
+          example: "2026-01-15T10:20:30.000Z"
+  required: [status, data]
+
+ChatInboxCursorResponse:
+  type: object
+  description: Cursor pagination response for inbox conversations list.
+  properties:
+    status: { type: string, example: "success" }
+    data:
+      type: array
+      items: { $ref: "#/ChatConversation" }
+    meta:
+      type: object
+      properties:
+        hasMore: { type: boolean, example: true }
+        nextCursor:
+          type: string
+          format: date-time
+          nullable: true
+          example: "2026-01-15T10:20:30.000Z"
+  required: [status, data]
+
+ChatMarkReadResponse:
+  type: object
+  description: sendResponse wrapper for mark read.
+  properties:
+    status: { type: string, example: "success" }
+  required: [status]
+
+PartnerApplicationStatus:
+  type: string
+  enum: [pending, approved, modification, denied]
+  description: Partner application status.
+
+PartnerApplicationCompany:
+  type: object
+  properties:
+    name: { type: string, example: "Rocky Chauffeur Transportation" }
+    email: { type: string, format: email, example: "ops@rockychauffeur.com" }
+    phone: { type: string, example: "+1 555 111 2222" }
+    ein: { type: string, nullable: true, example: "12-3456789" }
+    address: { type: string, example: "123 Main St, Houston, TX" }
+    country: { type: string, example: "USA" }
+    website: { type: string, nullable: true, example: "https://rockychauffeur.com" }
+    description: { type: string, nullable: true, example: "Luxury ground transportation services." }
+    logoUrl:
+      type: string
+      nullable: true
+      description: Relative URL where logo is served from.
+      example: "/partner-logos/logo.webp"
+  required: [name, email]
+
+PartnerApplicationOwner:
+  type: object
+  properties:
+    fullName: { type: string, example: "John Doe" }
+    email: { type: string, format: email, example: "john@rockychauffeur.com" }
+    phone: { type: string, example: "+1 555 333 4444" }
+
+PartnerApplicationServiceInfo:
+  type: object
+  properties:
+    serviceType: { type: string, example: "Chauffeur / Limo" }
+    areasCovered: { type: string, example: "Houston, Dallas, Austin" }
+    fleetDescription: { type: string, nullable: true, example: "Black SUVs and sedans" }
+    numberOfDrivers: { type: integer, nullable: true, example: 12 }
+
+PartnerApplicationAdditional:
+  type: object
+  properties:
+    preferredCommunication: { type: string, nullable: true, example: "email" }
+    yearsInOperation: { type: integer, nullable: true, example: 5 }
+    notes: { type: string, nullable: true, example: "We have airport permits." }
+
+PartnerApplicationDecision:
+  type: object
+  properties:
+    status: { type: string, nullable: true, example: "approved" }
+    decidedBy:
+      type: string
+      nullable: true
+      pattern: "^[a-fA-F0-9]{24}$"
+    decidedAt: { type: string, format: date-time, nullable: true }
+    denialReason: { type: string, nullable: true, example: "Incomplete documents" }
+
+PartnerApplicationModification:
+  type: object
+  properties:
+    active: { type: boolean, nullable: true, example: true }
+    lastMessage: { type: string, nullable: true, example: "Please update your EIN and upload a clearer logo." }
+    requestedBy:
+      type: string
+      nullable: true
+      pattern: "^[a-fA-F0-9]{24}$"
+    requestedAt: { type: string, format: date-time, nullable: true }
+
+PartnerApplication:
+  type: object
+  description: Car service partner application.
+  properties:
+    _id: { type: string, pattern: "^[a-fA-F0-9]{24}$" }
+    applicationNumber: { type: string, example: "SG-PA-1736880000000" }
+    parentApplicationId:
+      type: string
+      nullable: true
+      pattern: "^[a-fA-F0-9]{24}$"
+    revision: { type: integer, example: 1 }
+    status: { $ref: "#/PartnerApplicationStatus" }
+    company: { $ref: "#/PartnerApplicationCompany" }
+    owner: { $ref: "#/PartnerApplicationOwner" }
+    service: { $ref: "#/PartnerApplicationServiceInfo" }
+    additional: { $ref: "#/PartnerApplicationAdditional" }
+    decision: { $ref: "#/PartnerApplicationDecision" }
+    modification: { $ref: "#/PartnerApplicationModification" }
+    createdAt: { type: string, format: date-time }
+    updatedAt: { type: string, format: date-time }
+  required: [applicationNumber, status, company]
+
+PartnerApplicationCreateMultipart:
+  type: object
+  description: >
+    Multipart payload. Supports nested objects via flattened keys (server unflattens).
+    Example flattened keys: company.name, company.email, owner.fullName, etc.
+  properties:
+    # company.*
+    "company.name": { type: string, example: "Rocky Chauffeur Transportation" }
+    "company.email": { type: string, format: email, example: "ops@rockychauffeur.com" }
+    "company.phone": { type: string, example: "+1 555 111 2222" }
+    "company.ein": { type: string, nullable: true, example: "12-3456789" }
+    "company.address": { type: string, example: "123 Main St, Houston, TX" }
+    "company.country": { type: string, example: "USA" }
+    "company.website": { type: string, nullable: true, example: "https://rockychauffeur.com" }
+    "company.description": { type: string, nullable: true }
+    # owner.*
+    "owner.fullName": { type: string, example: "John Doe" }
+    "owner.email": { type: string, format: email, example: "john@rockychauffeur.com" }
+    "owner.phone": { type: string, example: "+1 555 333 4444" }
+    # service.*
+    "service.serviceType": { type: string, example: "Chauffeur / Limo" }
+    "service.areasCovered": { type: string, example: "Houston, Dallas, Austin" }
+    "service.fleetDescription": { type: string, nullable: true }
+    "service.numberOfDrivers": { type: integer, nullable: true, example: 12 }
+    # additional.*
+    "additional.preferredCommunication": { type: string, nullable: true, example: "email" }
+    "additional.yearsInOperation": { type: integer, nullable: true, example: 5 }
+    "additional.notes": { type: string, nullable: true }
+    # file
+    logo:
+      type: string
+      format: binary
+      description: Optional company logo (JPG/PNG/WEBP/JPEG).
+
+PartnerApplicationResubmitMultipart:
+  allOf:
+    - $ref: "#/PartnerApplicationCreateMultipart"
+    - type: object
+      required: [token]
+      properties:
+        token:
+          type: string
+          description: Edit token from email link.
+          example: "f2a2c0f7d0f14b0db2d6f40c5d1f6a3d6d9c9a2b9d3e4c5f6a7b8c9d0e1f2a3b"
+
+PartnerApplicationDenyRequest:
+  type: object
+  properties:
+    reason:
+      type: string
+      nullable: true
+      description: Optional denial reason stored in decision + audit.
+      example: "We need a valid EIN and updated company details."
+
+PartnerApplicationModificationRequest:
+  type: object
+  required: [message]
+  properties:
+    message:
+      type: string
+      description: Message sent to partner describing required changes (must be non-empty).
+      example: "Please update your EIN and re-upload a clearer logo."
+
+PartnerApplicationCreateResponse:
+  type: object
+  description: sendResponse wrapper on create.
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Application submitted successfully" }
+    data: { $ref: "#/PartnerApplication" }
+  required: [status]
+
+PartnerApplicationListResponse:
+  type: object
+  description: Raw list response (controller returns { data } without sendResponse wrapper).
+  properties:
+    data:
+      type: array
+      items: { $ref: "#/PartnerApplication" }
+  required: [data]
+
+PartnerApplicationAdminGetResponse:
+  type: object
+  description: Raw get response (controller returns { data }).
+  properties:
+    data: { $ref: "#/PartnerApplication" }
+  required: [data]
+
+PartnerApplicationPublicGetResponse:
+  type: object
+  description: Raw get response by edit token (controller returns { data }).
+  properties:
+    data: { $ref: "#/PartnerApplication" }
+  required: [data]
+
+PartnerApplicationKpis:
+  type: object
+  properties:
+    approvedCount: { type: integer, example: 5 }
+    pendingCount: { type: integer, example: 12 }
+    modificationCount: { type: integer, example: 2 }
+    deniedCount: { type: integer, example: 1 }
+  required: [approvedCount, pendingCount, modificationCount, deniedCount]
+
+PartnerApplicationKpisResponse:
+  type: object
+  description: Raw KPI response (controller returns { data }).
+  properties:
+    data: { $ref: "#/PartnerApplicationKpis" }
+  required: [data]
+
+BlogPostCard:
+  type: object
+  description: Card/list shape used by the website blog components.
+  properties:
+    id: { type: string, example: "67f0aee0c116ab4d1f7d2d11" }
+    slug: { type: string, example: "5-tips-for-a-stress-free-airport-journey" }
+    title: { type: string, example: "5 Tips for a Stress-Free Airport Journey" }
+    author: { type: string, example: "Worldwide Greeter Team" }
+    date: { type: string, example: "20 Sept 2025" }
+    excerpt:
+      type: string
+      example: "From check-in to boarding, discover how to make your airport experience smoother and more enjoyable."
+    image:
+      type: string
+      nullable: true
+      example: "https://cdn.worldwidegreeter.com/blog/airport-journey.webp"
+    tags:
+      type: array
+      items: { type: string }
+      example: ["Travel Tips", "Airport"]
+    featured: { type: boolean, example: true }
+    publishedAt:
+      type: string
+      format: date-time
+      nullable: true
+
+BlogPostDetail:
+  allOf:
+    - $ref: "#/BlogPostCard"
+    - type: object
+      properties:
+        content:
+          type: string
+          example: "Full article body..."
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+BlogPublicListPayload:
+  type: object
+  properties:
+    items:
+      type: array
+      items: { $ref: "#/BlogPostCard" }
+    pagination:
+      $ref: "#/NumericPaginationMeta"
+  required: [items, pagination]
+
+BlogPublicListResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Blog posts fetched" }
+    data:
+      $ref: "#/BlogPublicListPayload"
+  required: [status, data]
+
+BlogRecentPostsResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Recent blog posts fetched" }
+    data:
+      type: array
+      items: { $ref: "#/BlogPostCard" }
+  required: [status, data]
+
+BlogPublicGetResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Blog post fetched" }
+    data:
+      $ref: "#/BlogPostDetail"
+  required: [status, data]
+
+
+JobStatus:
+  type: string
+  enum: [Active, Paused, Draft]
+  description: Job visibility state for admin + website.
+
+JobLocation:
+  type: string
+  enum: [All, Remote, Onsite, "100% Remote"]
+
+JobType:
+  type: string
+  enum: [Full-Time, Part-Time, Contract, Internship, Temporary]
+
+Job:
+  type: object
+  description: Job posting record (API response shape).
+  properties:
+    jobCode: { type: string, example: "R-30454" }
+    category: { type: string, example: "Development" }
+    title: { type: string, example: "Frontend Engineer" }
+    description:
+      type: string
+      description: Brief description (max 500 chars).
+      example: "Build modern UIs for Worldwide Greeter dashboards."
+    jobDescription:
+      type: string
+      description: Full description (max 2000 chars).
+      example: "You will work with React, Vite..."
+    location: { $ref: "#/JobLocation" }
+    type: { $ref: "#/JobType" }
+    salaryType: { type: string, example: "Monthly" }
+    responsibilities:
+      type: array
+      items: { type: string }
+      example: ["Build UI components", "Write clean code"]
+    requiredQualifications:
+      type: array
+      items: { type: string }
+      example: ["2+ years React", "Good JS fundamentals"]
+    preferredQualifications:
+      type: array
+      items: { type: string }
+      example: ["Experience with RTK Query"]
+    status: { $ref: "#/JobStatus" }
+    postedAt:
+      type: string
+      format: date-time
+      nullable: true
+      example: "2026-01-15T10:20:30.000Z"
+    createdAt: { type: string, format: date-time }
+    updatedAt: { type: string, format: date-time }
+
+JobStats:
+  type: object
+  description: Application stats attached in admin list/get responses.
+  properties:
+    applied: { type: integer, example: 12 }
+    review: { type: integer, example: 5 }
+    interview: { type: integer, example: 2 }
+    rejected: { type: integer, example: 1 }
+
+JobWithStats:
+  allOf:
+    - $ref: "#/Job"
+    - $ref: "#/JobStats"
+
+JobCreateRequest:
+  type: object
+  required: [category, title, jobDescription, location, type, salaryType]
+  description: >
+    Create payload. You can send `description` OR `briefDescription`.
+    You can also send list fields as arrays OR newline-separated strings.
+  properties:
+    category: { type: string, example: "Development" }
+    title: { type: string, example: "Frontend Engineer" }
+
+    # backend accepts either
+    description: { type: string, example: "Brief description..." }
+    briefDescription: { type: string, example: "Brief description..." }
+
+    jobDescription: { type: string, example: "Full description..." }
+    location: { $ref: "#/JobLocation" }
+    type: { $ref: "#/JobType" }
+    salaryType: { type: string, example: "Monthly" }
+
+    responsibilities:
+      oneOf:
+        - type: array
+          items: { type: string }
+        - type: string
+          description: Newline-separated string.
+      example: ["Build UI components", "Write clean code"]
+
+    requiredQualifications:
+      oneOf:
+        - type: array
+          items: { type: string }
+        - type: string
+      example: ["2+ years React", "Good JS fundamentals"]
+
+    preferredQualifications:
+      oneOf:
+        - type: array
+          items: { type: string }
+        - type: string
+      example: ["Experience with RTK Query"]
+
+    status:
+      $ref: "#/JobStatus"
+
+JobUpdateRequest:
+  type: object
+  description: Partial update payload (same fields as create, all optional).
+  properties:
+    category: { type: string }
+    title: { type: string }
+    description: { type: string }
+    briefDescription: { type: string }
+    jobDescription: { type: string }
+    location: { $ref: "#/JobLocation" }
+    type: { $ref: "#/JobType" }
+    salaryType: { type: string }
+    responsibilities:
+      oneOf:
+        - type: array
+          items: { type: string }
+        - type: string
+    requiredQualifications:
+      oneOf:
+        - type: array
+          items: { type: string }
+        - type: string
+    preferredQualifications:
+      oneOf:
+        - type: array
+          items: { type: string }
+        - type: string
+    status: { $ref: "#/JobStatus" }
+
+JobStatusUpdateRequest:
+  type: object
+  required: [status]
+  properties:
+    status: { $ref: "#/JobStatus" }
+
+JobsKpis:
+  type: object
+  description: KPI mapping returned by backend for frontend cards.
+  properties:
+    approvedCount: { type: integer, description: All Jobs, example: 50 }
+    pendingCount: { type: integer, description: Active Jobs, example: 12 }
+    modificationCount: { type: integer, description: Paused Jobs, example: 6 }
+    deniedCount: { type: integer, description: Draft Jobs, example: 32 }
+
+JobsKpisResponse:
+  type: object
+  properties:
+    message: { type: string, example: "KPIs fetched" }
+    data: { $ref: "#/JobsKpis" }
+  required: [message, data]
+
+JobsAdminListResult:
+  type: object
+  properties:
+    items:
+      type: array
+      items: { $ref: "#/JobWithStats" }
+    page: { type: integer, example: 1 }
+    limit: { type: integer, example: 20 }
+    total: { type: integer, example: 100 }
+    totalPages: { type: integer, example: 5 }
+
+JobsAdminListResponse:
+  type: object
+  properties:
+    message: { type: string, example: "Jobs fetched" }
+    data:
+      type: object
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/JobWithStats" }
+        page: { type: integer }
+        limit: { type: integer }
+        total: { type: integer }
+        totalPages: { type: integer }
+  required: [message, data]
+
+
+JobsPublicListResponse:
+  type: object
+  properties:
+    message: { type: string, example: "Public jobs fetched" }
+    data: { $ref: "#/JobsAdminListResult" } # same shape but items are Job (no stats)
+  required: [message, data]
+
+JobsPublicGetResponse:
+  type: object
+  properties:
+    message: { type: string, example: "Public job fetched" }
+    data: { $ref: "#/Job" }
+  required: [message, data]
+
+JobsAdminCreateResponse:
+  type: object
+  properties:
+    message: { type: string, example: "Job created" }
+    data: { $ref: "#/Job" }
+  required: [message, data]
+
+JobsAdminGetResponse:
+  type: object
+  properties:
+    message: { type: string, example: "Job fetched" }
+    data: { $ref: "#/JobWithStats" }
+  required: [message, data]
+
+JobsAdminUpdateResponse:
+  type: object
+  properties:
+    message: { type: string, example: "Job updated" }
+    data: { $ref: "#/Job" }
+  required: [message, data]
+
+JobApplicationStatus:
+  type: string
+  enum: [New, Shortlisted, Approved, Rejected]
+  description: Application status used by admin workflow.
+
+JobApplicationWorkExperience:
+  type: object
+  properties:
+    title: { type: string, example: "Frontend Developer" }
+    company: { type: string, example: "Nevara Solutions" }
+    duration: { type: string, example: "2024 - 2025" }
+    details:
+      type: array
+      items: { type: string }
+      example: ["Built dashboards", "Worked with RTK Query"]
+  required: [title, company, duration]
+
+JobApplication:
+  type: object
+  description: Candidate job application record.
+  properties:
+    _id: { type: string, pattern: "^[a-fA-F0-9]{24}$" }
+    job:
+      type: string
+      description: Job ObjectId reference.
+      pattern: "^[a-fA-F0-9]{24}$"
+    jobCode: { type: string, example: "R-30454" }
+
+    name: { type: string, example: "John Doe" }
+    email: { type: string, format: email, example: "john@example.com" }
+    phone: { type: string, example: "+1 555 123 4567" }
+
+    residentialAddress: { type: string, example: "123 Street, Block A" }
+    city: { type: string, example: "Lahore" }
+    state: { type: string, example: "Punjab" }
+    country: { type: string, example: "Pakistan" }
+
+    languagesSpoken:
+      type: array
+      items: { type: string }
+      example: ["English", "Urdu"]
+
+    availability:
+      type: string
+      example: "Immediate"
+
+    proofOfWork:
+      type: array
+      items: { type: string }
+      description: URLs or references for proof of work.
+      example: ["https://github.com/user/repo", "https://portfolio.site"]
+
+    workExperience:
+      type: array
+      items: { $ref: "#/JobApplicationWorkExperience" }
+
+    resumeUrl:
+      type: string
+      description: Stored file path for resume.
+      example: "/job-applications/resumes/resume.pdf"
+
+    professionalPhotoUrl:
+      type: string
+      nullable: true
+      description: Stored file path for photo (optional).
+      example: "/job-applications/photos/photo.webp"
+
+    status: { $ref: "#/JobApplicationStatus" }
+    appliedAt: { type: string, format: date-time }
+    decisionAt: { type: string, format: date-time, nullable: true }
+    decisionNote: { type: string, nullable: true, example: "Strong profile, moved to interview." }
+
+    reviewedBy:
+      type: string
+      nullable: true
+      description: User ObjectId reference (admin who updated status).
+      pattern: "^[a-fA-F0-9]{24}$"
+
+    createdAt: { type: string, format: date-time }
+    updatedAt: { type: string, format: date-time }
+  required:
+    - job
+    - jobCode
+    - name
+    - email
+    - phone
+    - residentialAddress
+    - city
+    - state
+    - country
+    - availability
+    - resumeUrl
+    - status
+    - appliedAt
+
+JobApplicationCreateMultipart:
+  type: object
+  description: >
+    Multipart payload. Supports flattened keys; backend unflattens before validating.
+    Required file field: resume (PDF/DOCX). Optional file field: photo (JPG/PNG/WEBP).
+  properties:
+    jobCode: { type: string, example: "R-30454" }
+    name: { type: string, example: "John Doe" }
+    email: { type: string, format: email, example: "john@example.com" }
+    phone: { type: string, example: "+1 555 123 4567" }
+
+    residentialAddress: { type: string, example: "123 Street, Block A" }
+    city: { type: string, example: "Lahore" }
+    state: { type: string, example: "Punjab" }
+    country: { type: string, example: "Pakistan" }
+
+    languagesSpoken:
+      type: array
+      items: { type: string }
+      example: ["English", "Urdu"]
+
+    availability: { type: string, example: "Immediate" }
+
+    proofOfWork:
+      type: array
+      items: { type: string }
+      example: ["https://github.com/user/repo"]
+
+    workExperience:
+      type: array
+      items: { $ref: "#/JobApplicationWorkExperience" }
+
+    resume:
+      type: string
+      format: binary
+      description: Resume file (PDF or DOCX). REQUIRED.
+
+    photo:
+      type: string
+      format: binary
+      description: Optional professional photo (JPG/PNG/WEBP).
+
+  required:
+    - jobCode
+    - name
+    - email
+    - phone
+    - residentialAddress
+    - city
+    - state
+    - country
+    - availability
+    - resume
+
+JobApplicationListData:
+  type: object
+  properties:
+    items:
+      type: array
+      items: { $ref: "#/JobApplication" }
+    page: { type: integer, example: 1 }
+    limit: { type: integer, example: 20 }
+    total: { type: integer, example: 140 }
+    totalPages: { type: integer, example: 7 }
+  required: [items, page, limit, total, totalPages]
+
+JobApplicationListResponse:
+  type: object
+  properties:
+    message: { type: string, example: "Applications fetched" }
+    data: { $ref: "#/JobApplicationListData" }
+  required: [message, data]
+
+JobApplicationStatusUpdateRequest:
+  type: object
+  required: [status]
+  properties:
+    status: { $ref: "#/JobApplicationStatus" }
+    decisionNote:
+      type: string
+      nullable: true
+      description: Optional admin note (why shortlisted/rejected, etc).
+      example: "Rejected due to missing proof of work."
+
+JobApplicationStatusUpdateResponse:
+  type: object
+  properties:
+    message: { type: string, example: "Application status updated" }
+    data: { $ref: "#/JobApplication" }
+  required: [message, data]
+
+JobApplicationCreateResponse:
+  type: object
+  properties:
+    status: { type: string, example: "success" }
+    message: { type: string, example: "Application submitted successfully" }
+    data: { $ref: "#/JobApplication" }
+  required: [status, message, data]
+
+
+SquareConnectRequest:
+  type: object
+  required: [code, state]
+  properties:
+    code:
+      type: string
+      description: OAuth authorization code returned by Square.
+      example: "sq0cgp-xxxxxxxxxxxxxxxxxxxx"
+    state:
+      type: string
+      description: Must match the authenticated admin user id (req.user._id).
+      example: "65b3a2d3f1c2a9e4b7c1d0aa"
+
+SquareStatusResponse:
+  type: object
+  properties:
+    connected:
+      type: boolean
+      description: Whether Square is connected (based on stored connection record).
+      example: true
+    merchantId:
+      type: string
+      nullable: true
+      description: Square merchant id if connected.
+      example: "ML4Q2J8Y0VJ9K"
+  required: [connected]
+
+SquareAuthorizeUrlData:
+  type: object
+  properties:
+    url:
+      type: string
+      description: Square OAuth authorize URL.
+      example: "https://connect.squareup.com/oauth2/authorize?client_id=...&scope=..."
+  required: [url]
+
+SquareAuthorizeUrlResponse:
+  type: object
+  description: Standard API wrapper (sendResponse) returning the authorize URL.
+  properties:
+    status: { type: string, example: "success" }
+    data: { $ref: "#/SquareAuthorizeUrlData" }
+  required: [status, data]
+
+SquareMessageResponse:
+  type: object
+  description: Standard API wrapper (sendResponse) returning only a message.
+  properties:
+    status: { type: string, example: "success" }
+    message:
+      type: string
+      example: "Square Account Connected Successfully"
+  required: [status, message]
+
+MapCoordinate:
+  type: object
+  description: Latitude/Longitude coordinate.
+  properties:
+    latitude: { type: number, example: 31.5204 }
+    longitude: { type: number, example: 74.3587 }
+  required: [latitude, longitude]
+
+MapVehicleType:
+  type: string
+  enum: [car, bike]
+  description: >
+    Vehicle type to select travel mode. car => DRIVE, bike => TWO_WHEELER.
+
+MapRouteRequest:
+  type: object
+  required: [origin, destination]
+  properties:
+    origin: { $ref: "#/MapCoordinate" }
+    destination: { $ref: "#/MapCoordinate" }
+    vehicleType:
+      $ref: "#/MapVehicleType"
+      default: car
+
+MapPathPoint:
+  type: object
+  properties:
+    latitude: { type: number, example: 31.521 }
+    longitude: { type: number, example: 74.359 }
+  required: [latitude, longitude]
+
+MapRouteData:
+  type: object
+  description: Route result returned after decoding Google's encoded polyline.
+  properties:
+    path:
+      type: array
+      items: { $ref: "#/MapPathPoint" }
+      description: Decoded polyline points.
+    distanceKm:
+      type: string
+      description: Distance in kilometers (string formatted with 2 decimals).
+      example: "12.45"
+    durationSeconds:
+      type: integer
+      description: Duration in seconds (rounded down).
+      example: 845
+    durationText:
+      type: string
+      description: Display string in minutes.
+      example: "15 mins"
+  required: [path, distanceKm, durationSeconds, durationText]
+
+MapRouteResponse:
+  type: object
+  description: Standard API wrapper (sendResponse) returning route data.
+  properties:
+    status: { type: string, example: "success" }
+    data: { $ref: "#/MapRouteData" }
+  required: [status, data]

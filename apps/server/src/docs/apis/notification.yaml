@@ -1,0 +1,141 @@
+notificationList:
+  get:
+    tags: [Notification]
+    summary: List my notifications (cursor pagination)
+    description: >
+      Returns notifications for the authenticated user. Supports cursor pagination (`after`, `limit`)
+      and read filtering via `status` + `lastReadAt`.
+      - status=unread => read=false AND createdAt > lastReadAt
+      - status=read   => read=true OR createdAt <= lastReadAt
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: after
+        in: query
+        required: false
+        description: Cursor date (use `meta.nextCursor` from previous response).
+        schema: { type: string, format: date-time }
+        example: "2026-01-15T10:20:30.000Z"
+      - name: limit
+        in: query
+        required: false
+        description: Page size (string in code, but treat as number-like).
+        schema: { type: string }
+        example: "10"
+      - name: status
+        in: query
+        required: true
+        description: Filter notifications by read state.
+        schema:
+          type: string
+          enum: [read, unread]
+        example: "unread"
+      - name: lastReadAt
+        in: query
+        required: false
+        description: >
+          Timestamp used with `status` to compute read/unread sets.
+          If omitted, backend treats it as epoch.
+        schema: { type: string, format: date-time }
+        example: "2026-01-14T00:00:00.000Z"
+    responses:
+      "200":
+        description: Notifications list + cursor meta
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/NotificationListCursorResponse
+      "400":
+        description: Validation error (query)
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+notificationUnreadCount:
+  get:
+    tags: [Notification]
+    summary: Get unread notifications count
+    description: >
+      Returns unreadCount for authenticated user.
+      If `lastReadAt` is provided, count notifications created after that timestamp
+      with read != true.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: lastReadAt
+        in: query
+        required: false
+        schema: { type: string, format: date-time }
+        example: "2026-01-14T00:00:00.000Z"
+    responses:
+      "200":
+        description: Unread count
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/NotificationUnreadCountResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+notificationMarkOneRead:
+  patch:
+    tags: [Notification]
+    summary: Mark a notification as read
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Notification id.
+        schema:
+          type: string
+          pattern: "^[a-fA-F0-9]{24}$"
+        example: "65b3a2d3f1c2a9e4b7c1d0aa"
+    responses:
+      "200":
+        description: Marked as read
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/NotificationActionResponse
+      "404":
+        description: Notification not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+            
+notificationMarkAllRead:
+  patch:
+    tags: [Notification]
+    summary: Mark all notifications as read
+    description: >
+      Updates user's notification last-read timestamp (server-side) and effectively marks all as read.
+      Returns the updated user object (as implemented).
+    security:
+      - bearerAuth: []
+    responses:
+      "200":
+        description: All marked as read
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/NotificationMarkAllReadResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }

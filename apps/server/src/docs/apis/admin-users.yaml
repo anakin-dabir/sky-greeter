@@ -1,0 +1,204 @@
+adminUsersList:
+  get:
+    tags: [Admin Users]
+    summary: List internal admin users (SUPER_ADMIN)
+    description: >
+      Lists internal/admin users (roles in ADMIN_ROLES) with numeric pagination.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - name: page
+        in: query
+        required: false
+        schema: { type: integer, minimum: 1 }
+        example: 1
+      - name: limit
+        in: query
+        required: false
+        schema: { type: integer, minimum: 1, maximum: 100 }
+        example: 10
+      - name: role
+        in: query
+        required: false
+        description: Optional role filter (if your getAdminUsersSchema supports it).
+        schema: { type: string }
+        example: "SUPER_ADMIN"
+    responses:
+      "200":
+        description: Admin users list + numeric pagination meta
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/AdminUserListNumericResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "403":
+        description: Forbidden
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+adminUsersCreate:
+  post:
+    tags: [Admin Users]
+    summary: Create internal user and send invite (SUPER_ADMIN)
+    description: >
+      Creates an internal user (admin/concierge/etc), generates an invite token,
+      and emails an invitation link.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/CreateInternalUserRequest
+    responses:
+      "201":
+        description: User created & invitation sent
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/CreateInternalUserResponse
+      "409":
+        description: User already exists with this email
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+  
+adminUsersResendInvite:
+  post:
+    tags: [Admin Users]
+    summary: Resend invitation (SUPER_ADMIN)
+    description: >
+      Regenerates invite token and resends invite email.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: "^[a-fA-F0-9]{24}$"
+        example: "65b3a2d3f1c2a9e4b7c1d0aa"
+    responses:
+      "200":
+        description: Invitation resent
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/AdminUserActionResponse
+      "404":
+        description: User not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+adminUsersUpdateOrDelete:
+  patch:
+    tags: [Admin Users]
+    summary: Update internal user (SUPER_ADMIN)
+    description: >
+      Updates internal user fields (supports address.city -> address._city normalization server-side).
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: "^[a-fA-F0-9]{24}$"
+        example: "65b3a2d3f1c2a9e4b7c1d0aa"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/UpdateInternalUserRequest
+    responses:
+      "200":
+        description: User details updated successfully
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/AdminUserActionResponse
+      "404":
+        description: User not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+  delete:
+    tags: [Admin Users]
+    summary: Delete internal user (SUPER_ADMIN)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: "^[a-fA-F0-9]{24}$"
+        example: "65b3a2d3f1c2a9e4b7c1d0aa"
+    responses:
+      "200":
+        description: User deleted successfully
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/AdminUserActionResponse
+      "404":
+        description: User not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+adminUsersConcierges:
+  get:
+    tags: [Admin Users]
+    summary: List concierges (SUPER_ADMIN)
+    description: >
+      Lists concierge users (role=CONCIERGE) with numeric pagination.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - name: page
+        in: query
+        required: false
+        schema: { type: integer, minimum: 1 }
+        example: 1
+      - name: limit
+        in: query
+        required: false
+        schema: { type: integer, minimum: 1, maximum: 100 }
+        example: 10
+    responses:
+      "200":
+        description: Concierges list + numeric pagination meta
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/AdminUserListNumericResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "403":
+        description: Forbidden
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }

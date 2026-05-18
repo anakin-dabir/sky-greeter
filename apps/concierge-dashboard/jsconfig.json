@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@ui/*": ["../../packages/ui/src/*"],
+      "@config": ["../../packages/config/index"]
+    }
+  },
+  "include": ["src", "../../packages", "../server/src/utils/uploadToR2.js"]
+}

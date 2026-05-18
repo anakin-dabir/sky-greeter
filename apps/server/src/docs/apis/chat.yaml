@@ -1,0 +1,228 @@
+chatSupport:
+  post:
+    tags: [Chat]
+    summary: Start a support conversation
+    description: Opens or returns a conversation with the first available SUPPORT_ADMIN. No body required. Returns 503 if none exists.
+    security:
+      - bearerAuth: []
+    responses:
+      "200":
+        description: Support conversation returned
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/ChatConversationResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "503":
+        description: No support admin available
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+chatInit:
+  post:
+    tags: [Chat]
+    summary: Start or fetch a direct conversation
+    description: >
+      Finds or creates a direct conversation between the authenticated user and a target user.
+      Creates unreadCounts map for both participants if new.
+    security:
+      - bearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/ChatInitRequest
+    responses:
+      "200":
+        description: Conversation returned
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/ChatConversationResponse
+      "400":
+        description: Can't chat with self / validation error
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+chatGetConversationById:
+  get:
+    tags: [Chat]
+    summary: Get a conversation by id
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: "^[a-fA-F0-9]{24}$"
+        example: "65b3a2d3f1c2a9e4b7c1d0aa"
+    responses:
+      "200":
+        description: Conversation returned
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/ChatConversationResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "404":
+        description: Conversation not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+chatGetMessages:
+  get:
+    tags: [Chat]
+    summary: Get messages (cursor pagination)
+    description: >
+      Returns messages for a conversation using cursor pagination.
+      Cursor is a Date (createdAt) passed in `after`.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: conversation
+        in: query
+        required: true
+        schema:
+          type: string
+          pattern: "^[a-fA-F0-9]{24}$"
+        example: "65b3a2d3f1c2a9e4b7c1d0aa"
+      - name: after
+        in: query
+        required: false
+        description: Cursor (ISO date) to fetch messages before/after depending on sort (backend cursor helper).
+        schema:
+          type: string
+          format: date-time
+        example: "2026-01-15T10:20:30.000Z"
+      - name: limit
+        in: query
+        required: false
+        schema: { type: integer, minimum: 1, maximum: 50 }
+        example: 20
+    responses:
+      "200":
+        description: Messages list (cursor style)
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/ChatMessagesCursorResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+chatGetInbox:
+  get:
+    tags: [Chat]
+    summary: Get my inbox (conversations list)
+    description: >
+      Returns conversations for the authenticated user with lastMessage != null.
+      Uses cursor pagination and sorts by updatedAt desc.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: after
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+        example: "2026-01-15T10:20:30.000Z"
+      - name: limit
+        in: query
+        required: false
+        schema: { type: integer, minimum: 1, maximum: 50 }
+        example: 20
+    responses:
+      "200":
+        description: Inbox conversations
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/ChatInboxCursorResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+chatSendMessage:
+  post:
+    tags: [Chat]
+    summary: Send a message
+    description: >
+      Creates a new message in a conversation, updates conversation lastMessage,
+      increments unread count for target user, and triggers realtime + notification fanout.
+    security:
+      - bearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/ChatSendMessageRequest
+    responses:
+      "200":
+        description: Message created
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/ChatMessageResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "404":
+        description: Invalid conversation / not participant
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+chatMarkRead:
+  post:
+    tags: [Chat]
+    summary: Mark a conversation as read
+    description: >
+      Sets unread count for the authenticated user to 0 for the given conversation.
+      Emits a mark-read event for realtime sync.
+    security:
+      - bearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/ChatMarkReadRequest
+    responses:
+      "200":
+        description: Marked read
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/ChatMarkReadResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }

@@ -1,0 +1,1471 @@
+bookingAddOns:
+  get:
+    tags: [Booking]
+    summary: Get available add-ons (CUSTOMER, CONCIERGE, ADMIN)
+    description: Returns the list of enabled add-on services from the active pricing policy.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER, CONCIERGE, SUPER_ADMIN]
+    responses:
+      "200":
+        description: Add-ons list
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      key: { type: string, example: "WHEELCHAIR" }
+                      label: { type: string, example: "Wheelchair Assistance" }
+                      pricingType: { type: string, example: "FLAT" }
+                      unitPrice: { type: number, example: 25 }
+
+bookingStats:
+  get:
+    tags: [Booking]
+    summary: Get booking stats (CUSTOMER)
+    description: Aggregated KPIs for the customer dashboard.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER]
+    responses:
+      "200":
+        description: Booking stats
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: object
+                  properties:
+                    totalTrips: { type: integer, example: 24 }
+                    activeBookings: { type: integer, example: 3 }
+                    averageRating: { type: number, example: 4.8 }
+                    timeSaved: { type: string, example: "24hrs" }
+
+bookingQuote:
+  post:
+    tags: [Booking]
+    summary: Get a pricing quote (CUSTOMER, CONCIERGE, ADMIN)
+    description: Calculates a pricing quote based on the provided parameters without creating a booking.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER, CONCIERGE, SUPER_ADMIN]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [packageTier]
+            properties:
+              airport:
+                type: object
+                properties:
+                  code: { type: string, example: "JFK" }
+                  tier: { type: string, example: "TIER_1" }
+              packageTier: { type: string, enum: [SILVER, GOLD, PLATINUM], example: "GOLD" }
+              travelers:
+                type: object
+                properties:
+                  adults: { type: integer, example: 2 }
+                  children: { type: integer, example: 1 }
+              addOns:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    key: { type: string, example: "WHEELCHAIR" }
+                    quantity: { type: integer, example: 1 }
+              schedule:
+                type: object
+                properties:
+                  serviceDateTime: { type: string, format: date-time }
+                  bookingDateTime: { type: string, format: date-time }
+                  isPeakWindow: { type: boolean }
+    responses:
+      "200":
+        description: Quote calculated
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data: { type: object }
+
+bookingRoot:
+  get:
+    tags: [Booking]
+    summary: List bookings (role-aware)
+    description: |
+      Returns bookings list. Requires JWT.
+      - CUSTOMER / CONCIERGE: server injects current user into filter (participants)
+      - SUPER_ADMIN: sees broader data depending on backend config
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER, CONCIERGE, SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/QueryPage
+      - $ref: ../schemas/schemas.yaml#/QueryLimit
+      - $ref: ../schemas/schemas.yaml#/QueryBookingStatus
+      - $ref: ../schemas/schemas.yaml#/QueryFlightDateGte
+      - $ref: ../schemas/schemas.yaml#/QueryFlightDateLte
+    responses:
+      "200":
+        description: List of bookings + numeric pagination meta
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/BookingListNumericResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "403":
+        description: Forbidden
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+  post:
+    tags: [Booking]
+    summary: Create booking order (WEB)
+    description: |
+      CUSTOMER only. Creates an order and returns a payment link URL.
+      WEB flow returns { url } (tokens/cookies are unrelated here).
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/CreateBookingRequest
+    responses:
+      "200":
+        description: Payment link created
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/CreateBookingWebResponse
+      "400":
+        description: Validation error
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+bookingCreateApp:
+  post:
+    tags: [Booking]
+    summary: Create booking order (APP)
+    description: |
+      CUSTOMER only. Creates order and returns payment link URL.
+      APP flow also includes bookingId and orderId in response.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/CreateBookingRequest
+    responses:
+      "200":
+        description: Payment link created
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/CreateBookingAppResponse
+
+bookingById:
+  get:
+    tags: [Booking]
+    summary: Get booking by id
+    description: Generic getOne on booking model (role protected).
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER, CONCIERGE, SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+      - name: fields
+        in: query
+        required: false
+        description: Comma-separated fields selection (optional).
+        schema: { type: string }
+        example: "status,serviceType,flight,passenger"
+      - name: populate
+        in: query
+        required: false
+        description: Populate syntax `path:field1,field2;path2:field3` (optional).
+        schema: { type: string }
+        example: "concierge:firstName,lastName"
+    responses:
+      "200":
+        description: Booking retrieved
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/BookingGetOneResponse
+
+bookingStatus:
+  get:
+    tags: [Booking]
+    summary: Get booking payment status (CUSTOMER)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    responses:
+      "200":
+        description: Payment status
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/BookingPaymentStatusResponse
+
+customerDashboardBookings:
+  get:
+    tags: [Booking]
+    summary: Customer dashboard bookings
+    description: Dashboard-oriented booking list for the web client. Returns card-shaped items, tab counts, and pagination metadata.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER]
+    parameters:
+      - name: tab
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [upcoming, past, cancelled]
+          default: upcoming
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: search
+        in: query
+        required: false
+        schema: { type: string }
+      - name: startDate
+        in: query
+        required: false
+        schema: { type: string, format: date-time }
+      - name: endDate
+        in: query
+        required: false
+        schema: { type: string, format: date-time }
+      - $ref: ../schemas/schemas.yaml#/QueryPage
+      - $ref: ../schemas/schemas.yaml#/QueryLimit
+    responses:
+      "200":
+        description: Customer dashboard bookings fetched
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/BookingDashboardListResponse
+
+customerDashboardBookingById:
+  get:
+    tags: [Booking]
+    summary: Customer dashboard booking detail
+    description: Dashboard-oriented booking detail. Accepts Mongo `_id` or human booking id.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER]
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+        example: "WG2026-FKGJ039KF"
+    responses:
+      "200":
+        description: Customer dashboard booking fetched
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/BookingDashboardDetailResponse
+
+stripeWebhook:
+  post:
+    tags: [Booking]
+    summary: Stripe payment webhook (no auth)
+    description: Called by Stripe on checkout.session.completed events.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+    responses:
+      "200":
+        description: Acknowledged
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+
+modifyBooking:
+  patch:
+    tags: [Booking]
+    summary: Modify booking (CUSTOMER)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              flight:
+                type: object
+                properties:
+                  flightNo: { type: string, example: "AA100" }
+                  dateTime: { type: string, format: date-time, example: "2026-03-18T23:15:00.000Z" }
+                  gate: { type: string, example: "G12" }
+                  terminal: { type: string, example: "T4" }
+              pickupLocation: { type: string, example: "123 Main St, Denver, CO" }
+              dropOffLocation: { type: string, example: "Denver International Airport" }
+              specialInstructions: { type: string, example: "Please bring a wheelchair" }
+    responses:
+      "200":
+        description: Booking updated successfully
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+
+cancellationRequest:
+  post:
+    tags: [Booking]
+    summary: Request cancellation (CUSTOMER)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    responses:
+      "200":
+        description: Cancellation requested
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/CancellationRequestResponse
+
+rateConcierge:
+  patch:
+    tags: [Booking]
+    summary: Rate concierge (CUSTOMER)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/RateConciergeRequest
+    responses:
+      "200":
+        description: Rated successfully
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/RateConciergeResponse
+
+rateClient:
+  patch:
+    tags: [Booking Concierge]
+    summary: Rate client (CONCIERGE)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CONCIERGE]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/RateConciergeRequest
+    responses:
+      "200":
+        description: Client rated successfully
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+
+recentActivity:
+  get:
+    tags: [Booking]
+    summary: Recent activity (CUSTOMER, SUPER_ADMIN)
+    description: Returns last 3 recent non-draft bookings for dashboard summary.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER, SUPER_ADMIN]
+    responses:
+      "200":
+        description: Recent bookings
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/RecentActivityResponse
+
+pendingApprovals:
+  get:
+    tags: [Booking Admin]
+    summary: Pending approvals (SUPER_ADMIN)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    responses:
+      "200":
+        description: Pending approvals list
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/PendingApprovalsResponse
+
+approveBooking:
+  patch:
+    tags: [Booking Admin]
+    summary: Approve booking (SUPER_ADMIN)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    responses:
+      "200":
+        description: Booking approved
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/ApproveBookingResponse
+
+rejectBooking:
+  patch:
+    tags: [Booking Admin]
+    summary: Reject booking (SUPER_ADMIN)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    requestBody:
+      required: false
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/RejectBookingRequest
+    responses:
+      "200":
+        description: Booking rejected
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/RejectBookingResponse
+
+assignBooking:
+  post:
+    tags: [Booking Admin]
+    summary: Assign booking to concierge (SUPER_ADMIN)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/AssignBookingRequest
+    responses:
+      "200":
+        description: Assigned
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+
+dispatchList:
+  get:
+    tags: [Booking Admin]
+    summary: Dispatch list (SUPER_ADMIN)
+    description: Bookings awaiting assignment.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/QueryPage
+      - $ref: ../schemas/schemas.yaml#/QueryLimit
+      - $ref: ../schemas/schemas.yaml#/QueryBookingStatus
+      - $ref: ../schemas/schemas.yaml#/QueryFlightDateGte
+      - $ref: ../schemas/schemas.yaml#/QueryFlightDateLte
+    responses:
+      "200":
+        description: Dispatch bookings list
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/BookingListNumericResponse
+
+dispatchStatus:
+  patch:
+    tags: [Booking Concierge]
+    summary: Update dispatch status (CONCIERGE, SUPER_ADMIN)
+    description: |
+      Concierges can self-report their real-time status (scoped to own bookings).
+      Admins can update any booking. Concierge allowed values: PENDING, ACCEPTED, IN_PROGRESS, EN_ROUTE, ON_SITE, WITH_CLIENT, COMPLETED.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CONCIERGE, SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/UpdateDispatchStatusRequest
+    responses:
+      "200":
+        description: Updated
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+
+cancellationRequests:
+  get:
+    tags: [Booking Admin]
+    summary: Cancellation requests (SUPER_ADMIN)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/QueryPage
+      - $ref: ../schemas/schemas.yaml#/QueryLimit
+    responses:
+      "200":
+        description: Cancellation requests list
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/BookingListNumericResponse
+
+cancellationAccept:
+  post:
+    tags: [Booking Admin]
+    summary: Accept cancellation (SUPER_ADMIN)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/AcceptCancellationRequest
+    responses:
+      "200":
+        description: Cancellation accepted
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+
+flightWebhook:
+  post:
+    tags: [Booking]
+    summary: Flight status webhook
+    description: Receives provider flight status updates. Payload shape varies by provider.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              listener_id: { type: integer }
+              changed: { type: array, items: { type: string } }
+              flight:
+                type: object
+                properties:
+                  flight_iata: { type: string, example: "AA100" }
+                  ident_iata: { type: string, example: "AA100" }
+                  ident: { type: string, example: "AAL100" }
+                  status: { type: string, example: "en-route" }
+    responses:
+      "200":
+        description: Acknowledged
+        content:
+          application/json:
+            schema: { type: string, example: "ok" }
+
+flightStatus:
+  get:
+    tags: [Booking]
+    summary: Get live flight status
+    description: Returns real-time flight status from the configured flight data provider for the booking's flight.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER, CONCIERGE, SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    responses:
+      "200":
+        description: Flight status
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: object
+                  properties:
+                    status: { type: string, example: "en-route" }
+                    flightNo: { type: string, example: "AA100" }
+                    airline: { type: string, example: "AA" }
+                    departure:
+                      type: object
+                      properties:
+                        iata: { type: string }
+                        scheduled: { type: string, format: date-time }
+                        estimated: { type: string, format: date-time }
+                        delay: { type: integer }
+                        gate: { type: string }
+                        terminal: { type: string }
+                    arrival:
+                      type: object
+                      properties:
+                        iata: { type: string }
+                        scheduled: { type: string, format: date-time }
+                        estimated: { type: string, format: date-time }
+                        delay: { type: integer }
+                        gate: { type: string }
+                        terminal: { type: string }
+      "404":
+        description: Booking not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+adminPaymentTransactions:
+  get:
+    tags: [Booking Admin]
+    summary: Payment transactions list (SUPER_ADMIN)
+    description: Paginated list of booking payment transactions with search and status filtering.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/QueryPage
+      - $ref: ../schemas/schemas.yaml#/QueryLimit
+      - name: status
+        in: query
+        required: false
+        description: Filter by payment status (e.g. PAID, PENDING)
+        schema: { type: string }
+      - name: search
+        in: query
+        required: false
+        description: Search by bookingId or passenger name
+        schema: { type: string }
+    responses:
+      "200":
+        description: Payment transactions list
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      bookingId: { type: string }
+                      user:
+                        type: object
+                        properties:
+                          firstName: { type: string }
+                          lastName: { type: string }
+                          email: { type: string }
+                      payment:
+                        type: object
+                        properties:
+                          status: { type: string }
+                          amountPaid: { type: object }
+                      serviceType: { type: string }
+                      flight:
+                        type: object
+                        properties:
+                          flightNo: { type: string }
+                      createdAt: { type: string, format: date-time }
+                pagination:
+                  $ref: ../schemas/schemas.yaml#/NumericPaginationMeta
+
+adminRevenueStats:
+  get:
+    tags: [Booking Admin]
+    summary: Revenue statistics (SUPER_ADMIN)
+    description: Aggregated revenue stats from all paid bookings.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    responses:
+      "200":
+        description: Revenue stats
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: object
+                  properties:
+                    totalRevenue: { type: number, example: 12500.00 }
+                    addOnRevenue: { type: number, example: 1200.00 }
+                    platformFee: { type: number, example: 1875.00 }
+                    totalTransactions: { type: integer, example: 48 }
+                    completedBookings: { type: integer, example: 42 }
+
+adminBookingDetails:
+  get:
+    tags: [Booking Admin]
+    summary: Full booking details (SUPER_ADMIN)
+    description: Returns the full booking document with populated user and concierge.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    responses:
+      "200":
+        description: Full booking document
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data: { type: object }
+      "404":
+        description: Booking not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+updateBookingDetails:
+  patch:
+    tags: [Booking Admin]
+    summary: Update booking details (SUPER_ADMIN)
+    description: Partial update of booking fields. Critical fields require PENDING status.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              passenger:
+                type: object
+                properties:
+                  firstName: { type: string }
+                  lastName: { type: string }
+                  phoneNo: { type: string }
+                  email: { type: string }
+              flight:
+                type: object
+                properties:
+                  flightNo: { type: string }
+                  airline: { type: string }
+                  dateTime: { type: string, format: date-time }
+              serviceType: { type: string }
+              price:
+                type: object
+                properties:
+                  basePrice: { type: number }
+    responses:
+      "200":
+        description: Updated
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+
+reassignBooking:
+  post:
+    tags: [Booking Admin]
+    summary: Reassign booking to another concierge (SUPER_ADMIN)
+    description: Swaps the assigned concierge on an existing booking. Booking must not be COMPLETED or CANCELLED.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [userId]
+            properties:
+              userId:
+                type: string
+                description: ObjectId of the new concierge
+                example: "64f1a2b3c4d5e6f7a8b9c0d1"
+    responses:
+      "200":
+        description: Reassigned
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+
+updateBookingStatus:
+  patch:
+    tags: [Booking Admin]
+    summary: Update booking status (SUPER_ADMIN)
+    description: Directly update the top-level status and/or subStatus of a booking.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status: { type: string, enum: [ORDER, ADMIN_REVIEW, PENDING, ACTIVE, CANCELLED, COMPLETED] }
+              subStatus: { type: string }
+    responses:
+      "200":
+        description: Status updated
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: object
+                  properties:
+                    status: { type: string }
+                    subStatus: { type: string }
+
+updateBookingPaymentStatus:
+  patch:
+    tags: [Booking Admin]
+    summary: Update booking payment status (SUPER_ADMIN)
+    description: Update the payment status of a booking. May sync booking status depending on payment state.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [status]
+            properties:
+              status: { type: string, enum: [PENDING, COMPLETED, APPROVED, CANCELED, FAILED] }
+              note: { type: string }
+              receiptId: { type: string }
+              receiptUrl: { type: string }
+    responses:
+      "200":
+        description: Payment status updated
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+
+cancellationReject:
+  post:
+    tags: [Booking Admin]
+    summary: Reject cancellation request (SUPER_ADMIN)
+    description: Rejects a customer's cancellation request and restores the booking to its previous subStatus.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    requestBody:
+      required: false
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              reason: { type: string, description: "Optional rejection reason" }
+    responses:
+      "200":
+        description: Cancellation rejected
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+
+conciergeStats:
+  get:
+    tags: [Booking Concierge]
+    summary: Concierge assignment stats (CONCIERGE)
+    description: KPIs for the concierge dashboard.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CONCIERGE]
+    responses:
+      "200":
+        description: Concierge stats
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: object
+                  properties:
+                    totalEarnings: { type: number, example: 8450.00 }
+                    todayEarnings: { type: number, example: 285.00 }
+                    monthEarnings: { type: number, example: 1240.00 }
+                    completedJobs: { type: integer, example: 42 }
+                    rating: { type: number, example: 4.8 }
+                    ratingCount: { type: integer, example: 127 }
+
+conciergeAssignments:
+  get:
+    tags: [Booking Concierge]
+    summary: List concierge assignments (CONCIERGE)
+    description: Paginated list of the concierge's own assignments with status filtering and search.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CONCIERGE]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/QueryPage
+      - $ref: ../schemas/schemas.yaml#/QueryLimit
+      - name: status
+        in: query
+        required: false
+        description: "Filter: upcoming (PENDING+ACTIVE), completed, cancelled"
+        schema: { type: string, enum: [upcoming, completed, cancelled] }
+      - name: search
+        in: query
+        required: false
+        description: Search by bookingId or passenger name
+        schema: { type: string }
+    responses:
+      "200":
+        description: Assignments list
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: object
+                  properties:
+                    data:
+                      type: array
+                      items: { type: object }
+                    pagination:
+                      $ref: ../schemas/schemas.yaml#/NumericPaginationMeta
+
+bookingTracking:
+  get:
+    tags: [Booking]
+    summary: Get booking tracking (CUSTOMER)
+    description: |
+      Returns the concierge's live location, the airport/destination coordinates, and the calculated route between them.
+      Intended for polling — call every 15–30 seconds while the booking is active.
+      `route` is `null` if the concierge has not yet reported a location or the airport has no coordinates.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    responses:
+      "200":
+        description: Tracking data fetched
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: object
+                  properties:
+                    dispatchStatus: { type: string, example: "EN_ROUTE" }
+                    bookingStatus: { type: string, example: "ACTIVE" }
+                    concierge:
+                      type: object
+                      nullable: true
+                      properties:
+                        name: { type: string }
+                        avatar: { type: string, nullable: true }
+                        phone: { type: string, nullable: true }
+                    conciergeLocation:
+                      type: object
+                      nullable: true
+                      properties:
+                        latitude: { type: number, example: 40.6413 }
+                        longitude: { type: number, example: -73.7781 }
+                        updatedAt: { type: string, format: date-time }
+                    destination:
+                      type: object
+                      nullable: true
+                      properties:
+                        latitude: { type: number, example: 40.6413 }
+                        longitude: { type: number, example: -73.7781 }
+                        name: { type: string, example: "John F. Kennedy International Airport" }
+                        code: { type: string, example: "JFK" }
+                    route:
+                      type: object
+                      nullable: true
+                      properties:
+                        path: { type: array, items: { type: object, properties: { latitude: { type: number }, longitude: { type: number } } } }
+                        distanceKm: { type: string, example: "12.40" }
+                        durationSeconds: { type: integer, example: 1320 }
+                        durationText: { type: string, example: "22 mins" }
+      "404":
+        description: Booking not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+updateConciergeLocation:
+  patch:
+    tags: [Booking Concierge]
+    summary: Update concierge live location (CONCIERGE)
+    description: |
+      Concierge reports their current GPS coordinates for the active assignment.
+      Should be called every 10–15 seconds while en route.
+      Fails if the booking is COMPLETED, CANCELLED, or does not belong to the concierge.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CONCIERGE]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [latitude, longitude]
+            properties:
+              latitude: { type: number, minimum: -90, maximum: 90, example: 40.6413 }
+              longitude: { type: number, minimum: -180, maximum: 180, example: -73.7781 }
+    responses:
+      "200":
+        description: Location updated
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: object
+                  properties:
+                    latitude: { type: number }
+                    longitude: { type: number }
+                    updatedAt: { type: string, format: date-time }
+      "400":
+        description: Invalid booking id or validation error
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "404":
+        description: Active assignment not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+conciergeAssignmentTracking:
+  get:
+    tags: [Booking Concierge]
+    summary: Get assignment tracking (CONCIERGE)
+    description: |
+      Returns the concierge's last reported location, the airport/destination coordinates, and the calculated route.
+      Useful for the concierge's own map view showing distance remaining to the airport.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CONCIERGE]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    responses:
+      "200":
+        description: Tracking data fetched
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: object
+                  properties:
+                    dispatchStatus: { type: string, example: "EN_ROUTE" }
+                    bookingStatus: { type: string, example: "ACTIVE" }
+                    currentLocation:
+                      type: object
+                      nullable: true
+                      properties:
+                        latitude: { type: number }
+                        longitude: { type: number }
+                        updatedAt: { type: string, format: date-time }
+                    destination:
+                      type: object
+                      nullable: true
+                      properties:
+                        latitude: { type: number }
+                        longitude: { type: number }
+                        name: { type: string }
+                        code: { type: string }
+                    route:
+                      type: object
+                      nullable: true
+                      properties:
+                        path: { type: array, items: { type: object } }
+                        distanceKm: { type: string }
+                        durationSeconds: { type: integer }
+                        durationText: { type: string }
+      "404":
+        description: Assignment not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+conciergeAssignmentById:
+  get:
+    tags: [Booking Concierge]
+    summary: Get assignment detail (CONCIERGE)
+    description: Full detail for a single assignment belonging to the authenticated concierge. Returns 404 if the booking does not exist or belongs to a different concierge.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CONCIERGE]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    responses:
+      "200":
+        description: Assignment detail fetched
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: object
+                  properties:
+                    _id: { type: string, example: "64f1a2b3c4d5e6f7a8b9c0d1" }
+                    bookingId: { type: string, example: "WG2026-FKGJ039KF" }
+                    status: { type: string, example: "ACTIVE" }
+                    subStatus: { type: string, example: "ACTIVE" }
+                    dispatchStatus: { type: string, example: "EN_ROUTE" }
+                    serviceType: { type: string, example: "ARRIVAL" }
+                    reservationType: { type: string, example: "PRIVATE" }
+                    packageTier: { type: string, example: "GOLD" }
+                    priority: { type: string, example: "NORMAL" }
+                    isFlagged: { type: boolean, example: false }
+                    createdAt: { type: string, format: date-time }
+                    assignment: { type: object }
+                    earnings: { type: number, example: 120.00 }
+                    flight:
+                      type: object
+                      properties:
+                        airport: { type: object }
+                        flightNo: { type: string, example: "AA100" }
+                        airline: { type: string, example: "American Airlines" }
+                        terminal: { type: string, example: "T4" }
+                        gate: { type: string, example: "G12" }
+                        dateTime: { type: string, format: date-time }
+                        status: { type: string, example: "on-time" }
+                    passenger:
+                      type: object
+                      properties:
+                        firstName: { type: string }
+                        lastName: { type: string }
+                        title: { type: string }
+                        email: { type: string }
+                        phone: { type: string }
+                        language: { type: string }
+                        gender: { type: string }
+                        note: { type: string }
+                        travelingWithChildren: { type: boolean }
+                        lookingForCarSeat: { type: boolean }
+                        carSeatDetails: { type: object }
+                        specialServices: { type: array, items: { type: string } }
+                    extras:
+                      type: object
+                      properties:
+                        adults: { type: integer }
+                        children: { type: integer }
+                        infants: { type: integer }
+                        bags: { type: integer }
+                        pets: { type: integer }
+                        carSeats: { type: integer }
+                    coordination:
+                      type: object
+                      properties:
+                        dropOff: { type: object }
+                        chauffeur: { type: object }
+                        driverName: { type: string }
+                        emergencyContact: { type: object }
+                        additionalInstructions: { type: string }
+                    pickupLocation: { type: object }
+                    dropOffLocation: { type: object }
+                    selectedAddOns: { type: array, items: { type: object } }
+                    client:
+                      type: object
+                      nullable: true
+                      properties:
+                        _id: { type: string }
+                        name: { type: string }
+                        email: { type: string }
+                        phone: { type: string }
+                        avatar: { type: string }
+      "400":
+        description: Invalid booking id
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "404":
+        description: Assignment not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+conciergeAssignmentStatus:
+  patch:
+    tags: [Booking Concierge]
+    summary: Update assignment status (CONCIERGE)
+    description: |
+      Concierge self-reports their real-time assignment status. Validates transitions —
+      you can only move forward through the flow, not skip steps or go backwards.
+
+      **Flow:** `ACCEPTED → EN_ROUTE → ON_SITE → IN_PROGRESS → WITH_CLIENT → COMPLETED`
+
+      Transition rules:
+      - `ACCEPTED` ← from ASSIGNED, ACCEPTED, or PENDING
+      - `EN_ROUTE` ← from ACCEPTED
+      - `ON_SITE` ← from EN_ROUTE
+      - `IN_PROGRESS` ← from ON_SITE
+      - `WITH_CLIENT` ← from IN_PROGRESS
+      - `COMPLETED` ← from WITH_CLIENT, IN_PROGRESS, or ON_SITE
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CONCIERGE]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [status]
+            properties:
+              status:
+                type: string
+                enum: [ACCEPTED, EN_ROUTE, ON_SITE, IN_PROGRESS, WITH_CLIENT, COMPLETED]
+                example: "EN_ROUTE"
+    responses:
+      "200":
+        description: Status updated
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: object
+                  properties:
+                    dispatchStatus: { type: string, example: "EN_ROUTE" }
+      "400":
+        description: Invalid status or transition
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "404":
+        description: Booking not found or not assigned to you
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+assignmentStart:
+  post:
+    tags: [Booking Concierge]
+    summary: Start assignment (CONCIERGE)
+    description: Starts an accepted assignment. Sets status to ACTIVE.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CONCIERGE]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    responses:
+      "200":
+        description: Started
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: object
+                  properties:
+                    status: { type: string, example: "ACTIVE" }
+                    subStatus: { type: string, example: "ACTIVE" }
+
+assignmentAccept:
+  post:
+    tags: [Booking Concierge]
+    summary: Accept assignment (CONCIERGE)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CONCIERGE]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    responses:
+      "200":
+        description: Accepted
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/AssignmentActionResponse
+
+assignmentReject:
+  post:
+    tags: [Booking Concierge]
+    summary: Reject assignment (CONCIERGE)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CONCIERGE]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    responses:
+      "200":
+        description: Rejected
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+
+assignmentCancel:
+  post:
+    tags: [Booking Concierge]
+    summary: Cancel assignment (CONCIERGE)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CONCIERGE]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    responses:
+      "200":
+        description: Cancelled
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+
+assignmentFlag:
+  patch:
+    tags: [Booking Concierge]
+    summary: Flag assignment (CONCIERGE)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CONCIERGE]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    requestBody:
+      required: false
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              reason:
+                type: string
+                example: "Passenger not reachable"
+    responses:
+      "200":
+        description: Assignment flagged
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: object
+                  properties:
+                    isFlagged: { type: boolean, example: true }
+                    flagReason: { type: string, example: "Passenger not reachable" }

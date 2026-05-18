@@ -1,0 +1,459 @@
+profileVerification:
+  get:
+    tags: [Profile]
+    summary: Get verification overview
+    description: Returns the verification status and details for the authenticated user.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER, CONCIERGE, SUPER_ADMIN]
+    responses:
+      "200":
+        description: Verification overview
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: object
+                  properties:
+                    verified: { type: boolean }
+                    verification:
+                      type: object
+                      properties:
+                        requestedAt: { type: string, format: date-time }
+                        verifiedAt: { type: string, format: date-time }
+                        hasLegalSsn: { type: boolean }
+                    createdAt: { type: string, format: date-time }
+                    updatedAt: { type: string, format: date-time }
+
+profileRoot:
+  get:
+    tags: [Profile Admin]
+    summary: List customer profiles (SUPER_ADMIN)
+    description: >
+      Role-protected list of CUSTOMER profiles with analytics fields via server pipeline.
+      Uses numeric pagination.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/QueryPage
+      - $ref: ../schemas/schemas.yaml#/QueryLimit
+    responses:
+      "200":
+        description: Customer profiles list + numeric pagination meta
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/ProfileListNumericResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "403":
+        description: Forbidden
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+  patch:
+    tags: [Profile]
+    summary: Update my profile (CUSTOMER / CONCIERGE / SUPER_ADMIN)
+    description: >
+      Updates the authenticated user's profile fields. Supports optional profile image upload
+      via multipart/form-data field `img_url` (max 1 file; JPG/PNG/WEBP).  
+      Returns the updated user document.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER, CONCIERGE, SUPER_ADMIN]
+    requestBody:
+      required: true
+      content:
+        multipart/form-data:
+          schema:
+            $ref: ../schemas/schemas.yaml#/UpdateProfileRequest
+    responses:
+      "200":
+        description: Profile updated
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/UpdateProfileResponse
+      "400":
+        description: Validation error
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "404":
+        description: Profile not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+profileById:
+  get:
+    tags: [Profile Admin]
+    summary: Get user profile by id (SUPER_ADMIN)
+    description: Generic getOne on User model (admin-only in routes config).
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+      - name: fields
+        in: query
+        required: false
+        description: Comma-separated fields selection (optional).
+        schema: { type: string }
+        example: "firstName,lastName,email,phoneNo,createdAt"
+      - name: populate
+        in: query
+        required: false
+        description: Populate syntax `path:field1,field2;path2:field3` (optional).
+        schema: { type: string }
+    responses:
+      "200":
+        description: User profile retrieved
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/ProfileGetOneResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "403":
+        description: Forbidden
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "404":
+        description: Not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+conciergeProfile:
+  get:
+    tags: [Profile Admin]
+    summary: Get concierge profile (SUPER_ADMIN)
+    description: Returns a concierge's full profile with analytics summary.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    responses:
+      "200":
+        description: Concierge profile
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data: { type: object }
+      "404":
+        description: Concierge not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+conciergeJobs:
+  get:
+    tags: [Profile Admin]
+    summary: Get concierge jobs (SUPER_ADMIN)
+    description: Paginated list of bookings assigned to a concierge.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+      - $ref: ../schemas/schemas.yaml#/QueryPage
+      - $ref: ../schemas/schemas.yaml#/QueryLimit
+      - name: status
+        in: query
+        required: false
+        description: Filter by booking status
+        schema: { type: string }
+    responses:
+      "200":
+        description: Concierge jobs list
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: array
+                  items: { type: object }
+                meta:
+                  type: object
+                  properties:
+                    currentPage: { type: integer }
+                    totalPages: { type: integer }
+                    totalDocuments: { type: integer }
+                    hasNextPage: { type: boolean }
+                    hasPrevPage: { type: boolean }
+
+conciergeReviews:
+  get:
+    tags: [Profile Admin]
+    summary: Get concierge reviews (SUPER_ADMIN)
+    description: Paginated list of reviews for a concierge sourced from bookings.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+      - $ref: ../schemas/schemas.yaml#/QueryPage
+      - $ref: ../schemas/schemas.yaml#/QueryLimit
+    responses:
+      "200":
+        description: Concierge reviews list
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: array
+                  items: { type: object }
+                meta:
+                  type: object
+                  properties:
+                    currentPage: { type: integer }
+                    totalPages: { type: integer }
+                    totalDocuments: { type: integer }
+
+conciergePayments:
+  get:
+    tags: [Profile Admin]
+    summary: Get concierge payments (SUPER_ADMIN)
+    description: Paginated list of payment transactions for a concierge.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+      - $ref: ../schemas/schemas.yaml#/QueryPage
+      - $ref: ../schemas/schemas.yaml#/QueryLimit
+    responses:
+      "200":
+        description: Concierge payments list
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: array
+                  items: { type: object }
+                meta:
+                  type: object
+                  properties:
+                    currentPage: { type: integer }
+                    totalPages: { type: integer }
+                    totalDocuments: { type: integer }
+
+customerBookingHistory:
+  get:
+    tags: [Profile Admin]
+    summary: Get customer booking history (SUPER_ADMIN)
+    description: Paginated list of a customer's bookings.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+      - $ref: ../schemas/schemas.yaml#/QueryPage
+      - $ref: ../schemas/schemas.yaml#/QueryLimit
+    responses:
+      "200":
+        description: Customer bookings
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: array
+                  items: { type: object }
+                meta:
+                  type: object
+                  properties:
+                    currentPage: { type: integer }
+                    totalPages: { type: integer }
+                    totalDocuments: { type: integer }
+
+customerLastBooking:
+  get:
+    tags: [Profile Admin]
+    summary: Get customer's last booking (SUPER_ADMIN)
+    description: Returns the most recent booking for a customer.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    responses:
+      "200":
+        description: Last booking (or null)
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data: { type: object, nullable: true }
+
+customerKyc:
+  get:
+    tags: [Profile Admin]
+    summary: Get customer KYC data (SUPER_ADMIN)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    responses:
+      "200":
+        description: KYC document (or null)
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data: { type: object, nullable: true }
+
+customerFlag:
+  patch:
+    tags: [Profile Admin]
+    summary: Flag customer account (SUPER_ADMIN)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    requestBody:
+      required: false
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              reason: { type: string }
+    responses:
+      "200":
+        description: Account flagged
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+
+customerSuspend:
+  patch:
+    tags: [Profile Admin]
+    summary: Suspend customer account (SUPER_ADMIN)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    requestBody:
+      required: false
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              reason: { type: string }
+    responses:
+      "200":
+        description: Account suspended
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+
+customerRemove:
+  delete:
+    tags: [Profile Admin]
+    summary: Remove customer account (SUPER_ADMIN)
+    description: Permanently deletes the customer account.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    responses:
+      "200":
+        description: Account removed
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+
+getConciergesToAssign:
+  get:
+    tags: [Profile Admin]
+    summary: Get concierges to assign (SUPER_ADMIN)
+    description: >
+      Returns a paginated list of concierges filtered by city.
+      Requires query param `address._city`.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/QueryPage
+      - $ref: ../schemas/schemas.yaml#/QueryLimit
+      - name: address._city
+        in: query
+        required: true
+        description: City name used to filter concierges for assignment.
+        schema: { type: string }
+        example: "New York"
+    responses:
+      "200":
+        description: Concierges list + numeric pagination meta
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/ConciergeAssignListNumericResponse
+      "400":
+        description: Validation error
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "403":
+        description: Forbidden
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }

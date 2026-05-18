@@ -1,0 +1,99 @@
+callToken:
+  post:
+    tags: [Call]
+    summary: Get Twilio call token (CUSTOMER)
+    description: |
+      Generates a Twilio Access Token for the customer to initiate a voice call to the assigned concierge via the Twilio Voice SDK.
+
+      **Client flow:**
+      1. Call this endpoint with the active `bookingId`
+      2. Use the returned `token` to initialise the Twilio Voice SDK
+      3. Place the call using the SDK, passing `bookingId` as a custom parameter — Twilio will route it through the voice webhook
+
+      Only works for bookings in `PENDING`, `ACTIVE`, or `ADMIN_REVIEW` status with an assigned concierge.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [bookingId]
+            properties:
+              bookingId:
+                type: string
+                description: MongoDB ObjectId of the active booking
+                example: "64f1a2b3c4d5e6f7a8b9c0d1"
+    responses:
+      "200":
+        description: Call token generated
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: object
+                  properties:
+                    token:
+                      type: string
+                      description: Twilio Access Token JWT (TTL 1 hour)
+                    bookingId:
+                      type: string
+                    conciergePhone:
+                      type: string
+                      description: Concierge phone number (for display purposes)
+                      example: "+12125551234"
+      "400":
+        description: Invalid booking id or concierge has no phone
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "404":
+        description: Active booking not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+callVoiceWebhook:
+  post:
+    tags: [Call]
+    summary: Twilio voice webhook (no auth)
+    description: |
+      TwiML webhook called by Twilio when the customer initiates a call via the Twilio Voice SDK.
+      Looks up the concierge's phone number from the `bookingId` parameter and returns TwiML to connect the call.
+
+      **Do not call this endpoint directly.** It is only meant to be invoked by Twilio.
+      Requests are validated using the Twilio signature header (`X-Twilio-Signature`).
+    requestBody:
+      required: true
+      content:
+        application/x-www-form-urlencoded:
+          schema:
+            type: object
+            properties:
+              bookingId: { type: string, description: "MongoDB ObjectId of the booking" }
+              CallSid: { type: string }
+              From: { type: string }
+    responses:
+      "200":
+        description: TwiML response to dial the concierge
+        content:
+          text/xml:
+            schema:
+              type: string
+              example: |
+                <?xml version="1.0" encoding="UTF-8"?>
+                <Response>
+                  <Dial callerId="+15005550006" timeout="30">
+                    <Number>+12125551234</Number>
+                  </Dial>
+                </Response>
+      "403":
+        description: Invalid Twilio signature
+      "404":
+        description: Concierge not found

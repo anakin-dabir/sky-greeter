@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@plugin '../theme/index.js';
+@source '../**/*.{js,ts,jsx,tsx}';
+@source "../../../../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}";
+
+@media (max-width: 768px) {
+  html[style*="scrollbar-gutter: stable"] {
+    scrollbar-gutter: auto !important;
+  }
+}
+
+html[style*="scrollbar-gutter: stable"] {
+  background-color: rgb(0 0 0 / 0.5);
+  z-index: 9999;
+}

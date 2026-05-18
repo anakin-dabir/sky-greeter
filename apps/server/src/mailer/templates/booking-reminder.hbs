@@ -1,0 +1,76 @@
+<html>
+  <head>
+    <style>
+      body, html { margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f4f6f8; color: #1f2937; }
+      .container { max-width: 620px; margin: 24px auto; background-color: #ffffff; border-radius: 18px; overflow: hidden; border: 1px solid #e5e7eb; }
+      .header { padding: 28px 28px 18px; text-align: center; border-bottom: 1px solid #eef2f7; }
+      .header img { height: 32px; }
+      .title { font-size: 28px; font-weight: 700; margin: 18px 0 8px; color: #001c34; }
+      .subtitle { font-size: 15px; color: #667085; margin: 0; }
+      .content { padding: 24px 28px; }
+      .highlight-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff; border-radius: 16px; padding: 20px; margin-bottom: 24px; text-align: center; }
+      .highlight-box .time { font-size: 42px; font-weight: 800; margin: 8px 0; }
+      .highlight-box .label { font-size: 15px; opacity: 0.95; }
+      .section { border: 1px solid #eef2f7; border-radius: 14px; padding: 16px 18px; margin-bottom: 18px; }
+      .row { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid #f5f7fa; }
+      .row:last-child { border-bottom: 0; }
+      .label { color: #6b7280; font-size: 14px; }
+      .value { color: #001c34; font-size: 14px; font-weight: 600; text-align: right; }
+      .note { background: #fef3c7; color: #92400e; font-size: 13px; padding: 12px 14px; border-radius: 12px; margin-bottom: 18px; border-left: 4px solid #f59e0b; }
+      .list { margin: 0 0 18px 18px; padding: 0; color: #4b5563; font-size: 14px; line-height: 1.8; }
+      .button { display: inline-block; padding: 14px 24px; background: #001c34; color: #ffffff !important; text-decoration: none; border-radius: 999px; font-weight: 700; margin: 8px 8px 8px 0; }
+      .button-secondary { background: #ffffff; color: #001c34 !important; border: 2px solid #001c34; }
+      .footer { padding: 0 28px 24px; color: #6b7280; font-size: 13px; line-height: 1.6; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <img src="https://assets.worldwidegreeter.com/logo/logo-light-bg-v2.svg" alt="Worldwide Greeter" />
+        <div class="title">Your Service is Coming Up!</div>
+        <p class="subtitle">This is a friendly reminder about your upcoming airport concierge service.</p>
+      </div>
+
+      <div class="content">
+        <div class="highlight-box">
+          <div class="label">Service in</div>
+          <div class="time">{{timeUntilService}}</div>
+          <div class="label">{{serviceDate}} at {{serviceTime}}</div>
+        </div>
+
+        <div class="note">
+          ⏰ Please ensure you arrive at the airport on time. Your concierge will be waiting for you at the designated meeting point.
+        </div>
+
+        <div class="section">
+          <div class="row"><div class="label">Booking ID:</div><div class="value">{{bookingId}}</div></div>
+          <div class="row"><div class="label">Passenger:</div><div class="value">{{passengerName}}</div></div>
+          <div class="row"><div class="label">Flight:</div><div class="value">{{flightNo}}</div></div>
+          <div class="row"><div class="label">Airport:</div><div class="value">{{airport}}</div></div>
+          <div class="row"><div class="label">Package:</div><div class="value">{{packageTier}}</div></div>
+          <div class="row"><div class="label">Service Type:</div><div class="value">{{serviceType}}</div></div>
+          {{#if conciergeName}}
+          <div class="row"><div class="label">Your Concierge:</div><div class="value">{{conciergeName}}</div></div>
+          {{/if}}
+        </div>
+
+        <ul class="list">
+          <li><strong>Meeting Point:</strong> {{meetingPoint}}</li>
+          <li><strong>What to bring:</strong> Your booking confirmation and valid ID</li>
+          <li><strong>Need help?</strong> Contact us anytime via the app or call support</li>
+        </ul>
+
+        <a href="{{dashboardUrl}}" class="button">View Booking Details</a>
+        {{#if trackingUrl}}
+        <a href="{{trackingUrl}}" class="button button-secondary">Track Live</a>
+        {{/if}}
+      </div>
+
+      <div class="footer">
+        Have questions? We're here to help!<br />
+        Support: +1 800 705 5518<br />
+        Email: info@worldwidegreeter.com
+      </div>
+    </div>
+  </body>
+</html>

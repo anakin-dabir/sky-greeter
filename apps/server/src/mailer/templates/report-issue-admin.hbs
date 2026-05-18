@@ -1,0 +1,79 @@
+<html>
+  <head>
+    <style>
+      body, html { margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f4f6f8; color: #1f2937; }
+      .container { max-width: 620px; margin: 24px auto; background-color: #ffffff; border-radius: 18px; overflow: hidden; border: 1px solid #e5e7eb; }
+      .header { padding: 28px 28px 18px; text-align: center; border-bottom: 1px solid #eef2f7; }
+      .header img { height: 32px; }
+      .title { font-size: 26px; font-weight: 700; margin: 18px 0 8px; color: #dc2626; }
+      .subtitle { font-size: 15px; color: #667085; margin: 0; }
+      .content { padding: 24px 28px; }
+      .alert { background: #fef2f2; border-left: 4px solid #dc2626; border-radius: 8px; padding: 14px 16px; margin-bottom: 20px; font-size: 14px; color: #991b1b; }
+      .section { border: 1px solid #eef2f7; border-radius: 14px; padding: 16px 18px; margin-bottom: 18px; }
+      .section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #9ca3af; margin-bottom: 12px; }
+      .row { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid #f5f7fa; }
+      .row:last-child { border-bottom: 0; }
+      .label { color: #6b7280; font-size: 14px; }
+      .value { color: #001c34; font-size: 14px; font-weight: 600; text-align: right; }
+      .description-box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 16px; font-size: 14px; color: #374151; line-height: 1.6; margin-top: 8px; }
+      .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+      .badge-concierge { background: #eff6ff; color: #1d4ed8; }
+      .badge-customer { background: #f0fdf4; color: #15803d; }
+      .button { display: inline-block; padding: 14px 24px; background: #001c34; color: #ffffff !important; text-decoration: none; border-radius: 999px; font-weight: 700; }
+      .footer { padding: 0 28px 24px; color: #6b7280; font-size: 13px; line-height: 1.6; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <img src="https://assets.worldwidegreeter.com/logo/logo-light-bg-v2.svg" alt="Worldwide Greeter" />
+        <div class="title">Issue Reported</div>
+        <p class="subtitle">A user has reported an issue for a booking. Please review and take action.</p>
+      </div>
+
+      <div class="content">
+        <div class="alert">
+          Action required: A {{reporterRole}} has submitted an issue report for booking <strong>{{bookingId}}</strong>.
+        </div>
+
+        <div class="section">
+          <div class="section-title">Reporter</div>
+          <div class="row">
+            <div class="label">Name</div>
+            <div class="value">{{reporterName}}</div>
+          </div>
+          <div class="row">
+            <div class="label">Role</div>
+            <div class="value">
+              <span class="badge {{#if (eq reporterRole 'CONCIERGE')}}badge-concierge{{else}}badge-customer{{/if}}">{{reporterRole}}</span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="label">Category</div>
+            <div class="value">{{category}}</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Booking Details</div>
+          <div class="row"><div class="label">Booking ID</div><div class="value">{{bookingId}}</div></div>
+          <div class="row"><div class="label">Service</div><div class="value">{{serviceType}}</div></div>
+          <div class="row"><div class="label">Airport</div><div class="value">{{airport}}</div></div>
+          <div class="row"><div class="label">Flight</div><div class="value">{{flightNo}}</div></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Issue Description</div>
+          <div class="description-box">{{description}}</div>
+        </div>
+
+        <a href="{{adminUrl}}" class="button">View Booking in Admin</a>
+      </div>
+
+      <div class="footer">
+        Worldwide Greeter Admin &mdash; This is an automated alert.<br />
+        Support: +1 800 705 5518 &bull; info@worldwidegreeter.com
+      </div>
+    </div>
+  </body>
+</html>

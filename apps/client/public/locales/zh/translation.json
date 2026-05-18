@@ -1,0 +1,1446 @@
+{
+  "header": {
+    "home": "首页",
+    "services": "服务",
+    "aboutUs": "关于我们",
+    "contactUs": "联系我们",
+    "login": "登录",
+    "register": "注册",
+    "blog": "博客",
+    "careers": "职业机会",
+    "carservicepartner": "汽车服务合作伙伴",
+    "corporateTravel": "商务旅行"
+  },
+  "services": {
+    "Arrival": "抵达",
+    "Departure": "出发",
+    "FlightConnection": "航班中转",
+    "GroundTransportation": "地面交通",
+    "curbsideCoordination": "路边协助",
+    "MeetAndAssist": "迎宾协助",
+    "FastTrack": "快速通道",
+    "VIPLounge": "VIP 贵宾室服务",
+    "LuggageService": "行李服务",
+    "TravelAccessories": "旅行配件",
+    "AccessibleServices": "无障碍服务"
+  },
+  "footer": {
+    "contact": "联系",
+    "toll": "收费",
+    "assistance": "协助",
+    "address": "123 航空大道, 500 室, 纽约, NY 10001",
+    "company": "公司",
+    "aboutUs": "关于我们",
+    "bookService": "预订服务",
+    "discoverServices": "探索服务",
+    "meetGreet": "迎接与协助",
+    "fastTrack": "快速通道",
+    "vipLounge": "贵宾休息室",
+    "luggageService": "行李服务",
+    "flightConnections": "航班衔接",
+    "groundTransport": "地面交通",
+    "help": "帮助",
+    "faqs": "常见问题",
+    "contactUs": "联系我们",
+    "rights": "版权所有",
+    "terms": "条款与条件",
+    "privacy": "隐私政策"
+  },
+  "hero1": {
+    "title": "全球轻松的VIP机场和礼宾服务",
+    "subtitle": "跳过繁琐流程，享受个性化的机场迎宾服务。从快速安检到行李协助，我们让每一次旅程都顺畅无忧。",
+    "bookNow": "立即预订",
+    "seeHow": "查看操作方式",
+    "trusted": "可信赖的机场",
+    "available": "可用",
+    "clients": "满意客户",
+    "rating": "评分"
+  },
+  "why_choose_us": {
+    "title": "为什么选择 Worldwide Greeter？",
+    "benefits": [
+      {
+        "heading": "企业与贵宾关怀",
+        "description": "为高管和高端旅客提供一流、贴心的款待及专业支持。"
+      },
+      {
+        "heading": "GPS 追踪",
+        "description": "实时可见性，确保安全、保障和安心，全程追踪旅客从登机口到汽车的动向。"
+      },
+      {
+        "heading": "无忧旅行",
+        "description": "远离机场混乱、漫长等待或错过衔接。享受顺畅、有引导的过渡。"
+      },
+      {
+        "heading": "无缝转运",
+        "description": "精准协调，轻松衔接家庭用车或豪华专车。"
+      },
+      {
+        "heading": "家庭与未成年人安全",
+        "description": "专属迎宾员悉心协助儿童、老年旅客及独自旅行的亲人。"
+      },
+      {
+        "heading": "家人倍感安心",
+        "description": "亲属可实时监控行程，确保挚爱每一步都平安无事。"
+      }
+    ],
+    "premium": {
+      "title": "尊贵体验",
+      "airports": "机场",
+      "clients": "满意的客户",
+      "support": "支持",
+      "rating": "评分"
+    },
+    "cards": [
+      {
+        "title": "个人接待",
+        "desc": "专属礼宾人员将在您的登机口迎接您，提供量身定制的协助，确保您拥有无缝的旅行体验。"
+      },
+      {
+        "title": "节省时间的服务",
+        "desc": "通过我们的加速安检和移民服务，避免长时间排队，让您快速高效地完成流程。"
+      },
+      {
+        "title": "可靠与安全",
+        "desc": "我们的服务完全获得许可并投保，为您提供安心保障，并提供全天候客户支持，随时为您提供帮助。"
+      },
+      {
+        "title": "全球覆盖",
+        "desc": "我们在全球超过500个机场提供服务，带来本地专业知识和见解，提升您的旅行体验。"
+      },
+      {
+        "title": "安全协助",
+        "desc": "在安全检查点提供无缝指导，优先筛查和行李检查由我们为您处理。"
+      }
+    ]
+  },
+  "airport_concierge": {
+    "title": "管理式差旅的明确标准",
+    "subtitle": "旅客服务中的轻松进步",
+    "description": [
+      "Worldwide Greeter 作为补充性机场协助提供商，支持在航站楼和陆侧环境中的平稳移动，且不干扰监管运营。",
+      "我们的方法强调协调而非控制，精准而非速度，一致性而非可见性。这使得我们能够无缝集成到公司差旅计划、高管行程和结构化的地面交通框架中。"
+    ],
+    "button": "了解更多",
+    "stats": {
+      "airports": "信赖的机场",
+      "available": "可用",
+      "clients": "满意客户",
+      "rating": "评分"
+    }
+  },
+  "airport_services": {
+    "title": "服务范围",
+    "subtitle": "Worldwide Greeter 在旅程的所有关键阶段提供结构化的协助。",
+    "button": "探索",
+    "arrival": {
+      "title": "到达",
+      "desc": "在航站楼内及陆侧环境提供定位和引导，并无缝衔接至路边或后续交通工具。",
+      "features": ["到达过程全程陪同", "清晰的航站楼导向", "路边服务衔接", "行李处理"]
+    },
+    "departure": {
+      "title": "出发",
+      "desc": "从进入航站楼到移交航空公司的协调引导，支持时间意识和顺畅的流程。",
+      "features": ["入站起导航支持", "航空公司移交时间把控", "简化流程避免延误", "行李处理"]
+    },
+    "connection": {
+      "title": "中转",
+      "desc": "航班之间的结构化支持，包括跨航站楼或候机厅的路引和时间协调。",
+      "features": ["航站楼内引导移动", "紧凑转机协调", "实时航班动态掌握", "行李处理"]
+    },
+    "curbside_assistance": {
+      "title": "路边协助",
+      "desc": "协调航站楼出口与车辆接入，强调位置明确、时间匹配和连贯性。",
+      "features": ["准确的路边接送区", "减少混乱与拥堵", "协助处理允许范围内的随身物品", "行李处理"]
+    },
+    "coordinated_ground_transportation": {
+      "title": "协调地面交通",
+      "desc": "地面交通作为计划的一部分进行管理，具有精准的时间把控和清晰的接送程序。",
+      "features": ["地面交通协调", "专业司机对接", "可靠的市区及机场接送", "行李处理"]
+    },
+    "meet_assist": {
+      "title": "接机与协助",
+      "desc": "个人助理在抵达/离开时迎接您，并提供热情的指导和机场引导。",
+      "features": ["专人陪同", "欢迎标识", "行李协助"]
+    },
+    "travel_accessories": {
+      "title": "旅客配件",
+      "desc": "提供安全座椅、婴儿推车及其他旅游配件租赁服务。",
+      "features": ["优先安检", "入境快速通道", "海关协助"]
+    },
+    "vip_lounge": {
+      "title": "贵宾休息室通道",
+      "desc": "在高级休息室放松，享受免费饮品、Wi-Fi 和舒适座椅。",
+      "features": ["高级休息室", "餐饮", "Wi-Fi 与充电"]
+    },
+    "luggage_services": {
+      "title": "行李服务",
+      "desc": "从登记到领取的全套行李处理，包括超重行李协助。",
+      "features": ["行李处理", "超重行李", "存储选项"]
+    },
+    "ground_transport": {
+      "title": "地面交通",
+      "desc": "豪华车辆在航站楼、酒店和市中心之间接送，由专业司机驾驶。",
+      "features": ["豪华车辆", "专业司机", "城市接送"]
+    },
+    "flight_connections": {
+      "title": "航班衔接",
+      "desc": "为衔接航班提供无缝帮助，包括航站楼更换和紧密衔接支持。",
+      "features": ["衔接指南", "航站楼转移", "航班更新"]
+    }
+  },
+  "discover": {
+    "tagline": "开始你的冒险",
+    "title": "探索 Worldwide Greeter 提供的一切",
+    "button": "预订我们的服务"
+  },
+  "howWorks": {
+    "title": "Worldwide Greeter 如何运作",
+    "subtitle": "只需四个简单步骤即可体验无缝机场服务。一次预订，到处享受。",
+    "step1": {
+      "title": "选择您的机场",
+      "description": "从全球500多个机场中选择，并选择您的航站楼和服务类型（到达、离开或中转）。"
+    },
+    "step2": {
+      "title": "预订您的服务",
+      "description": "输入您的航班信息、乘客信息，并从我们的高级附加服务中选择。"
+    },
+    "step3": {
+      "title": "见您的接待员",
+      "description": "我们的专业礼宾人员将在指定地点迎接您，并展示个性化欢迎牌。"
+    },
+    "step4": {
+      "title": "享受 VIP 服务",
+      "description": "放松身心，我们将处理从快速安检到行李协助和地面交通的所有事务。"
+    }
+  },
+  "testimonials": {
+    "title": "深受全球旅客信赖",
+    "subtitle": "加入成千上万满意的客户，与 Worldwide Greeter 一起提升您的旅行体验。",
+    "viewAll": "查看所有反馈",
+    "items": {
+      "1": {
+        "text": "作为一年旅行超过200天的人，Worldwide Greeter 已成为必不可少的。不同机场的一致性令人印象深刻。",
+        "name": "Sarah Johnson",
+        "role": "商务高管",
+        "company": "高盛集团"
+      },
+      "2": {
+        "text": "Worldwide Greeter 改变了我的旅行体验。希思罗机场的迎接服务无可挑剔，快速通道让我赶上了紧张的转机。",
+        "name": "Michael Chen",
+        "role": "旅游博主",
+        "company": "Wanderlust Weekly"
+      },
+      "3": {
+        "text": "带着拍摄设备旅行曾经很紧张。Worldwide Greeter 的行李协助和贵宾待遇让一切变得轻松顺畅。",
+        "name": "Emma Rodriguez",
+        "role": "电影制片人",
+        "company": "日落工作室"
+      },
+      "4": {
+        "text": "从贵宾休息室到行李处理，Worldwide Greeter 为我重新定义了便利。",
+        "name": "Laura Smith",
+        "role": "顾问",
+        "company": "波士顿咨询集团"
+      },
+      "5": {
+        "text": "带着孩子旅行总是让人不堪重负。Worldwide Greeter 的家庭协助让一切变得轻松无忧。",
+        "name": "David Williams",
+        "role": "父母 & 常旅客",
+        "company": "N/A"
+      }
+    }
+  },
+  "cta": {
+    "offer": "首次预订可享受 10% 折扣",
+    "heading": "获取最新旅行资讯",
+    "description": "获取独家旅行提示、机场指南和特别优惠，直接发送到您的邮箱。加入成千上万从不错过优惠的聪明旅行者行列。",
+    "placeholder": "输入您的邮箱",
+    "success": "订阅成功！",
+    "errorRequired": "邮箱是必填项",
+    "submit": "提交",
+    "feature1": "独家旅行优惠",
+    "feature2": "机场内部提示",
+    "feature3": "无垃圾邮件，可随时退订"
+  },
+  "contactSupport": {
+    "title": "联系与支持",
+    "subtitle": "联系我们的专家团队。我们随时为您提供有关机场礼宾服务的任何问题帮助。",
+    "quickService": {
+      "title": "快速服务",
+      "bookingIssues": {
+        "title": "预订问题",
+        "desc": "预订遇到问题？我们的预订专家全天候提供帮助，协助预订、修改和取消。"
+      },
+      "serviceInquiries": {
+        "title": "服务咨询",
+        "desc": "关于我们的服务、价格或可用性有疑问？我们的客户服务团队可以提供所有服务的详细信息。"
+      },
+      "corporateAccount": {
+        "title": "企业账户",
+        "desc": "对企业价格或团体预订感兴趣？请联系商务开发团队获取定制解决方案。"
+      }
+    },
+    "emergency": {
+      "title": "随叫随到的帮助",
+      "subtitle": "如果您已经在机场并需要紧急帮助：",
+      "phone": "800 705 5518",
+      "bottom": "为拥有有效预订的客户提供全天候服务"
+    },
+    "form": {
+      "firstName": "名字",
+      "email": "电子邮箱",
+      "phone": "电话号码",
+      "subject": "主题",
+      "subjects": {
+        "booking": "预订问题",
+        "service": "服务咨询",
+        "corporate": "企业账户"
+      },
+      "message": "信息",
+      "submit": "发送信息"
+    },
+    "cards": {
+      "phone": {
+        "title": "电话支持",
+        "subtitle": "",
+        "desc": "24/7 可用"
+      },
+      "email": {
+        "title": "邮件支持",
+        "subtitle": "",
+        "desc": "4小时内回复"
+      },
+      "headquarters": {
+        "title": "总部",
+        "subtitle": "",
+        "desc": "丹佛，CO 80111"
+      },
+      "businessHours": {
+        "title": "营业时间",
+        "subtitle": "全天候客户支持",
+        "desc": "全球覆盖"
+      }
+    }
+  },
+  "faq": {
+    "title": "常见问题",
+    "subtitle": "我们的常见问题区域是查找答案的最佳地方。我们的社区和支持团队会不断更新问题和答案。",
+    "q1": "Worldwide Greeter 服务包括哪些内容？",
+    "a1": "我们的服务包括在登机口的个人接送、行李协助、快速通道安检和入境、航班信息更新，以及整个机场体验中的个性化支持。高级和 VIP 计划包括休息室使用和豪华接送等额外服务。",
+    "q2": "我应该提前多久预订？",
+    "a2": "我们建议至少提前 24 小时预订以确保可用性。但也接受航班前 2 小时的临时预订，具体取决于机场的可用性。",
+    "q3": "你们服务哪些机场？",
+    "a3": "Worldwide Greeter 在全球 500 多个机场运营，包括所有主要国际枢纽。您可以在预订过程中检查您特定机场的可用性或联系支持团队确认。",
+    "q4": "你们的礼宾人员会说哪些语言？",
+    "a4": "我们的礼宾团队能说 20 多种语言，包括英语、西班牙语、法语、德语、阿拉伯语、普通话和日语。",
+    "q5": "你们为单独旅行的儿童提供服务吗？",
+    "a5": "当然！我们专门提供无人陪伴未成年人服务，并与航空公司工作人员密切合作，确保儿童的安全和舒适。需要额外的安全协议和文件。"
+  },
+  "about": {
+    "hero": {
+      "title": "关于 Worldwide Greeter",
+      "subtitle": "Worldwide Greeter 的成立旨在为机场航站楼以外的旅程带来秩序、清晰和可靠性。"
+    },
+    "info1": {
+      "title": "我们遍布全球",
+      "subtitle": "提升您的旅程体验",
+      "description": [
+        "我们是一家全球差旅支持与协调公司，专注于机场迎送服务及地面交通司机服务的协调。我们的服务主要针对公司差旅计划、高管旅客和采购管理行程，同时也面向各类旅客。",
+        "我们在商业机场、FBO 和许可司机服务提供商之间开展业务，确保从航站楼到车辆的每一次衔接都精准、一致且周到。",
+        "Worldwide Greeter 不直接运营车辆，也不是零售预订平台。我们作为协调与监管合作伙伴，在单一、可靠的服务框架下整合许可服务提供商。"
+      ]
+    },
+    "info2": {
+      "title": "我们是谁",
+      "description": [
+        "Worldwide Greeter 是一支由在公司差旅运营、航空环境和复杂行程方面拥有丰富经验的差旅专业人士组成的团队。",
+        "我们深谙高管旅客的期望以及公司差旅部门、采购团队和航空合作伙伴的运营要求。同时，我们认识到每位旅客都能从清晰的沟通、周到的协调和可预测的服务中获益。"
+      ]
+    },
+    "info3": {
+      "title": "我们的业务",
+      "description": [
+        "Worldwide Greeter 通过经过审核的全球专业合作伙伴网络，提供结构化的机场协助和协调的地面交通司机服务。",
+        "我们的服务支持：",
+        "所有服务均作为管理式差旅支持模式的一部分提供，而非按需或零售预订。"
+      ],
+      "point1": "公司和高管差旅计划",
+      "point2": "采购管理及政策驱动的差旅",
+      "point3": "航空和 FBO 支持的行程",
+      "point4": "个人旅客、家庭及季节性旅行"
+    },
+    "info4": {
+      "title": "我们的运作方式",
+      "description": [
+        "由 Worldwide Greeter 协调的地面交通司机服务被视为机场体验的延伸进行管理。",
+        "交通由符合明确服务、安全和合规标准的许可且受保的司机服务提供商安排。",
+        "协调强调时间准确性、清晰的交接以及与机场准入程序和当地运营要求的一致性。",
+        "技术提供可见性支持，而人工监管仍是服务交付的核心。"
+      ],
+      "button": "立即预订"
+    },
+    "ourCulture": {
+      "title": "我们的文化",
+      "description": "在 Worldwide Greeter，文化指导着我们的运作、服务以及在全球范围内代表合作伙伴的方式。",
+      "points": [
+        { "title": "安全第一", "description": "客人的安全与福祉永不妥协。" },
+        { "title": "无例外尊重", "description": "我们尊严并尊重地对待每一位客人。" },
+        { "title": "服务即标准", "description": "通过周到的协调提供无缝的个性化机场体验。" },
+        { "title": "全球公民", "description": "尊重我们服务所在地的当地习俗和法规。" },
+        { "title": "赋能卓越", "description": "鼓励团队成员主动思考，提升客人体验。" },
+        { "title": "一个团队，一个使命", "description": "协作与责任共担，确保结果的一致性。" },
+        { "title": "不仅是一份工作", "description": "提供一个专注于卓越和成长专业环境。" }
+      ]
+    },
+    "steps": {
+      "step1": { "title": "在线预订服务", "description": "选择机场、航站楼和所需服务，流程简便快捷。" },
+      "step2": { "title": "即时确认", "description": "预订完成后，您将收到包含所有细节的确认邮件。" },
+      "step3": { "title": "会见您的礼宾员", "description": "您的专属礼宾员将在约定地点迎接您并处理所有细节。" },
+      "step4": { "title": "享受顺畅旅程", "description": "体验高效且奢华的无缝旅程。" }
+    },
+    "philosophy": {
+      "title": "我们的理念",
+      "description1": "我们相信，当旅行井然有序且可预测时，效果最佳。",
+      "description2": "Worldwide Greeter 旨在支持公司差旅标准，同时为每位旅客提供可靠服务。",
+      "points": ["不匆忙，准时送达。", "不复杂，周密协调。", "非交易性，专业管理。"]
+    }
+  },
+  "MeetAndAssist": {
+    "hero": {
+      "title": "迎宾与协助"
+    },
+    "VIPWelcome": {
+      "title": "您的VIP欢迎，每一次",
+      "subtitle": "从登机口到车辆，享受温暖顺畅的抵达体验。",
+      "description": ["Worldwide Greeter确保您的到达或离开无压力。我们的专业迎宾人员将在航站楼迎接您，协助行李，并引导您完成每一步 — 让您的旅程顺利而个性化。"],
+      "point1": "在线预订您的服务并收到确认邮件。",
+      "point2": "获取您的私人迎宾和会面地点的详细信息。",
+      "point3": "享受温暖、个性化的接送服务，往返航班。",
+      "button": "立即预订"
+    },
+    "features": {
+      "personalized": {
+        "title": "Servitium Personalizatum",
+        "description": "Accipe attentionem personalem et singularem a nostro dedicato turma professionalium, ut auxilium et directionem quam necesse habes recipias."
+      },
+      "time": {
+        "title": "Tempus Servans",
+        "description": "Vitae molestiam et confusione navigationis aeroportus vitare cum nostris consiliis et strategiis peritis, quae adiuvant te per terminalia facile et efficaciter movere."
+      },
+      "comfort": {
+        "title": "Commodum & Cura",
+        "description": "Incipe tuam adventuram cum studio et fiducia, dum in ignota terra ingredieris, mira loca detegis et memorias duraturas effingis."
+      }
+    },
+    "arriving": {
+      "title": "抵达",
+      "description": [
+        "无论客户是返回家园还是抵达度假或商务目的地，专属的 Worldwide Greeter 礼宾人员都会在登机口热情迎接。礼宾人员将全程协助，确保满足客户的所有需求，并无缝安排地面交通。从搬运行李到提供当地见解，礼宾人员致力于让抵达体验尽可能顺畅愉快。"
+      ],
+      "button": "预订抵达服务"
+    },
+    "departing": {
+      "title": "出发",
+      "description": [
+        "Worldwide Greeter 将在客户抵达机场时在路边热情迎接。他们将协助搬运行李，简要介绍机场布局，并引导客户办理登机手续和安检。Worldwide Greeter 将全程陪同直到登机，确保飞机滑行起飞前的平稳过渡。"
+      ],
+      "button": "预订出发服务"
+    },
+    "connecting": {
+      "title": "中转",
+      "description": [
+        "在搭乘入境航班抵达后，客户将受到专属 Worldwide Greeter 礼宾人员的热情迎接。礼宾人员将提供个性化协助，引导客户穿过机场，协助搬运行李，并确保他们在准备搭乘接驳航班时顺畅过渡。"
+      ],
+      "button": "预订中转服务"
+    }
+  },
+  "FastTrack": {
+    "hero": {
+      "title": "快速通道"
+    },
+    "Time": {
+      "title": "跳过排队，节省您的时间",
+      "subtitle": "优先通道通过安检和移民",
+      "description": [
+        "使用我们的快速通道凭证，轻松通过安检或移民，为您提供专属通道。提前预订，让您的旅程顺利开始。享受优质的安全体验，专用通道让您避开排队和压力，直接前往商店、餐厅和休息室。我们的快速通道移民服务为您提供专用通道，每小时提供有限数量的凭证，确保真正快速的体验。适用于所有航空公司和舱位的乘客，您将更快通过边境，准备好下一段旅程。"
+      ],
+      "point1": "将快速通道加入您的预订",
+      "point2": "您的陪同将在检查点与您会面",
+      "point3": "通过优先安检通道",
+      "button": "立即预订"
+    },
+    "features": {
+      "personalized": {
+        "title": "Servitium Personalizatum",
+        "description": "Accipe attentionem personalem et singularem a nostro dedicato turma professionalium, ut auxilium et directionem quam necesse habes recipias."
+      },
+      "time": {
+        "title": "Tempus Servans",
+        "description": "Vitae molestiam et confusione navigationis aeroportus vitare cum nostris consiliis et strategiis peritis, quae adiuvant te per terminalia facile et efficaciter movere."
+      },
+      "comfort": {
+        "title": "Commodum & Cura",
+        "description": "Incipe tuam adventuram cum studio et fiducia, dum in ignota terra ingredieris, mira loca detegis et memorias duraturas effingis."
+      }
+    }
+  },
+  "VIPLounge": {
+    "hero": {
+      "title": "贵宾休息室通道"
+    },
+    "Info": {
+      "title": "飞行前放松",
+      "subtitle": "您远离机场混乱的宁静逃离。",
+      "description": [
+        "无论您选择哪种舱位，我们都可以为您安排专属休息室通道。这让您可以在宁静的环境中放松，远离繁忙的航站楼喧嚣。享受免费的饮品、舒适的座椅和安静的氛围，在航班前充电。"
+      ],
+      "button": "立即预订"
+    },
+    "LoungeExperience": {
+      "title": "通过 Worldwide Greeter 预订机场休息室的好处",
+      "subtitle": "无可比拟的舒适与便捷",
+      "point1": { "text": "全包式设施", "description": "享受免费小吃、饮料和精致餐饮选择。" },
+      "point2": { "text": "私人且宁静", "description": "逃离喧嚣，享受宁静的环境。" },
+      "point3": { "text": "轻松进入", "description": "无需排队，即可进入通常仅供精英旅客使用的休息室。" },
+      "button": "尽享格调放松"
+    },
+    "LoungeAmenities": {
+      "title": "在我们的合作伙伴休息室中您可以期待的设施",
+      "subtitle": "旨在满足您的所有需求，从放松到高效办公。",
+      "point1": { "text": "免费小吃和饮料", "description": "品尝各种小吃、美食和各类饮品。" },
+      "point2": { "text": "舒适座椅和放松区", "description": "在舒适的座椅选择和私人休息区中发现您自己的避风港。" },
+      "point3": { "text": "快速 Wi-Fi 和商务设施", "description": "通过高速网络、充电站和专属工作空间保持联系。" },
+      "point4": { "text": "淋浴和洗手间使用权", "description": "在漫长的中转期间，使用干净、私密的淋浴设施焕发活力。" },
+      "point5": { "text": "娱乐与信息", "description": "观看电视、阅读杂志和报纸，让您尽享娱乐并获取资讯。" },
+      "button": "立即预订您的休息室体验"
+    },
+    "LoungeBookingSteps": {
+      "title": "确保您的休息室预订的步骤",
+      "subtitle": "简单、方便、无忧",
+      "point1": { "text": "1. 预订时选择休息室使用权", "description": "在安排迎宾服务时，将休息室预订包含在您的机场管家服务中。" },
+      "point2": { "text": "2. 来自我们礼宾团队的个性化协助", "description": "专属的客户体验专员将确认您的休息室使用权并提供具体细节。" },
+      "point3": { "text": "3. 放松并享受您的休息室之旅", "description": "抵达休息室，享受专为提升您的机场体验而设计的专属设施。" },
+      "button": "立即在您的预订中包含休息室使用权，提升体验！"
+    }
+  },
+  "LuggageService": {
+    "hero": {
+      "title": "行李服务"
+    },
+    "Info": {
+      "title": "轻松出行，无忧无虑",
+      "subtitle": "繁重的行李交给我们",
+      "description": [
+        "我们的全面行李处理服务通过管理您行李的各个方面，减轻旅行负担。从您在机场办理登机手续的那一刻起，到目的地的最终交付，我们确保您的行李安全运输和妥善处理，让您专注享受旅程。"
+      ],
+      "point1": "选择服务类型",
+      "point2": "分享取件/送达信息",
+      "point3": "剩下的交给我们",
+      "button": "立即预订"
+    },
+    "steps": {
+      "step1": {
+        "title": "搬运行李服务",
+        "description": "我们的专职人员将协助您将行李从路边直接送到登机口，确保顺利无忧的体验。"
+      },
+      "step2": {
+        "title": "行李寄存",
+        "description": "我们为您的物品提供安全的临时存储方案，让您安心享受您的时间。"
+      },
+      "step3": {
+        "title": "送达服务",
+        "description": "您的行李将方便地送达您的家或酒店，让您无忧放松。"
+      }
+    }
+  },
+  "FlightConnection": {
+    "hero": {
+      "title": "航班衔接服务"
+    },
+    "Info": {
+      "title": "确保每次衔接准时",
+      "subtitle": "即使短暂中转也顺畅衔接",
+      "description": ["我们提供实时航班监控，密切关注任何变动或延误。这样可以确保您准时抵达下一班航班，享受顺畅的旅行体验。"],
+      "point1": "抵达",
+      "point2": "转机陪同",
+      "point3": "下一登机口抵达",
+      "button": "立即预订"
+    }
+  },
+  "GroundTransportation": {
+    "hero": {
+      "title": "全球地面交通私人司机服务"
+    },
+    "Info": {
+      "title": "首选私人司机服务合作伙伴",
+      "subtitle": "",
+      "description": [
+        "Worldwide Greeter 在全球主要市场维持着一个经过严格筛选的专业地面交通供应商网络。所有合作伙伴均根据定义的标准进行审查，包括合规性、保险范围、安全标准、服务一致性和高管级专业素养。",
+        "经过批准的供应商均经过评估，以支持企业差旅计划、采购管理的差旅以及与 FBO 对接的乘客变动。",
+        "差旅经理、行政助理和采购团队可以审查获批的合作伙伴，访问供应商简介，并直接与符合计划要求、地区需求和合同框架的交通供应商沟通。",
+        "这种基于合作伙伴的模式在保持全球差旅计划的治理、问责和服务质量的同时，实现了灵活性。"
+      ],
+      "button": "查看首选合作伙伴",
+      "button2": "注册加入名单"
+    },
+    "partners": {
+      "visit": "访问网站",
+      "rocky": {
+        "title": "Rocky's Worldwide Chauffeured Transportation",
+        "desc": "一家国际地面交通公司，为企业和 VIP 客户提供可靠、一流的服务。"
+      },
+      "carey": {
+        "title": "Carey International",
+        "desc": "全球私人司机交通公司，提供豪华轿车、行政用车和机场接送服务。"
+      },
+      "empire": {
+        "title": "EmpireCLS Worldwide Chauffeured Services",
+        "desc": "服务于美国主要城市的顶级豪华轿车及企业差旅公司。"
+      },
+      "boston": {
+        "title": "BostonCoach",
+        "desc": "美国历史最悠久、规模最大的私人司机交通服务之一，提供豪华轿车和商务旅行服务。"
+      }
+    },
+    "Info2": {
+      "title": "面向企业和托管差旅的协调地面交通",
+      "subtitle": "为您提供便捷的豪华接送服务",
+      "description": [
+        "Worldwide Greeter 提供地面交通协调，作为专为高管旅客、企业差旅计划和托管乘客行程设计的结构化差旅支持框架的一部分。",
+        "地面交通协调支持机场环境之外的连续性，确保航站楼、FBO、路边位置和后续目的地之间受控且可预测的转换。",
+        "所有协调工作均符合机场运营、FBO 协议和特许交通供应商标准，并强调谨慎、时间准确性和运营清晰度。"
+      ],
+      "button": "立即预订"
+    },
+    "Info3": {
+      "title": "计划级的交通协调与治理",
+      "description": [
+        "Worldwide Greeter 仅通过获批且获得许可的私人司机服务供应商协调地面交通。",
+        "交通协调的结构旨在支持：",
+        "地面交通被视为计划管理的组成部分，而不是零售、市场或按需交通服务。",
+        "Worldwide Greeter 不直接运营车辆，除非另有明确书面披露，否则不会取代获得许可的交通供应商。"
+      ],
+      "point1": "行程准确性和时间表遵循",
+      "point2": "明确的接送地点控制",
+      "point3": "符合机场准入、路边和 FBO 运营程序",
+      "point4": "在企业、高管和采购管理的差旅计划中保持一致性"
+    },
+    "Info4": {
+      "title": "FBO 与机场运营对齐",
+      "description": [
+        "Worldwide Greeter 在协调交通时会兼顾商业航站楼和 FBO 环境。",
+        "运营对齐包括：",
+        "Worldwide Greeter 不进入空侧区域、停机坪或受限区域，也不提供航空地面处理服务。",
+        "所有航空运营仍由获得授权的机场、航空公司和 FBO 人员控制。"
+      ],
+      "point1": "与 FBO 进出港协议进行协调",
+      "point2": "遵守指定的接送区域和准入规则",
+      "point3": "飞机、航站楼出口与车辆准备之间的时间匹配",
+      "point4": "避免路边拥堵或违规停靠",
+      "button": "立即预订"
+    },
+    "Info5": {
+      "title": "车辆协调与可选服务功能",
+      "description": [
+        "交通安排根据行程详情、旅客个人资料、目的地要求和季节条件进行协调。车辆选择优先考虑安全性、合规性、舒适性和运营适用性。",
+        "根据要求和供应情况，Worldwide Greeter 可以通过获批的供应商协调可选功能，包括：",
+        "可选功能视供应情况、地区法规和额外费用而定。需提前通知以确认车辆适用性和价格。"
+      ],
+      "point1": "儿童安全座椅，包括婴儿、幼儿或增高座椅",
+      "point2": "滑雪器材托架，包括支架、夹具或封闭式容器",
+      "point3": "针对超额或特殊行李的额外存储安排"
+    },
+    "Info6": {
+      "title": "季节性和滑雪差旅计划",
+      "description": [
+        "Worldwide Greeter 支持季节性和滑雪相关的交通计划，包括前往冬季目的地和滑雪度假村的旅行。",
+        "季节性协调考虑到：",
+        "这些计划适用于公司团建、高管旅行、托管团队行程以及符合公司或私人差旅规划的家庭旅行。"
+      ],
+      "point1": "冬季驾驶条件和路线规划",
+      "point2": "合适的车辆选择和牵引力要求",
+      "point3": "设备运输考量",
+      "point4": "高峰期旅行和拥堵规划"
+    },
+    "Info7": {
+      "title": "路边与陆侧协调",
+      "description": ["地面交通协调与陆侧及路边运营相结合，确保可预测的交接。", "Worldwide Greeter 支持：", "这种方法最大限度地减少了混乱、延迟和运营干扰。"],
+      "point1": "航站楼或 FBO 出口与车辆到达之间的同步",
+      "point2": "接送地点和车辆标识的清晰沟通",
+      "point3": "机场协助服务与地面交通之间的连续性"
+    },
+    "Info8": {
+      "title": "技术赋能的计划监管",
+      "description": [
+        "Worldwide Greeter 运营着一个专有协调平台，支持实时可见性和沟通。",
+        "包括旅客、行政助理和差旅经理在内的授权用户可以：",
+        "技术支持监管和问责，同时仍作为人工协调的辅助手段。"
+      ],
+      "point1": "接收实时交通状态更新",
+      "point2": "就时间调整或行程变更进行沟通",
+      "point3": "通过基于 GPS 的可见性监控车辆位置"
+    },
+    "Info9": {
+      "title": "服务边界与合规性",
+      "description": [
+        "Worldwide Greeter 在明确定义的运营和监管边界内运行。",
+        "我们不提供安检、快速清关、空侧进入、停机坪进入或受限航空服务。",
+        "所有服务均符合当地法规、机场操作程序、FBO 协议和赞助商治理要求。"
+      ],
+      "button": "立即预订"
+    },
+    "steps": {
+      "step1": {
+        "title": "实时航班监控",
+        "description": "您的专职接待员会跟踪航班状态、登机口变更、延误和提前到达，以确保时间完美匹配。"
+      },
+      "step2": {
+        "title": "与私人司机直接沟通",
+        "description": "我们直接与您选择的交通供应商协调，以调整到达时间和接送地点。"
+      },
+      "step3": {
+        "title": "航站楼至车辆护送",
+        "description": "旅客将由专人从飞机或航站楼到达点护送至等候车辆，确保全程支持且无任何困惑。"
+      },
+      "step4": {
+        "title": "确保平稳安全的转换",
+        "description": "我们的团队确保从机场环境到私人司机服务的平稳、谨慎且高效的转换。"
+      }
+    },
+    "faqs": {
+      "title": "地面交通 – 企业常见问题解答",
+      "subtitle": "我们的常见问题解答区域是寻找问题答案的最佳场所。我们的支持团队会不断更新这些内容。",
+      "faqs": [
+        {
+          "q": "地面交通是如何提供的？",
+          "a": "交通是通过符合监管、保险和服务标准要求的获批特许私人司机服务供应商协调提供的。"
+        },
+        {
+          "q": "Worldwide Greeter 是否直接运营车辆？",
+          "a": "不。Worldwide Greeter 负责协调交通，除非明确披露，否则不直接运营车辆。"
+        },
+        {
+          "q": "这是否适用于采购管理的差旅计划？",
+          "a": "是的。服务结构旨在与企业差旅计划、采购框架和 TMC 工作流程集成。"
+        },
+        {
+          "q": "Worldwide Greeter 是否提供 FBO 或航空地面服务？",
+          "a": "不。Worldwide Greeter 仅协调陆侧交通。所有航空和空侧操作仍受授权控制。"
+        },
+        {
+          "q": "是否支持季节性和滑雪计划？",
+          "a": "是的。支持包括滑雪旅行在内的季节性交通计划，需提前规划。"
+        },
+        {
+          "q": "特殊设备或季节性要求是否需额外收费？",
+          "a": "是的。额外的设备、存储或季节性安排可能会产生费用。需提前说明。"
+        }
+      ]
+    },
+    "journey": {
+      "title": "受控的行程延续",
+      "description1": "Worldwide Greeter 确保地面交通是机场体验受控且合规的延续。",
+      "description2": "Worldwide Greeter 协调的地面交通符合公司治理、采购要求和 FBO 运营标准。",
+      "points": ["不是速度，而是精确", "不是数量，而是治理", "不是曝光，而是可靠性"]
+    }
+  },
+  "GroundTransportationPartners": {
+    "hero": {
+      "title": "我们的合作伙伴"
+    }
+  },
+  "TravelAccessories": {
+    "hero": {
+      "title": "旅行配件"
+    },
+    "Rental": {
+      "title": "旅行配件租赁",
+      "subtitle": "让您的旅程更安全、更轻松、更舒适。",
+      "description": [
+        "携带儿童、大件行李或特殊物品的旅行往往会增加原本就繁忙的行程压力。Worldwide Greeter通过提供各种方便的旅行配件租赁，满足您的需求，让旅程更轻松。",
+        "从儿童安全座椅、婴儿推车和背带，到旅行转换插头、便携Wi-Fi设备和行动辅助工具，我们确保每位旅客都能获得顺畅旅行所需的合适装备。我们的配件经过良好维护、消毒，并准备好旅行，为家庭提供安心，减轻携带额外行李的负担。",
+        "有了Worldwide Greeter，您可以专注于享受旅程，我们为您处理细节——让旅行更安全、更轻松、更舒适，您和您所爱的人都能享受无忧旅程。"
+      ],
+      "button": "立即预订"
+    },
+    "features": {
+      "personalized": {
+        "title": "个性化服务",
+        "description": "从我们专业团队获得一对一的个性化关注，确保您得到所需的支持和指导。"
+      },
+      "time": {
+        "title": "节省时间",
+        "description": "通过我们的专家技巧和策略，避免在机场导航时的麻烦和困惑，帮助您顺利高效地通过航站楼。"
+      },
+      "comfort": {
+        "title": "舒适与关怀",
+        "description": "充满热情和信心地开始您的冒险，探索未知的美景，创造终生难忘的回忆。"
+      }
+    },
+    "travel_intro_1": "我们深知每一刻都至关重要。无论您是家庭旅行还是分秒必争，时间都是宝贵的资源，不能浪费在漫长的安检队列或研究机场布局上。",
+    "travel_intro_2": "通过我们的 <span class=\"font-bold text-white\">旅客配件计划（Traveler Accessories Program）</span>，Worldwide Greeter 提供便捷的过境服务和各种特权，帮助您在往返于全球 250 多个机场和目的地时，避免不必要的压力。",
+    "DedicatedTravelAssistant": {
+      "title": "如同拥有随手可得的专属旅行助手",
+      "subtitle": "多项服务旨在为您节省时间并提供安心保障。",
+      "point1": {
+        "text": "抵达环节",
+        "description": "我们的接机人员将引导您从飞机无缝衔接至您的专车，确保顺畅的抵达体验。"
+      },
+      "point2": {
+        "text": "跳过排队",
+        "description": "享受离境航班*的私人值机，以及离境和中转航班的优先登机和手提行李协助。"
+      },
+      "point3": {
+        "text": "提供电瓶车服务",
+        "description": "体验快速电瓶车服务，迅速穿过航站楼到达登机口或行李提取处。"
+      },
+      "point4": {
+        "text": "海关手续",
+        "description": "在适用情况下，我们的工作人员将引导您完成快速护照检查和清关流程。"
+      },
+      "point5": {
+        "text": "离境流程",
+        "description": "您的接机人员将在路边等候，协助您完成从值机到起飞的整个离境过程。"
+      },
+      "point6": {
+        "text": "独立服务",
+        "description": "您可以选择单独预订接送机服务，或与您的礼宾车一同预订。"
+      },
+      "point7": {
+        "text": "中转航班",
+        "description": "对于中转航班，工作人员将在廊桥出口迎接您，并协助您前往下一程航班。"
+      },
+      "point8": {
+        "text": "团队服务",
+        "description": "无论您是独自旅行还是随团出行，我们的礼宾服务都能简化您的旅行体验。"
+      },
+      "point9": {
+        "text": "行李协助",
+        "description": "无论您有多少件行李，我们的行李员都会负责将其从值机柜台或行李提取处运送到您的车上。"
+      },
+      "footer": "服务和能力可能因机场而异。请联系我们的预订团队了解更多详情。",
+      "button": "立即预订"
+    }
+  },
+  "Arrival": {
+    "hero": { "title": "到达" },
+    "VIPWelcome": {
+        "title": "尊享 VIP 礼遇",
+        "subtitle": "从登机口到车辆，体验温馨顺畅的到达。",
+        "description": ["Worldwide Greeter 确保您的到达或出发毫无压力。我们的专业接待员在航站楼迎接您，协助搬运行李，并引导您完成每一步。"],
+        "point1": "在线预订并接收确认邮件。",
+        "point2": "获取接待员详细信息和会面点。",
+        "point3": "享受前往或离开航班的温馨私人陪同。",
+        "button": "立即预订"
+    },
+    "intro": {
+      "title": "结构清晰且谨慎的到达支持",
+      "subtitle": "从登机口到车辆，体验温馨顺畅的到达。",
+      "description": [
+        "Worldwide Greeter 提供专业的到达协助，旨在确保从飞行到机场陆侧环境的平稳过渡。",
+        "到达后，专职接待员在预定地点迎接旅客，提供航站楼内的导向和结构化引导。",
+        "到达协助旨在减少不确定性，特别是在陌生的机场环境中。",
+        "我们不提供入境、海关或安检服务。授权人员随时保持控制。",
+        "适用于商务旅客、企业计划、老年人和家庭。"
+      ],
+      "point1": "在线预订并接收确认邮件。",
+      "point2": "获取接待员详情。",
+      "point3": "享受私人陪同。",
+      "button": "立即预订"
+    },
+    "features": {
+      "personalized": { "title": "个性化服务", "description": "来自我们专业团队的一对一关注。" },
+      "time": { "title": "节省时间", "description": "通过我们的专家建议，避免机场导航的麻烦。" },
+      "comfort": { "title": "舒适与关怀", "description": "带着热情和信心开始您的冒险。" }
+    },
+    "standards": {
+      "title": "服务标准与运营边界",
+      "description": [
+        "服务在明确定义的边界内提供。",
+        "我们不提供：",
+        "授权的机场、安保和交通人员随时保持控制。",
+        "所有服务均符合当地法规和机场操作程序。"
+      ],
+      "point1": "安全检查",
+      "point2": "快速通关",
+      "point3": "空侧进入",
+      "point4": "入境或海关办理",
+      "button": "预订到达服务"
+    }
+  },
+  "Departure": {
+    "hero": { "title": "出发" },
+    "intro": {
+      "title": "冷静且协调的出发支持",
+      "subtitle": "旅程更安全、更轻便、更舒适。",
+      "description": [
+        "Worldwide Greeter 为旅客提供从进入航站楼到移交航空公司的出发协助。",
+        "接待员在指定地点与旅客会合，并提供导引、路引和时间协调。",
+        "在旅行高峰期或大型陌生机场尤为重要。",
+        "不包括值机、安检或快速通关。我们不取代机场工作人员。",
+        "支持高管出发、企业差旅计划和追求秩序的旅客。"
+      ],
+      "point1": "在线预订并接收确认邮件。",
+      "point2": "提前接收接待员详情和会面说明。",
+      "point3": "在引导和支持下冷静通过航站楼。",
+      "button": "立即预订"
+    },
+    "features": {
+      "personalized": { "title": "个性化服务", "description": "一对一关注，确保您获得所需支持。" },
+      "time": { "title": "节省时间", "description": "在航站楼内高效移动。" },
+      "comfort": { "title": "舒适与关怀", "description": "发现绝美风景，留下永久回忆。" }
+    },
+    "travelIntro": {
+      "p1": "我们深知每一刻都至关重要。时间是宝贵的资源。",
+      "p2": "通过出发协助，在全 450 多个机场避免不必要的压力。"
+    },
+     "standards": {
+      "title": "服务标准与运营边界",
+      "description": [
+        "服务在明确定义的运营边界内提供。",
+        "我们不提供：",
+        "授权部门随时保持控制。",
+        "确保合规、谨慎和专业一致性。"
+      ],
+      "point1": "安全检查",
+      "point2": "快速通关",
+      "point3": "空侧进入",
+      "point4": "入境或海关办理",
+      "button": "预订出发服务"
+    }
+  },
+  "Connection": {
+    "hero": { "title": "中转" },
+    "intro": {
+      "title": "中转行程的预见性支持",
+      "subtitle": "逃离机场混乱的宁静港湾。",
+      "description": [
+        "为在同一机场内转机的旅客提供中转协助。",
+        "侧重于航站楼间或候机厅间的结构化引导和时间协调。",
+        "特别适用于转机时间短或复杂行程的旅客。",
+        "我们不管理机票、重新订座或行程更改。",
+        "在获批的公共区域内提供，尊重所有法规。"
+      ],
+      "point1": "在线预订并接收确认邮件。",
+      "point2": "获取接待员详情和会面点。",
+      "point3": "享受私人陪同。",
+      "button": "立即预订"
+    },
+    "features": {
+      "personalized": { "title": "个性化服务", "description": "专业人员提供一对一关注。" },
+      "time": { "title": "节省时间", "description": "顺畅且高效地通过航站楼。" },
+      "comfort": { "title": "舒适与关怀", "description": "充满信心地开始旅程。" }
+    },
+    "standards": {
+      "title": "服务标准与运营边界",
+      "description": [
+        "明确的运营边界。",
+        "我们不提供：",
+        "机场工作人员保持控制。",
+        "遵循当地法规并保持谨慎。"
+      ],
+      "point1": "安全检查",
+      "point2": "快速通关",
+      "point3": "空侧进入",
+      "point4": "入境或海关办理",
+      "button": "预订中转服务"
+    }
+  },
+  "contact": {
+    "hero": {
+      "title": "联系我们"
+    }
+  },
+  "privacyPolicy": {
+    "title": "隐私政策",
+    "updatedAt": "最后更新：2025-09-01",
+
+    "intro": "Worldwide Greeter（“我们”）致力于保护您的隐私。本隐私政策解释了当您访问我们的网站或使用我们的服务时，我们如何收集、使用和保护您的个人信息。",
+
+    "sections": {
+      "whatWeCollect": "我们收集哪些信息？",
+      "howWeUse": "我们如何使用收集到的信息？",
+      "doWeShare": "我们会分享您的信息吗？",
+      "howWeProtect": "我们如何保护您的信息？",
+      "smsConsent": "短信同意",
+      "thirdParty": "与第三方共享",
+      "yourConsent": "您的同意",
+      "changes": "隐私政策的更改"
+    },
+
+    "whatWeCollectTitle": "我们收集哪些信息？",
+    "whatWeCollectDescription": "我们从您那里收集以下信息：",
+    "personalInfo": {
+      "name": "姓名",
+      "phoneNumber": "电话号码",
+      "email": "电子邮件地址",
+      "billingAddress": "账单和邮寄地址",
+      "paymentInfo": "支付信息"
+    },
+    "mobileData": {
+      "description": "我们还会从移动设备收集信息，以提供更好的用户体验：",
+      "location": "位置信息（GPS），如果您选择共享"
+    },
+
+    "howWeUseTitle": "我们如何使用收集到的信息？",
+    "howWeUseDescription": "我们收集的信息可能用于以下方式：",
+    "howWeUse": {
+      "personalize": "个性化您的体验并响应您的需求",
+      "improve": "改进我们的网站和客户服务",
+      "transactions": "高效处理交易",
+      "emails": "在您同意的情况下，定期发送更新和促销电子邮件"
+    },
+
+    "doWeShareTitle": "我们会分享您的信息吗？",
+    "doWeShareDescription": "我们不会将您的个人数据出售或分享给第三方。您的信息仅用于提供和改进我们的服务。",
+
+    "howWeProtectTitle": "我们如何保护您的信息？",
+    "howWeProtectDescription": "我们实施多种安全措施来保护您的个人信息。所有敏感信息通过 SSL 技术传输，并加密到我们的支付网关提供商的数据库中。您的信息仅限于有特殊访问权限的授权人员使用，并保持机密。",
+
+    "smsConsentTitle": "短信同意",
+    "smsConsentDescription": "提供您的电话号码，即表示您同意接收来自 Sky Greeter 的短信，包括预订、更新和特别优惠。我们不会与第三方分享您的电话号码或短信同意。您可以随时通过短信中的说明或联系客户服务取消订阅。",
+
+    "thirdPartyTitle": "与第三方共享",
+    "thirdPartyDescription": "我们不会将您的电话号码或其他个人信息与第三方共享用于营销或其他目的。您的信息保持机密，仅在内部使用，以为您提供最佳服务。",
+
+    "yourConsentTitle": "您的同意",
+    "yourConsentDescription": "使用我们的网站或服务，即表示您同意我们的隐私政策。",
+
+    "changesTitle": "隐私政策的更改",
+    "changesDescription": "我们可能会定期更新隐私政策。我们将在网站上发布新的隐私政策来通知您任何更改。在更改后继续使用本网站即表示您接受更新后的隐私政策。"
+  },
+  "booking": {
+    "title": "选择您的预订类型",
+    "departing": "出发",
+    "arrival": "到达",
+    "connecting": "中转",
+    "airport": "机场",
+    "selectAirport": "选择您的机场",
+    "selectAirportOptions": {
+      "ATL": "Hartsfield–Jackson Atlanta International Airport (ATL)",
+      "BNA": "Nashville Intl Airport (BNA)",
+      "BOS": "Boston Logan International Airport (BOS)",
+      "BRO": "Brownsville / South Padre Island Intl Airport (BRO)",
+      "CMH": "John Glenn Columbus International Airport (CMH)",
+      "DCA": "Ronald Reagan Washington National Airport (DCA)",
+      "DEN": "Denver International Airport (DEN)",
+      "DFW": "Dallas/Fort Worth Intl Airport (DFW)",
+      "FLL": "Fort Lauderdale-Hollywood International Airport (FLL)",
+      "LAX": "Los Angeles International Airport (LAX)",
+      "MCO": "Orlando International Airport (MCO)",
+      "ONT": "Ontario Intl Airport (ONT)",
+      "ORD": "Chicago O'Hare International Airport (ORD)",
+      "PBI": "Palm Beach Intl Airport (PBI)",
+      "PDX": "Portland International Airport (PDX)",
+      "PHX": "Phoenix Sky Harbor International Airport (PHX)",
+      "PSP": "Palm Springs Intl Airport (PSP)",
+      "RNO": "Reno–Tahoe Intl Airport (RNO)",
+      "SEA": "Seattle–Tacoma Intl Airport (SEA)",
+      "SFO": "San Francisco International Airport (SFO)",
+      "SJC": "San Jose Intl Airport (SJC)",
+      "SNA": "John Wayne Airport (SNA)",
+      "STL": "St. Louis Lambert Intl Airport (STL)",
+      "YEG": "Edmonton International Airport (YEG)",
+      "YQM": "Greater Moncton Roméo LeBlanc Intl Airport (YQM)",
+      "YTZ": "Billy Bishop Toronto City Airport (YTZ)",
+      "YVR": "Vancouver International Airport (YVR)",
+      "YWG": "Winnipeg James Armstrong Richardson Intl Airport (YWG)",
+      "YYC": "Calgary International Airport (YYC)"
+    },
+    "flightType": "航班类型",
+    "selectFlightType": "选择航班类型",
+    "flightTypeOptions": {
+      "domestic": "国内",
+      "international": "国际"
+    },
+    "flightDate": "航班日期",
+    "selectFlightDate": "选择航班日期",
+    "adults": "成人",
+    "selectAdults": "选择成人数量",
+    "children": "儿童",
+    "selectChildren": "选择儿童数量",
+    "infant": "婴儿",
+    "selectInfant": "选择婴儿数量",
+    "bags": "行李",
+    "selectBags": "选择行李数量",
+    "pets": "宠物",
+    "selectPets": "选择宠物数量",
+    "proceed": "继续",
+    "imageAlt": "预订插图",
+    "validationTypeRequired": "航班类型为必填项",
+    "validationAirportRequired": "机场为必填项",
+    "validationFlightTypeRequired": "预订类型为必填项",
+    "validationFlightDateRequired": "航班日期为必填项"
+  },
+  "comingSoon": {
+    "title": "敬请期待",
+    "subtitle": "通往VIP机场与礼宾服务的专属通道。",
+    "backHome": "返回首页",
+    "noticeTitle": "可预订",
+    "noticeSubtitle": "我们的网站正在建设中，但您仍然可以通过以下联系方式进行预订：",
+    "noticeBottom": "为拥有有效预订的客户提供全天候服务。"
+  },
+  "login": {
+    "title": "登录",
+    "subtitle": "欢迎回来！请输入您的登录信息。",
+    "email": "邮箱",
+    "password": "密码",
+    "submit": "登录",
+    "forgotPassword": "忘记密码？",
+    "emailPlaceholder": "请输入您的邮箱地址",
+    "passwordPlaceholder": "请输入您的密码",
+    "or": "或者",
+    "google": "使用谷歌登录",
+    "apple": "使用苹果登录",
+    "validationEmailEmpty": "邮箱是必填项",
+    "validationPasswordEmpty": "密码是必填项"
+  },
+  "signup": {
+    "createAccount": "创建您的账户",
+    "title": "称谓",
+    "titles": {
+      "mr": "先生",
+      "ms": "女士",
+      "mrs": "夫人",
+      "dr": "博士"
+    },
+    "selectTitle": "选择",
+    "firstName": "名",
+    "lastName": "姓",
+    "email": "电子邮件",
+    "emailPlaceholder": "输入您的电子邮箱",
+    "phone": "电话号码",
+    "password": "密码",
+    "confirmPassword": "确认密码",
+    "submit": "创建账户",
+    "or": "或",
+    "google": "使用谷歌创建账户",
+    "apple": "使用苹果创建账户",
+    "success": "注册成功！",
+    "passwordRules": {
+      "length": "至少8个字符",
+      "uppercase": "包含大写字母",
+      "specialChar": "包含特殊字符",
+      "number": "包含数字",
+      "warning": "密码未满足下列所有必要条件。"
+    },
+    "validation": {
+      "validationFirstName": "名为必填项",
+      "validationLastName": "姓为必填项",
+      "validationEmail": "电子邮件为必填项",
+      "validationPassword": "密码为必填项",
+      "validationConfirmPassword": "确认密码为必填项",
+      "validationPasswordsMatch": "密码不匹配",
+      "validationPhoneFormat": "电话号码必须是有效格式"
+    }
+  },
+  "bookingStep2": {
+    "departingFlightInfo": "出发航班信息",
+    "connectingFlightInfo": "中转航班信息",
+    "arrivalFlightInfo": "到达航班信息",
+    "flightNo": "航班号",
+    "airline": "航空公司",
+    "date": "航班日期",
+    "time": "航班时间",
+    "flight": "航班",
+    "passenger": "乘客",
+    "checkout": "结账",
+    "haveDriver": "您是否有司机送您去机场？",
+    "yes": "是",
+    "no": "否",
+    "companyName": "公司名称",
+    "confirmNumber": "确认号码",
+    "driverName": "司机姓名",
+    "contactDetails": "联系方式",
+    "back": "返回",
+    "proceed": "继续",
+    "selectDriverOption": "有司机",
+    "validationRequired": "此字段为必填项"
+  },
+  "bookingStep3": {
+    "passengerDetails": "乘客信息",
+    "primaryPassenger": "主要乘客（联系人）",
+    "confirmationNumber": "PNR/航空公司确认号码",
+    "confirmationNumberPlaceholder": "请输入您的号码",
+    "title": "称谓",
+    "selectTitle": "选择称谓",
+    "firstName": "名字",
+    "firstNamePlaceholder": "请输入您的名字",
+    "lastName": "姓氏",
+    "lastNamePlaceholder": "请输入您的姓氏",
+    "gender": "性别",
+    "male": "男",
+    "female": "女",
+    "selectGender": "选择性别",
+    "age": "年龄",
+    "selectAge": "选择年龄",
+    "language": "语言",
+    "selectLanguage": "选择语言",
+    "email": "电子邮箱",
+    "emailPlaceholder": "请输入您的电子邮箱",
+    "phone": "电话号码",
+    "phonePlaceholder": "+86 - 123-456-789",
+    "note": "备注",
+    "enterNote": "请输入您的备注",
+    "smsConsent": "我同意接收与我预订相关的短信通知。",
+    "back": "返回",
+    "proceed": "继续",
+    "validationRequired": "此字段为必填项",
+    "onlyPhoneChars": "仅允许数字、+、- 和空格"
+  },
+  "bookingStep4": {
+    "bookInformation": "预订信息",
+    "pnr": "PNR/航空公司确认号码",
+    "title": "称谓",
+    "fullName": "全名",
+    "email": "电子邮箱",
+    "phone": "电话号码",
+    "gender": "性别",
+    "cancellationPolicyTitle": "取消政策",
+    "cancellationPolicyText": "在 Worldwide Greeter，我们理解计划可能会随时发生变化。因此，我们的取消政策旨在为您提供灵活性和安心。您可以在预定接送时间前 12 小时内免费修改或取消预订。",
+    "summary": "摘要",
+    "reservationDetails": "预订详情",
+    "reservationType": "预订类型",
+    "airport": "机场",
+    "flightType": "航班类型",
+    "flightDate": "航班日期",
+    "adults": "成人",
+    "children": "儿童",
+    "infant": "婴儿",
+    "bags": "行李",
+    "pets": "宠物",
+    "departureFlightInformation": "出发航班信息",
+    "flightNo": "航班号",
+    "airline": "航空公司",
+    "flightTime": "航班时间",
+    "hasDriverQuestion": "您是否有司机送您去机场？",
+    "yes": "是",
+    "no": "否",
+    "companyName": "公司名称",
+    "confirmNumber": "确认号码",
+    "driverName": "司机姓名",
+    "contactDetails": "联系方式",
+    "priceDetails": "价格详情",
+    "serviceAmount": "服务费用",
+    "taxFees": "税费",
+    "total": "总计",
+    "termsPrefix": "点击此处，我接受 Worldwide Greeter",
+    "terms": "条款和条件",
+    "privacy": "隐私政策",
+    "and": "和",
+    "acceptTermsRequired": "请接受条款和条件以继续。",
+    "processing": "处理中...",
+    "pay": "支付预订"
+  },
+  "downloadTitle": "下载我们的手机应用",
+  "downloadDesc": "随时随地轻松预订、更改或取消行程。把它看作是掌中安心。",
+  "conciergeApplication": {
+    "hero": {
+      "title": "注册成为礼宾人员"
+    }
+  },
+  "careers": {
+    "hero": {
+      "title": "Worldwide Greeter 职业机会"
+    }
+  },
+  "CurbsideCoordination": {
+    "hero": {
+      "title": "路边协调服务"
+    },
+    "info1": {
+      "title": "协调航站楼至车辆的转换",
+      "description": [
+        "Worldwide Greeter 提供路边协助，支持航站楼环境与地面交通接入点之间平稳、及时的转换。",
+        "我们的路边服务旨在减少不确定性、拥堵和不必要的移动，同时保持清晰、谨慎和运营对齐。协调工作根据机场准入程序和陆侧运营标准交付。"
+      ],
+      "button": "立即预订"
+    },
+    "info2": {
+      "title": "结构化路边协调",
+      "description": [
+        "路边协助侧重于航站楼出口或入口与车辆进入区域之间的转换点。",
+        "专职接待员支持：",
+        "这种结构化方法有助于确保旅客、行李和车辆对齐，最大限度地减少繁忙路边环境中的延迟和混乱。"
+      ],
+      "point1": "清晰识别获批的接送地点",
+      "point2": "旅客就绪状态与车辆到达之间的时间匹配",
+      "point3": "机场协助服务与地面交通之间的连续性"
+    },
+    "info3": {
+      "title": "路边准入、机场法规与行李流",
+      "description": [
+        "机场路边和陆侧准入区域在特定规则、时间限制和执法政策下运行。为了避免未经授权的停车罚单、不必要的停车费或最后一刻的车辆重新定位，Worldwide Greeter 根据机场法规和获批的准入程序协调路边活动。",
+        "在机场政策允许的情况下，接待员可以引导并陪同个人行李通过公共航站楼和陆侧区域，以支持从航站楼出口到进入车辆的平稳流动。这种协调侧重于时间、位置清晰度和连续性，而非受监管的行李搬运服务。",
+        "通过管理路边时间、行李流和车辆就绪状态，Worldwide Greeter 有助于减少额外的搬运、可避免的移动和不必要的麻烦。结果是提供一个尊重机场规则且轻松的路边体验，同时支持平稳地过渡到地面交通。"
+      ],
+      "button": "立即预订"
+    },
+    "info4": {
+      "title": "到港与出港路边支持",
+      "description": [
+        "路边协助可为到港和出港旅客提供。",
+        "对于到港，服务支持从航站楼出口（包括旅客和随行行李就绪）到车辆接入的协调。",
+        "对于出港，服务支持航站楼入口协调、时间匹配以及从车辆到航站楼环境的平稳移交。",
+        "此服务通常与到港协助、出港协助和协调地面交通结合提供。"
+      ]
+    },
+    "info5": {
+      "title": "行李与个人物品",
+      "description": [
+        "Worldwide Greeter 支持个人行李在机场公共区域的协调，以保持路边的连续性和就绪状态。",
+        "在允许的情况下：",
+        "Worldwide Greeter 不取代机场行李员、行李搬运工或受监管的行李服务。"
+      ],
+      "point1": "接待员可协助轻便引导和个人行李陪同",
+      "point2": "协助仅限于获批的公共航站楼和陆侧区域",
+      "point3": "超大、超额或特殊设备应提前沟通"
+    },
+    "info6": {
+      "title": "技术赋能的监管",
+      "description": [
+        "Worldwide Greeter 运营着一个专有技术平台，支持实时协调和可见性。",
+        "通过 Worldwide Greeter 应用程序，旅客、行政助理和差旅协调员可以接收实时更新，就时间进行沟通，并通过 GPS 可见性跟踪协调状态。",
+        "技术增强了监管，同时仍作为现场服务交付的辅助手段。"
+      ]
+    },
+    "info7": {
+      "title": "采购、合规与经营范围",
+      "description": [
+        "Worldwide Greeter 作为补充性机场协助和协调提供商运营。",
+        "我们不提供或取代：",
+        "所有路边服务均在获批的公共航站楼和陆侧区域内提供，符合机场规则、当地法规、赞助商要求和获批交通供应商标准。",
+        "获授权的机场、航空公司、FBO、安保和交通人员随时保持控制。这一明确定义的范围支持采购审查、合规对齐和可预测的服务交付。"
+      ],
+      "point1": "机场当局或运营职能",
+      "point2": "航空公司服务",
+      "point3": "安全检查或快速通关",
+      "point4": "空侧进入",
+      "point5": "出入境或海关办理",
+      "point6": "受监管的行李员或行李搬运服务"
+    },
+    "steps": {
+      "step1": {
+        "title": "在线预订您的服务",
+        "description": "选择您的机场、航站楼和所需的服务——无论是迎接服务、快速安检还是行李协助。我们直观的预订系统确保过程快速简便。"
+      },
+      "step2": {
+        "title": "即时确认",
+        "description": "预订完成后，您将收到一封包含所有详细信息的确认电子邮件，包括会面地点和指派给您的礼宾人员的联系信息。"
+      },
+      "step3": {
+        "title": "会见您的礼宾人员",
+        "description": "在旅行当天，您的专职礼宾人员将在约定地点迎接您。从那一刻起，他们将处理每一个细节——从办理登机手续到行李和安检。"
+      },
+      "step4": {
+        "title": "享受顺畅的旅程",
+        "description": "无论是坐在 VIP 休息室放松，快速办理入境手续，还是享受无缝地面交通，您都将体验到一次既高效又奢华的旅程。"
+      }
+    },
+    "journey": {
+      "title": "平静的转换点",
+      "description1": "Worldwide Greeter 的存在是为了给旅程中最具时效性的时刻之一带来清晰和协调。",
+      "description2": "Worldwide Greeter 路边协调符合公司治理、机场法规和专业差旅标准",
+      "points": ["不是速度，而是时机", "不是可见度，而是控制", "不是拥堵，而是连续性"]
+    }
+  },
+  "CorporateTravel": {
+    "hero": {
+      "title": "企业与商务旅行"
+    },
+    "airportAssistance": {
+      "title": "面向企业旅行计划的结构化机场协助",
+      "subtitle": "顺畅转机，即使是短暂停留",
+      "description": [
+        "Worldwide Greeter 提供专业的机场迎送服务和协调的地面交通，专为企业和商务旅行环境量身定制。",
+        "我们的服务以清晰、谨慎和运营一致性支持高管旅行者、企业旅行计划和托管行程。 每一项服务均旨在满足公司治理、采购审查和行政级服务标准的期望。"
+      ],
+      "button": "立即预订"
+    },
+    "procurementCompliance": {
+      "title": "专为采购和合规而设计",
+      "description": [
+        "Worldwide Greeter 作为补充性的非运营机场协助提供商，具有明确定义的服务范围和边界。",
+        "我们的服务模式旨在支持：",
+        "我们不取代航空公司工作人员、机场人员、安保服务、海关或出入境管理部门或获得许可的运输供应商。经授权的机场、航空公司、FBO、安保和运输人员始终保持控制权。",
+        "这种清晰度支持可预测的服务交付并简化内部审批流程。"
+      ],
+      "point1": "采购评估和供应商入驻",
+      "point2": "合规和风险管理要求",
+      "point3": "跨地点的服务执行一致性"
+    },
+    "travelManagement": {
+      "title": "与差旅管理计划集成",
+      "description": [
+        "Worldwide Greeter 无缝集成到托管差旅环境和差旅管理公司的日常流程中。",
+        "我们的服务符合：",
+        "我们在不增加运营复杂性或干扰现有差旅流程的情况下，支持一致性、问责制和可见性。"
+      ],
+      "point1": "企业差旅政策",
+      "point2": "托管行程和计划规则",
+      "point3": "差旅管理公司协调",
+      "point4": "地面交通框架"
+    },
+    "executiveSupport": {
+      "title": "行政协助和办公室支持",
+      "description": [
+        "Worldwide Greeter 旨在支持处理复杂差旅要求的行政助理、参谋长和行政办公室。",
+        "我们的服务提供：",
+        "这使得行政助理能够保持控制和监督，同时减轻与机场物流相关的行政负担。"
+      ],
+      "point1": "涵盖到达、出发、中转、路边协助和地面交通的结构化机场支持",
+      "point2": "实时可见性和沟通",
+      "point3": "针对时间敏感行程的可预测执行"
+    },
+    "executiveBusinessSupport": {
+      "title": "行政和商务旅客支持",
+      "description": [
+        "Worldwide Greeter 在旅程的所有关键阶段为商务旅行提供支持。",
+        "服务旨在减少摩擦、提高时间准确性并提供贯穿整个机场体验的连续性。我们在提供支持时保持谨慎和沉着，让旅客能够专注于业务优先事项，而不是机场导航。",
+        "此项服务对以下情况尤为重要："
+      ],
+      "point1": "行政领导层旅行",
+      "point2": "面向客户的活动",
+      "point3": "多航段或国际行程",
+      "point4": "不熟悉或高客流量的机场"
+    },
+    "technologyOversight": {
+      "title": "技术赋能的监管",
+      "description": [
+        "Worldwide Greeter 运营着一个专有技术平台，支持实时协调、沟通和透明度。",
+        "通过 Worldwide Greeter 应用程序，采购团队、差旅经理和行政助理可以：",
+        "技术增强了透明度和信心，同时仍作为现场个人服务交付的辅助手段。"
+      ],
+      "point1": "接收实时服务更新",
+      "point2": "直接与现场支持人员沟通",
+      "point3": "多航段或国际行程",
+      "point4": "通过 GPS 可见性监控时间和位置"
+    },
+    "governanceAlignment": {
+      "title": "治理与运营对齐",
+      "description": [
+        "Worldwide Greeter 在明确定义的运营边界内运行。",
+        "我们不提供：",
+        "经授权的机场、航空公司、FBO、安保和运输人员始终保持控制权。",
+        "所有服务均按照当地法规、机场操作程序和赞助商要求提供，确保合规、谨慎和专业的一致性。"
+      ],
+      "point1": "安全检查",
+      "point2": "快速通关",
+      "point3": "空侧进入",
+      "point4": "出入境或海关办理"
+    },
+    "travelerProfiles": {
+      "title": "跨旅客群体的统一标准",
+      "description1": "虽然 Worldwide Greeter 是为企业和高管旅行而设计的，但它对企业计划支持的所有旅客都采用相同的专业标准。",
+      "description2": "这包括高管、员工、访问客户、项目团队和根据公司安排行程旅行的家庭成员，以及与企业或机构旅行计划相关的学生或老年旅客。"
+    },
+    "trustedPartner": {
+      "title": "企业差旅值得信赖的合作伙伴",
+      "description1": "Worldwide Greeter 的存在是为了以纪律、清晰和专业的协调支持企业差旅。",
+      "description2": "我们的重点不是数量，而是可靠性。",
+      "description3": "Worldwide Greeter 机场协助和地面交通协调符合采购标准、合规要求和高管出差预期。",
+      "points": ["不是速度，而是控制。", "不是可见性，而是连贯性。"]
+    }
+  }
+}

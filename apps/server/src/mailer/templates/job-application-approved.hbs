@@ -1,0 +1,106 @@
+<html>
+  <head>
+    <style>
+      body, html {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        color: #333333;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid rgba(128, 128, 128, 0.3);
+      }
+
+      .header {
+        background-color: #00090db2;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .content {
+        padding: 24px;
+        text-align: left;
+      }
+
+      .content h1 {
+        font-size: 22px;
+        margin-bottom: 12px;
+        color: #333333;
+      }
+
+      .content p {
+        font-size: 15px;
+        color: #666666;
+        margin: 10px 0;
+        line-height: 1.6;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background-color: #e9ffea;
+        color: #1b7a2a;
+        font-weight: bold;
+        font-size: 13px;
+        margin: 12px 0;
+      }
+
+      .footer {
+        font-size: 13px;
+        color: #999999;
+        text-align: center;
+        padding: 18px;
+        border-top: 1px solid #eeeeee;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="header">
+        <img
+          src="https://assets.worldwidegreeter.com/logo/logo-light-bg-v2.svg"
+          alt="Worldwide Greeter"
+          width="150"
+        />
+      </div>
+
+      <div class="content">
+        <h1>Application Approved</h1>
+
+        <p>Hello <strong>{{fullName}}</strong>,</p>
+
+        <p>
+          We’re pleased to inform you that your application for the
+          <strong>{{jobTitle}}</strong> position has been approved.
+        </p>
+
+        <div class="badge">Approved</div>
+
+        <p>
+          Our team will contact you shortly with the next steps and
+          onboarding details.
+        </p>
+
+        <p>
+          Welcome aboard — we’re excited to have you with us.
+        </p>
+      </div>
+
+      <div class="footer">
+        <p>
+          © Worldwide Greeter Team<br />
+          This is an automated message. Please do not reply.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

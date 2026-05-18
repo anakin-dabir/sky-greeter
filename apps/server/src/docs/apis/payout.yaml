@@ -1,0 +1,145 @@
+payoutRequests:
+  get:
+    tags: [Payout, Payout Admin]
+    summary: List payout requests (CONCIERGE / SUPER_ADMIN)
+    description: |
+      Returns payout requests using cursor pagination.
+      - CONCIERGE: server injects current user id into filter (user).
+      - SUPER_ADMIN: can view requests across users (includes populated user info).
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CONCIERGE, SUPER_ADMIN]
+    parameters:
+      - name: status
+        in: query
+        required: false
+        description: Filter by payout status (e.g., PENDING, REJECTED, COMPLETED).
+        schema: { type: string }
+        example: "PENDING"
+      - name: after
+        in: query
+        required: false
+        description: Cursor value (date) for pagination. Use meta.nextCursor from previous response.
+        schema: { type: string, format: date-time }
+        example: "2026-01-15T10:20:30.000Z"
+      - name: limit
+        in: query
+        required: false
+        description: Page size (cursor pagination).
+        schema: { type: string }
+        example: "10"
+    responses:
+      "200":
+        description: Payout requests list + cursor meta
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/PayoutListCursorResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "403":
+        description: Forbidden
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+payoutRequestCreate:
+  post:
+    tags: [Payout]
+    summary: Request payout (CONCIERGE)
+    description: |
+      Creates a payout request if the concierge wallet has sufficient balance.
+      Triggers admin notification.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CONCIERGE]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/RequestPayoutRequest
+    responses:
+      "200":
+        description: Payout request created
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/RequestPayoutResponse
+      "400":
+        description: Insufficient balance or validation error
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+payoutReject:
+  patch:
+    tags: [Payout Admin]
+    summary: Reject payout request (SUPER_ADMIN)
+    description: |
+      Rejects a PENDING payout request. Sets status to REJECTED and adds notes.
+      Triggers user notification.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Payout request id.
+        schema:
+          type: string
+          pattern: "^[a-fA-F0-9]{24}$"
+        example: "65b3a2d3f1c2a9e4b7c1d0aa"
+    responses:
+      "200":
+        description: Payout request rejected
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/PayoutActionResponse
+      "404":
+        description: Not found / already processed
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+payoutAccept:
+  patch:
+    tags: [Payout Admin]
+    summary: Accept payout request (SUPER_ADMIN)
+    description: |
+      Accepts a PENDING payout request, debits wallet balance, creates a transaction,
+      and marks payout as COMPLETED. Triggers user notification.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Payout request id.
+        schema:
+          type: string
+          pattern: "^[a-fA-F0-9]{24}$"
+        example: "65b3a2d3f1c2a9e4b7c1d0aa"
+    responses:
+      "200":
+        description: Payout processed successfully
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/PayoutActionResponse
+      "404":
+        description: Not found / already processed
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }

@@ -1,0 +1,1507 @@
+{
+  "header": {
+    "home": "Accueil",
+    "services": "Services",
+    "aboutUs": "À propos",
+    "contactUs": "Contact",
+    "login": "Connexion",
+    "register": "Inscription",
+    "blog": "Blogue",
+    "careers": "Carrières",
+    "carservicepartner": "Partenaires de service de voiture",
+    "corporateTravel": "Voyages d'affaires"
+  },
+  "services": {
+    "Arrival": "Arrivée",
+    "Departure": "Départ",
+    "FlightConnection": "Correspondance de vol",
+    "GroundTransportation": "Transport terrestre",
+    "curbsideCoordination": "Assistance au trottoir",
+    "MeetAndAssist": "Accueil et assistance",
+    "FastTrack": "Accès rapide",
+    "VIPLounge": "Accès au salon VIP",
+    "LuggageService": "Service de bagages",
+    "TravelAccessories": "Accessoires de voyage",
+    "AccessibleServices": "Services Accessibles"
+  },
+  "footer": {
+    "contact": "Contact",
+    "toll": "Sonner",
+    "assistance": "Assistance",
+    "address": "7887 E Belleview Ave, Suite 1100, Denver CO 80111",
+    "company": "Entreprise",
+    "aboutUs": "À propos de nous",
+    "bookService": "Réserver un service",
+    "discoverServices": "Découvrir les services",
+    "meetGreet": "Accueil et assistance",
+    "fastTrack": "Accès rapide",
+    "vipLounge": "Salon VIP",
+    "luggageService": "Service de bagages",
+    "flightConnections": "Correspondances de vols",
+    "groundTransport": "Transport terrestre",
+    "help": "Aide",
+    "faqs": "FAQ",
+    "contactUs": "Nous contacter",
+    "rights": "Tous droits réservés",
+    "terms": "Conditions générales",
+    "privacy": "Politique de confidentialité"
+  },
+  "hero1": {
+    "title": "Services VIP aéroportuaires et de conciergerie sans effort dans le monde entier",
+    "subtitle": "Évitez les tracas et profitez de services d'accueil personnalisés dans les aéroports du monde entier. De la sécurité prioritaire à l'assistance bagages, nous rendons chaque voyage fluide.",
+    "bookNow": "Réservez maintenant",
+    "seeHow": "Voir comment ça fonctionne",
+    "trusted": "Aéroports de confiance",
+    "available": "Disponible",
+    "clients": "Clients satisfaits",
+    "rating": "Évaluation"
+  },
+  "why_choose_us": {
+    "title": "Pourquoi choisir Worldwide Greeter ?",
+    "benefits": [
+      {
+        "heading": "Service Entreprise & VIP",
+        "description": "Une hospitalité de première classe avec un soutien professionnel pour les cadres et les voyageurs de marque."
+      },
+      {
+        "heading": "Suivi GPS",
+        "description": "Visibilité en temps réel pour la sécurité et la tranquillité d'esprit : suivez votre passager de la porte d'embarquement jusqu'à la voiture."
+      },
+      {
+        "heading": "Voyage sans stress",
+        "description": "Plus de confusion à l'aéroport, de longues attentes ou de correspondances manquées. Des transitions fluides et guidées."
+      },
+      {
+        "heading": "Transferts fluides",
+        "description": "Connexion sans effort vers des voitures familiales ou des véhicules de luxe avec chauffeur, coordonnée avec précision."
+      },
+      {
+        "heading": "Sécurité des familles et des mineurs",
+        "description": "Des agents dédiés assistent les enfants, les personnes âgées et les proches voyageant seuls avec une attention particulière."
+      },
+      {
+        "heading": "Tranquillité d'esprit pour les familles",
+        "description": "Les proches peuvent suivre le trajet en direct, sachant que leur proche est en sécurité à chaque étape."
+      }
+    ],
+    "premium": {
+      "title": "Expérience Premium",
+      "airports": "Aéroports",
+      "clients": "Clients satisfaits",
+      "support": "Assistance",
+      "rating": "Évaluation"
+    },
+    "cards": [
+      {
+        "title": "Accueil personnalisé",
+        "desc": "Un concierge dédié vous accueillera à votre porte d'embarquement, offrant une assistance personnalisée adaptée à vos besoins, garantissant une expérience de voyage fluide."
+      },
+      {
+        "title": "Services gain de temps",
+        "desc": "Évitez les tracas des longues files d'attente en utilisant nos services accélérés de sécurité et d'immigration, conçus pour vous faire passer rapidement et efficacement."
+      },
+      {
+        "title": "Fiable & Sécurisé",
+        "desc": "Nos services sont entièrement agréés et assurés, vous offrant une tranquillité d'esprit avec un support client disponible 24h/24 et 7j/7 pour vous assister à tout moment."
+      },
+      {
+        "title": "Couverture mondiale",
+        "desc": "Nous sommes disponibles dans plus de 500 aéroports à travers le monde, vous apportant une expertise locale et des informations pour améliorer votre expérience de voyage."
+      },
+      {
+        "title": "Assistance sécurité",
+        "desc": "Orientation fluide à travers les points de contrôle de sécurité avec un contrôle prioritaire et des vérifications de bagages prises en charge pour vous."
+      }
+    ]
+  },
+  "airport_concierge": {
+    "title": "Un standard défini pour les voyages gérés",
+    "subtitle": "Des avancées fluides dans les services aux passagers",
+    "description": [
+      "Worldwide Greeter opère en tant que prestataire complémentaire d'assistance aéroportuaire, favorisant une circulation fluide dans les terminaux et les zones côté ville sans perturber les opérations réglementées.",
+      "Our approach emphasizes coordination rather than control, precision rather than speed, and consistency rather than visibility. This allows seamless integration into corporate travel programs, executive itineraries, and structured ground transportation frameworks."
+    ],
+    "button": "En savoir plus",
+    "stats": {
+      "airports": "Aéroports de confiance",
+      "available": "Disponible",
+      "clients": "Clients satisfaits",
+      "rating": "Évaluation"
+    }
+  },
+  "airport_services": {
+    "title": "Périmètre de Service",
+    "subtitle": "Worldwide Greeter fournit une assistance structurée à toutes les étapes clés du voyage.",
+    "button": "Explorer",
+    "arrival": {
+      "title": "Arrivée",
+      "desc": "Orientation et guidage à travers le terminal et vers la zone côté ville, avec une continuité vers le dépose-minute ou le transport ultérieur.",
+      "features": [
+        "Escorte pendant le processus d'arrivée",
+        "Orientation claire dans le terminal",
+        "Transition vers le service dépose-minute",
+        "Gestion des bagages"
+      ]
+    },
+    "departure": {
+      "title": "Départ",
+      "desc": "Guidage coordonné de l'entrée du terminal jusqu'à la prise en charge par la compagnie aérienne, favorisant la ponctualité et la fluidité des processus.",
+      "features": [
+        "Soutien guidé dès l'entrée du terminal",
+        "Respect du timing pour la remise à la compagnie",
+        "Processus optimisé pour éviter les retards",
+        "Gestion des bagages"
+      ]
+    },
+    "connection": {
+      "title": "Correspondance",
+      "desc": "Soutien structuré entre les vols, incluant l'orientation et la coordination du timing à travers les terminaux ou halls.",
+      "features": [
+        "Déplacement guidé dans les terminaux",
+        "Coordination des correspondances serrées",
+        "Suivi en direct des mises à jour de vols",
+        "Gestion des bagages"
+      ]
+    },
+    "curbside_assistance": {
+      "title": "Assistance Dépose-Minute",
+      "desc": "Coordination entre la sortie du terminal et l'accès au véhicule, mettant l'accent sur la clarté du lieu, le timing et la continuité.",
+      "features": [
+        "Zones de prise en charge correctes",
+        "Réduction de la confusion et de la congestion",
+        "Aide pour les effets personnels (si autorisé)",
+        "Gestion des bagages"
+      ]
+    },
+    "coordinated_ground_transportation": {
+      "title": "Transport Terrestre Coordonné",
+      "desc": "Le transport terrestre est géré avec précision horaire et des procédures de prise en charge claires, en tant que composante du programme.",
+      "features": [
+        "Coordination du transport terrestre",
+        "Alignement avec des chauffeurs professionnels",
+        "Transferts ville et aéroport fiables",
+        "Gestion des bagages"
+      ]
+    },
+    "meet_assist": {
+      "title": "Accueil & Assistance",
+      "desc": "Un assistant personnel vous accueille à l'arrivée/départ avec un accueil chaleureux et des conseils dans l'aéroport.",
+      "features": ["Accompagnement personnel", "Panneau de bienvenue", "Assistance bagages"]
+    },
+    "travel_accessories": {
+      "title": "Accessoires de voyage",
+      "desc": "Propose la location de sièges auto, de poussettes et d'autres accessoires de voyage.",
+      "features": ["Sécurité prioritaire", "Passage rapide à l'immigration", "Assistance douanière"]
+    },
+    "vip_lounge": {
+      "title": "Accès Salon VIP",
+      "desc": "Détendez-vous dans des salons premium avec rafraîchissements gratuits, Wi-Fi et sièges confortables.",
+      "features": ["Salon premium", "Nourriture & boissons", "Wi-Fi & recharge"]
+    },
+    "luggage_services": {
+      "title": "Services de Bagages",
+      "desc": "Gestion complète des bagages du check-in à la récupération, y compris l'assistance pour les bagages en excès.",
+      "features": ["Gestion des bagages", "Bagages excédentaires", "Option de stockage"]
+    },
+    "ground_transport": {
+      "title": "Transport Terrestre",
+      "desc": "Transferts en véhicules de luxe entre terminaux, hôtels et centres-villes avec chauffeurs professionnels.",
+      "features": ["Véhicules de luxe", "Chauffeurs professionnels", "Transferts urbains"]
+    },
+    "flight_connections": {
+      "title": "Correspondances",
+      "desc": "Assistance fluide pour les vols de correspondance, y compris changements de terminal et soutien pour correspondances serrées.",
+      "features": ["Guidage pour correspondance", "Transferts de terminal", "Mises à jour de vol"]
+    }
+  },
+  "discover": {
+    "tagline": "Commencez votre aventure",
+    "title": "Découvrez tout ce que Worldwide Greeter propose",
+    "button": "Réservez notre service"
+  },
+  "howWorks": {
+    "title": "Comment fonctionne Worldwide Greeter",
+    "subtitle": "Vivez une assistance aéroportuaire fluide en seulement quatre étapes simples. Réservez une fois, profitez partout.",
+    "step1": {
+      "title": "Sélectionnez votre aéroport",
+      "description": "Choisissez parmi plus de 500 aéroports dans le monde et sélectionnez votre terminal et type de service (arrivée, départ ou correspondance)."
+    },
+    "step2": {
+      "title": "Réservez votre service",
+      "description": "Entrez les détails de votre vol, les informations des passagers et choisissez parmi notre gamme de services premium supplémentaires."
+    },
+    "step3": {
+      "title": "Rencontrez votre Greeter",
+      "description": "Notre concierge professionnel vous accueillera à l'emplacement désigné avec un panneau de bienvenue personnalisé."
+    },
+    "step4": {
+      "title": "Profitez du traitement VIP",
+      "description": "Détendez-vous pendant que nous prenons en charge tout, de la sécurité rapide à l'assistance bagages et au transport terrestre."
+    }
+  },
+  "testimonials": {
+    "title": "Approuvé par les voyageurs du monde entier",
+    "subtitle": "Rejoignez des milliers de clients satisfaits qui ont amélioré leur expérience de voyage avec Worldwide Greeter.",
+    "viewAll": "Voir tous les avis",
+    "items": {
+      "1": {
+        "text": "En tant que personne voyageant plus de 200 jours par an, Worldwide Greeter est devenu indispensable. La cohérence entre différents aéroports est remarquable.",
+        "name": "Sarah Johnson",
+        "role": "Cadre dirigeante",
+        "company": "Goldman Sachs"
+      },
+      "2": {
+        "text": "Worldwide Greeter a transformé mon expérience de voyage. Le service d’accueil à Heathrow était impeccable, et le passage rapide m’a permis de prendre ma correspondance serrée.",
+        "name": "Michael Chen",
+        "role": "Blogueur voyage",
+        "company": "Wanderlust Weekly"
+      },
+      "3": {
+        "text": "Voyager avec du matériel de tournage était autrefois stressant. L’assistance bagages et le traitement VIP de Worldwide Greeter ont tout rendu fluide.",
+        "name": "Emma Rodriguez",
+        "role": "Productrice de films",
+        "company": "Sunset Studios"
+      },
+      "4": {
+        "text": "De l’accès au salon à la gestion des bagages, Worldwide Greeter a redéfini la commodité pour moi.",
+        "name": "Laura Smith",
+        "role": "Consultante",
+        "company": "Boston Consulting Group"
+      },
+      "5": {
+        "text": "Voyager avec des enfants était toujours éprouvant. L’assistance familiale de Worldwide Greeter a rendu tout fluide et sans stress.",
+        "name": "David Williams",
+        "role": "Parent & grand voyageur",
+        "company": "N/A"
+      }
+    }
+  },
+  "cta": {
+    "offer": "Obtenez 10 % de réduction sur votre première réservation",
+    "heading": "Restez informé avec nos conseils de voyage",
+    "description": "Recevez des conseils de voyage exclusifs, des guides d’aéroport et des offres spéciales directement dans votre boîte mail. Rejoignez des milliers de voyageurs malins qui ne manquent jamais une bonne affaire.",
+    "placeholder": "Entrez votre email",
+    "success": "Inscription réussie !",
+    "errorRequired": "L'email est requis",
+    "submit": "Soumettre",
+    "feature1": "Offres de voyage exclusives",
+    "feature2": "Astuces d’aéroport",
+    "feature3": "Pas de spam, désinscription possible à tout moment"
+  },
+  "contactSupport": {
+    "title": "Contact & Support",
+    "subtitle": "Contactez notre équipe d'experts. Nous sommes là pour vous aider pour toutes questions concernant nos services de conciergerie aéroportuaire.",
+    "quickService": {
+      "title": "Service Rapide",
+      "bookingIssues": {
+        "title": "Problèmes de Réservation",
+        "desc": "Des difficultés avec votre réservation ? Nos spécialistes des réservations sont disponibles 24/7 pour vous assister avec les réservations, modifications et annulations."
+      },
+      "serviceInquiries": {
+        "title": "Demandes de Service",
+        "desc": "Questions sur nos services, tarifs ou disponibilités ? Notre équipe de service client peut fournir des informations détaillées sur toutes nos offres."
+      },
+      "corporateAccount": {
+        "title": "Compte Entreprise",
+        "desc": "Intéressé par les tarifs entreprise ou les réservations de groupe ? Contactez notre équipe de développement commercial pour des solutions personnalisées."
+      }
+    },
+    "emergency": {
+      "title": "Assistance sur appel",
+      "subtitle": "Si vous êtes déjà à l'aéroport et avez besoin d'une assistance immédiate :",
+      "phone": "800 705 5518",
+      "bottom": "Disponible 24/7 pour les clients avec des réservations actives"
+    },
+    "form": {
+      "firstName": "Prénom",
+      "email": "Adresse e-mail",
+      "phone": "Numéro de téléphone",
+      "subject": "Sujet",
+      "subjects": {
+        "booking": "Problèmes de Réservation",
+        "service": "Demande de Service",
+        "corporate": "Compte Entreprise"
+      },
+      "message": "Message",
+      "submit": "Envoyer votre message"
+    },
+    "cards": {
+      "phone": {
+        "title": "Support Téléphonique",
+        "subtitle": "",
+        "desc": "Disponible 24/7"
+      },
+      "email": {
+        "title": "Support Email",
+        "subtitle": "",
+        "desc": "Réponse sous 4 heures"
+      },
+      "headquarters": {
+        "title": "Siège",
+        "subtitle": "",
+        "desc": "Denver CO 80111"
+      },
+      "businessHours": {
+        "title": "Heures d'ouverture",
+        "subtitle": "Support client 24/7",
+        "desc": "Couverture mondiale"
+      }
+    }
+  },
+  "faq": {
+    "title": "Questions Fréquemment Posées",
+    "subtitle": "Notre section FAQ est le meilleur endroit pour trouver des réponses à vos questions. Notre communauté et notre équipe de support mettent constamment à jour les questions et réponses.",
+    "q1": "Que comprend le service Worldwide Greeter ?",
+    "a1": "Notre service comprend l'accueil personnel à votre porte, l'aide aux bagages, la sécurité et l'immigration rapides, les mises à jour des informations de vol et un support personnalisé tout au long de votre expérience aéroportuaire. Les plans Premium et VIP incluent l'accès au salon et des transferts de luxe.",
+    "q2": "À quelle avance dois-je réserver ?",
+    "a2": "Nous recommandons de réserver au moins 24 heures à l'avance pour garantir la disponibilité. Les réservations de dernière minute jusqu'à 2 heures avant votre vol sont possibles selon la disponibilité.",
+    "q3": "Quels aéroports desservez-vous ?",
+    "a3": "Worldwide Greeter opère dans plus de 500 aéroports dans le monde entier, y compris tous les principaux hubs internationaux. Vous pouvez vérifier la disponibilité lors de la réservation ou contacter le support.",
+    "q4": "Quelles langues parlent vos concierges ?",
+    "a4": "Notre équipe de concierges parle plus de 20 langues, dont l'anglais, l'espagnol, le français, l'allemand, l'arabe, le mandarin et le japonais.",
+    "q5": "Proposez-vous des services pour les enfants voyageant seuls ?",
+    "a5": "Oui ! Nous sommes spécialisés dans les services pour mineurs non accompagnés et travaillons en étroite collaboration avec le personnel de la compagnie aérienne pour garantir sécurité et confort. Des documents supplémentaires sont requis."
+  },
+  "about": {
+    "hero": {
+      "title": "À propos de Worldwide Greeter",
+      "subtitle": "Worldwide Greeter a été créé pour apporter structure, clarté et fiabilité aux voyages au-delà du terminal de l'aéroport."
+    },
+    "info1": {
+      "title": "Nous sommes mondiaux",
+      "subtitle": "Votre voyage, sublimé",
+      "description": [
+        "Nous sommes une société mondiale de support et de coordination de voyages spécialisée dans les services d'accueil aéroportuaires et la coordination de services de chauffeur privé.",
+        "Nous opérons dans les aéroports commerciaux et les FBO pour garantir que chaque transition du terminal au véhicule soit gérée avec précision.",
+        "Worldwide Greeter n'exploite pas de véhicules directement. Nous sommes un partenaire de coordination alignant des prestataires agréés."
+      ]
+    },
+    "info2": {
+      "title": "Qui nous sommes",
+      "description": [
+        "Une équipe de professionnels du voyage expérimentés dans les opérations de voyages d'affaires et les environnements aéronautiques.",
+        "Nous comprenons les attentes des voyageurs de haut niveau et les exigences des départements de voyage d'entreprise."
+      ]
+    },
+    "info3": {
+      "title": "Ce que nous faisons",
+      "description": [
+        "Assistance aéroportuaire structurée et services de chauffeur coordonnés via un réseau mondial de partenaires professionnels.",
+        "Nos services soutiennent :",
+        "Modèle de support géré plutôt que réservations à la demande."
+      ],
+      "point1": "Programmes de voyages d'affaires et de cadres",
+      "point2": "Voyages gérés par les achats et conformes aux politiques",
+      "point3": "Itinéraires soutenus par l'aviation et les FBO",
+      "point4": "Voyageurs individuels, familles et voyages saisonniers"
+    },
+    "info4": {
+      "title": "Comment nous travaillons",
+      "description": [
+        "Le transport terrestre est géré comme une extension de l'expérience aéroportuaire.",
+        "Coordination axée sur la ponctualité et le respect des procédures locales.",
+        "La technologie soutient la visibilité, l'humain reste au cœur du service."
+      ],
+      "button": "Réserver"
+    },
+    "ourCulture": {
+      "title": "Notre culture",
+      "description": "Chez Worldwide Greeter, la culture guide nos opérations et notre service.",
+      "points": [
+        { "title": "La sécurité avant tout", "description": "Le bien-être de nos clients et équipes est primordial." },
+        { "title": "Respect sans exception", "description": "Nous traitons chaque invité avec dignité." },
+        { "title": "Le service est notre norme", "description": "Coordination attentive pour des expériences fluides." },
+        { "title": "Citoyenneté mondiale", "description": "Respect des coutumes et réglementations locales." },
+        { "title": "Habilités à exceller", "description": "Prise d'initiative et responsabilité." },
+        { "title": "Une équipe, une mission", "description": "Effort unifié pour des résultats constants." },
+        { "title": "Plus qu'un emploi", "description": "Un environnement professionnel axé sur l'excellence." }
+      ]
+    },
+    "steps": {
+      "step1": { "title": "Réservez en ligne", "description": "Sélectionnez vos services via notre système intuitif." },
+      "step2": { "title": "Confirmation instantanée", "description": "Recevez tous les détails par e-mail immédiatement." },
+      "step3": { "title": "Rencontrez votre concierge", "description": "Votre agent vous accueille au lieu convenu." },
+      "step4": { "title": "Voyagez sereinement", "description": "Une expérience efficace et luxueuse." }
+    },
+    "philosophy": {
+      "title": "Notre philosophie",
+      "description1": "Le voyage fonctionne mieux quand il est prévisible.",
+      "description2": "Soutenir les standards de l'entreprise avec un service fiable.",
+      "points": ["Pas précipité, mais ponctuel.", "Pas compliqué, mais coordonné.", "Pas transactionnel, mais géré professionnellement."]
+    }
+  },
+  "MeetAndAssist": {
+    "hero": {
+      "title": "Accueil et Assistance"
+    },
+    "VIPWelcome": {
+      "title": "Votre accueil VIP, à chaque fois",
+      "subtitle": "De la porte à la voiture, profitez d’une arrivée chaleureuse et fluide.",
+      "description": [
+        "Worldwide Greeter garantit que votre arrivée ou départ se fasse sans stress. Nos greeters professionnels vous accueillent au terminal, vous assistent avec vos bagages et vous guident à chaque étape — rendant votre voyage fluide et personnalisé."
+      ],
+      "point1": "Réservez votre service en ligne et recevez un e-mail de confirmation.",
+      "point2": "Obtenez les détails de votre greeter personnel et du point de rencontre.",
+      "point3": "Profitez d’un accompagnement chaleureux et personnalisé vers ou depuis votre vol.",
+      "button": "Réservez maintenant"
+    },
+    "features": {
+      "personalized": {
+        "title": "Service Personnalisé",
+        "description": "Recevez une attention personnalisée et individuelle de notre équipe dédiée de professionnels, garantissant le soutien et les conseils dont vous avez besoin."
+      },
+      "time": {
+        "title": "Gain de Temps",
+        "description": "Évitez les tracas et la confusion dans l'aéroport grâce à nos conseils et stratégies expertes, conçus pour vous aider à traverser les terminaux facilement et efficacement."
+      },
+      "comfort": {
+        "title": "Confort & Attention",
+        "description": "Commencez votre aventure avec enthousiasme et confiance, explorez de nouveaux territoires, découvrez des paysages à couper le souffle et créez des souvenirs durables."
+      }
+    },
+    "arriving": {
+      "title": "Arrivée",
+      "description": [
+        "Que les clients rentrent chez eux ou arrivent à leur destination de vacances ou d'affaires, un concierge Worldwide Greeter dédié sera là pour les accueillir chaleureusement à la porte. Le concierge les assistera tout au long du processus, s'assurant que tous leurs besoins sont satisfaits et que leur transport terrestre est organisé de manière fluide. De la gestion des bagages à la fourniture d'informations locales, le concierge s'engage à rendre l'expérience d'arrivée aussi fluide et agréable que possible."
+      ],
+      "button": "Réserver le service d'arrivée"
+    },
+    "departing": {
+      "title": "Départ",
+      "description": [
+        "Worldwide Greeter accueillera chaleureusement les clients au bord du trottoir dès leur arrivée à l'aéroport. Ils les aideront avec leurs bagages, leur donneront un bref aperçu de la disposition de l'aéroport et les guideront à travers l'enregistrement et la sécurité. Worldwide Greeter restera avec eux jusqu'à ce qu'ils montent dans l'avion, assurant une transition en douceur alors que l'avion se dirige vers le décollage."
+      ],
+      "button": "Réserver le service de départ"
+    },
+    "connecting": {
+      "title": "Correspondance",
+      "description": [
+        "Dès l'arrivée de leur vol entrant, les clients seront chaleureusement accueillis par un concierge Worldwide Greeter dédié. Ce concierge fournira une assistance personnalisée, les guidera à travers l'aéroport, les aidera avec leurs bagages et assurera une transition en douceur alors qu'ils se préparent à embarquer pour leur vol de correspondance."
+      ],
+      "button": "Réserver le service de correspondance"
+    }
+  },
+  "FastTrack": {
+    "hero": {
+      "title": "Accès Prioritaire"
+    },
+    "Time": {
+      "title": "Évitez les files d'attente, gagnez du temps",
+      "subtitle": "Accès prioritaire à la sécurité et à l'immigration",
+      "description": [
+        "Naviguez facilement à travers la sécurité ou l'immigration avec nos bons Fast Track, qui vous donnent accès à une voie exclusive. Réservez à l'avance pour commencer votre voyage du bon pied. Profitez d'une expérience de sécurité premium avec une voie dédiée, vous permettant de contourner les files d'attente et le stress, et de vous diriger directement vers les magasins, restaurants et salons. Notre service d'immigration Fast Track offre une voie juste pour vous, avec un nombre limité de bons disponibles chaque heure pour garantir une expérience vraiment accélérée. Ouvert aux passagers de toutes les compagnies aériennes et classes, vous passerez la frontière plus rapidement et serez prêt pour votre prochaine aventure."
+      ],
+      "point1": "Ajouter Fast Track à votre réservation",
+      "point2": "Votre accompagnateur vous accueillera au point de contrôle",
+      "point3": "Passez par les voies de sécurité prioritaires",
+      "button": "Réservez maintenant"
+    },
+    "features": {
+      "personalized": {
+        "title": "Service Personnalisé",
+        "description": "Recevez une attention personnalisée et individuelle de notre équipe dédiée de professionnels, garantissant le soutien et les conseils dont vous avez besoin."
+      },
+      "time": {
+        "title": "Gain de Temps",
+        "description": "Évitez les tracas et la confusion dans l'aéroport grâce à nos conseils et stratégies expertes, conçus pour vous aider à traverser les terminaux facilement et efficacement."
+      },
+      "comfort": {
+        "title": "Confort & Attention",
+        "description": "Commencez votre aventure avec enthousiasme et confiance, explorez de nouveaux territoires, découvrez des paysages à couper le souffle et créez des souvenirs durables."
+      }
+    }
+  },
+  "VIPLounge": {
+    "hero": {
+      "title": "Accès au salon VIP"
+    },
+    "Info": {
+      "title": "Détendez-vous avant de voler",
+      "subtitle": "Votre évasion paisible du chaos aéroportuaire.",
+      "description": [
+        "Quelle que soit la classe de cabine que vous choisissez pour votre voyage, nous pouvons organiser un accès exclusif au salon pour vous. Cela vous permet de vous détendre dans un environnement paisible, loin de l'agitation du terminal. Profitez des rafraîchissements gratuits, de sièges confortables et d'une atmosphère calme pour vous ressourcer avant votre vol."
+      ],
+      "button": "Réservez maintenant"
+    },
+    "LoungeExperience": {
+      "title": "Les avantages de réserver un salon d'aéroport avec Worldwide Greeter",
+      "subtitle": "Un confort et une commodité inégalés",
+      "point1": {
+        "text": "Équipements tout compris",
+        "description": "Profitez de collations, de boissons et d'options de restauration gastronomique gratuites."
+      },
+      "point2": { "text": "Privé et tranquille", "description": "Échappez à l'agitation et profitez d'un environnement paisible." },
+      "point3": {
+        "text": "Accès sans effort",
+        "description": "Évitez les files d'attente et accédez à des salons normalement réservés aux voyageurs d'élite."
+      },
+      "button": "Détendez-vous avec style"
+    },
+    "LoungeAmenities": {
+      "title": "Équipements auxquels vous pouvez vous attendre dans nos salons partenaires",
+      "subtitle": "Conçu pour répondre à tous vos besoins, de la relaxation à la productivité.",
+      "point1": {
+        "text": "Collations et boissons gratuites",
+        "description": "Savourez une variété de collations, de plats gastronomiques et un assortiment de boissons."
+      },
+      "point2": {
+        "text": "Sièges confortables et zones de relaxation",
+        "description": "Découvrez votre propre havre de paix avec des choix de sièges confortables et des espaces de repos privés."
+      },
+      "point3": {
+        "text": "Wi-Fi rapide et services d'affaires",
+        "description": "Restez connecté avec l'internet haut débit, des bornes de recharge et des espaces de travail dédiés."
+      },
+      "point4": {
+        "text": "Accès aux douches et sanitaires",
+        "description": "Rafraîchissez-vous lors de longues escales grâce à l'accès à des douches propres et privées."
+      },
+      "point5": {
+        "text": "Divertissement et information",
+        "description": "Accédez à la télévision, aux magazines et aux journaux pour vous divertir et vous informer."
+      },
+      "button": "Réservez votre expérience en salon dès maintenant"
+    },
+    "LoungeBookingSteps": {
+      "title": "Étapes pour sécuriser votre réservation de salon",
+      "subtitle": "Simple, pratique et sans stress",
+      "point1": {
+        "text": "1. Choisissez l'accès au salon lors de votre réservation",
+        "description": "Incluez les réservations de salon dans votre service Airport Butler lors de l'organisation de votre accueil."
+      },
+      "point2": {
+        "text": "2. Assistance personnalisée de notre équipe de conciergerie",
+        "description": "Un agent dédié à l'expérience client confirmera votre accès au salon et vous fournira des détails spécifiques."
+      },
+      "point3": {
+        "text": "3. Détendez-vous et profitez de votre visite au salon",
+        "description": "Arrivez à votre salon et profitez d'équipements exclusifs conçus pour améliorer votre expérience à l'aéroport."
+      },
+      "button": "Améliorez votre réservation en incluant l'accès au salon dès aujourd'hui !"
+    }
+  },
+  "LuggageService": {
+    "hero": {
+      "title": "Service de bagages"
+    },
+    "Info": {
+      "title": "Voyagez léger et sans stress",
+      "subtitle": "Laissez-nous porter le poids",
+      "description": [
+        "Notre service complet de gestion des bagages réduit le fardeau du voyage en prenant en charge chaque aspect de vos bagages. Du moment de l'enregistrement à l'aéroport jusqu'à la livraison finale à votre destination, nous veillons à ce que vos bagages soient transportés et manipulés en toute sécurité, vous permettant ainsi de profiter pleinement de votre voyage."
+      ],
+      "point1": "Choisir le type de service",
+      "point2": "Partager les détails de prise en charge/livraison",
+      "point3": "Nous nous occupons du reste",
+      "button": "Réservez maintenant"
+    },
+    "steps": {
+      "step1": {
+        "title": "Service de porteur",
+        "description": "Notre personnel dédié vous aidera à transporter vos bagages du trottoir jusqu'à la porte d'embarquement, assurant une expérience fluide et sans tracas."
+      },
+      "step2": {
+        "title": "Stockage des bagages",
+        "description": "Nous fournissons des solutions de stockage temporaire sécurisées pour vos affaires, vous permettant de profiter de votre temps l'esprit tranquille."
+      },
+      "step3": {
+        "title": "Service de livraison",
+        "description": "Vos bagages seront livrés directement à votre domicile ou hôtel, vous permettant de vous détendre sans vous soucier de vos bagages."
+      }
+    }
+  },
+  "FlightConnection": {
+    "hero": {
+      "title": "Service de correspondance de vol"
+    },
+    "Info": {
+      "title": "Assurer chaque correspondance à temps",
+      "subtitle": "Transferts fluides, même lors de courts escales",
+      "description": [
+        "Nous fournissons une surveillance en temps réel de vos vols, en gardant un œil attentif sur tout changement ou retard. Ainsi, nous pouvons garantir que vous arriviez à votre vol de correspondance à temps, pour une expérience de voyage fluide."
+      ],
+      "point1": "Arrivée",
+      "point2": "Accompagnement transfert",
+      "point3": "Arrivée à la porte suivante",
+      "button": "Réservez maintenant"
+    }
+  },
+  "GroundTransportation": {
+    "hero": {
+      "title": "Services de Chauffeur pour le Transport Terrestre Mondial"
+    },
+    "Info": {
+      "title": "Partenaires Privilégiés de Services de Chauffeur",
+      "description": [
+        "Worldwide Greeter maintient un réseau sélectionné de fournisseurs de transport terrestre professionnels sur les principaux marchés mondiaux. Tous les partenaires sont examinés selon des critères définis, notamment la conformité réglementaire, la couverture d'assurance, les normes de sécurité, la cohérence du service et le professionnalisme de niveau exécutif.",
+        "Les fournisseurs agréés sont évalués pour soutenir les programmes de voyage d'entreprise, les voyages gérés par les achats et les mouvements de passagers alignés sur les FBO.",
+        "Les gestionnaires de voyages, les assistants de direction et les équipes d'achats peuvent examiner les partenaires agréés, accéder aux profils des fournisseurs et s'engager directement avec les transporteurs qui correspondent aux exigences du programme, aux besoins régionaux et aux cadres contractuels.",
+        "Ce modèle basé sur le partenariat permet une certaine flexibilité tout en préservant la gouvernance, la responsabilité et la qualité du service à travers les programmes de voyage mondiaux."
+      ],
+      "button": "Voir les partenaires privilégiés",
+      "button2": "Inscrivez-vous pour figurer sur la liste"
+    },
+    "partners": {
+      "visit": "Visiter le site web",
+      "rocky": {
+        "title": "Rocky's Worldwide Chauffeured Transportation",
+        "desc": "Une société internationale de transport terrestre offrant un service fiable et de premier ordre pour les clients d'entreprise et VIP."
+      },
+      "carey": {
+        "title": "Carey International",
+        "desc": "Une société mondiale de transport avec chauffeur proposant des limousines de luxe, des voitures de direction et des services de transfert aéroportuaire."
+      },
+      "empire": {
+        "title": "EmpireCLS Worldwide Chauffeured Services",
+        "desc": "Société de limousines de luxe et de voyages d'affaires haut de gamme desservant les principales villes américaines."
+      },
+      "boston": {
+        "title": "BostonCoach",
+        "desc": "L'un des plus anciens et des plus grands services de transport avec chauffeur aux États-Unis, proposant des limousines de luxe et des voyages d'affaires."
+      }
+    },
+    "Info2": {
+      "title": "Transport Terrestre Coordonné pour les Voyages d'Affaires et Gérés",
+      "subtitle": "Des transferts de luxe à votre convenance",
+      "description": [
+        "Worldwide Greeter fournit un transport terrestre coordonné dans le cadre d'un cadre de soutien au voyage structuré, conçu pour les cadres voyageurs, les programmes de voyage d'entreprise et les itinéraires de passagers gérés.",
+        "La coordination du transport terrestre assure la continuité au-delà de l'environnement aéroportuaire, garantissant des transitions contrôlées et prévisibles entre les terminaux, les FBO, les zones de dépose-minute et les destinations ultérieures.",
+        "Toute la coordination est assurée en alignement avec les opérations aéroportuaires, les protocoles FBO et les normes des prestataires de transport agréés, avec un accent sur la discrétion, la précision du timing et la clarté opérationnelle."
+      ],
+      "button": "Réserver maintenant"
+    },
+    "Info3": {
+      "title": "Coordination du Transport et Gouvernance au Niveau du Programme",
+      "description": [
+        "Worldwide Greeter coordonne le transport terrestre exclusivement via des prestataires de services de chauffeur agréés et titulaires d'une licence.",
+        "La coordination du transport est structurée pour soutenir :",
+        "Le transport terrestre est traité comme une composante gérée par le programme, et non comme un service de transport de détail, de place de marché ou à la demande.",
+        "Worldwide Greeter n'exploite pas de véhicules directement et ne remplace pas les prestataires de transport agréés, sauf indication expresse par écrit."
+      ],
+      "point1": "Précision de l'itinéraire et respect des horaires",
+      "point2": "Contrôle des lieux de prise en charge et de dépose définis",
+      "point3": "Conformité avec l'accès à l'aéroport, les zones de dépose et les procédures d'exploitation FBO",
+      "point4": "Cohérence entre les programmes de voyage d'entreprise, de direction et gérés par les achats"
+    },
+    "Info4": {
+      "title": "Alignement sur les Opérations FBO et Aéroportuaires",
+      "description": [
+        "Worldwide Greeter coordonne le transport en tenant compte à la fois des terminaux commerciaux et des environnements FBO.",
+        "L'alignement opérationnel comprend :",
+        "Worldwide Greeter n'accède pas aux zones côté piste, aux tarmacs ou aux zones restreintes et ne fournit pas de services d'assistance en escale aéronautique.",
+        "Toutes les opérations aéronautiques restent sous le contrôle du personnel autorisé de l'aéroport, de la compagnie aérienne et du FBO."
+      ],
+      "point1": "Coordination avec les protocoles d'arrivée et de départ FBO",
+      "point2": "Respect des zones de prise en charge désignées et des règles d'accès",
+      "point3": "Alignement du timing entre l'avion, la sortie du terminal et la disponibilité du véhicule",
+      "point4": "Évitement de l'encombrement des zones de dépose ou d'un stationnement non conforme",
+      "button": "Réserver maintenant"
+    },
+    "Info5": {
+      "title": "Coordination des Véhicules et Options de Service",
+      "description": [
+        "Les arrangements de transport sont coordonnés en fonction des détails de l'itinéraire, des profils des voyageurs, des exigences de la destination et des conditions saisonnières. La sélection du véhicule priorise la sécurité, la conformité, le confort et l'adéquation opérationnelle.",
+        "Sur demande et selon les disponibilités, Worldwide Greeter peut coordonner des options via des fournisseurs agréés, notamment :",
+        "Les options sont soumises à disponibilité, aux réglementations régionales et à des frais supplémentaires. Un préavis est requis pour confirmer l'adéquation du véhicule et le prix."
+      ],
+      "point1": "Sièges de sécurité pour enfants (bébé, enfant en bas âge ou rehausseur)",
+      "point2": "Porte-équipements de ski (racks, supports ou conteneurs fermés)",
+      "point3": "Aménagements de stockage supplémentaires pour bagages excédentaires ou spécialisés"
+    },
+    "Info6": {
+      "title": "Programmes de Voyage Saisonniers et de Ski",
+      "description": [
+        "Worldwide Greeter soutient les programmes de transport saisonniers et liés au ski, y compris les voyages vers les destinations hivernales et les stations de ski.",
+        "La coordination saisonnière tient compte de :",
+        "Ces programmes sont adaptés aux retraites d'entreprise, aux voyages de direction, aux itinéraires de groupe gérés et aux voyages familiaux alignés sur la planification de voyage d'entreprise ou privée."
+      ],
+      "point1": "Conditions de conduite hivernales et planification d'itinéraire",
+      "point2": "Sélection du véhicule approprié et exigences de traction",
+      "point3": "Considérations relatives au transport de l'équipement",
+      "point4": "Planification pour les périodes de pointe et la congestion"
+    },
+    "Info7": {
+      "title": "Coordination Côté Ville et Dépose-Minute",
+      "description": [
+        "La coordination du transport terrestre est intégrée aux opérations côté ville et dépose-minute pour garantir des transferts prévisibles.",
+        "Worldwide Greeter soutient :",
+        "Cette approche minimise la confusion, les retards et les perturbations opérationnelles."
+      ],
+      "point1": "Synchronisation entre la sortie du terminal ou du FBO et l'arrivée du véhicule",
+      "point2": "Communication claire des lieux de prise en charge et des identifiants des véhicules",
+      "point3": "Continuité entre les services d'assistance aéroportuaire et le transport terrestre"
+    },
+    "Info8": {
+      "title": "Supervision du Programme Facilitée par la Technologie",
+      "description": [
+        "Worldwide Greeter exploite une plateforme de coordination propriétaire permettant une visibilité et une communication en temps réel.",
+        "Les utilisateurs autorisés, y compris les voyageurs, les assistants de direction et les gestionnaires de voyages peuvent :",
+        "La technologie soutient la supervision et la responsabilité tout en restant secondaire par rapport à la coordination humaine."
+      ],
+      "point1": "Recevoir des mises à jour en direct sur le statut du transport",
+      "point2": "Communiquer concernant les ajustements de timing ou les modifications d'itinéraire",
+      "point3": "Surveiller le positionnement du véhicule via la visibilité GPS"
+    },
+    "Info9": {
+      "title": "Limites de Service et Conformité",
+      "description": [
+        "Worldwide Greeter opère dans des limites opérationnelles et réglementaires définies.",
+        "Nous ne fournissons pas de contrôle de sécurité, de dédouanement accéléré, d'accès côté piste, d'accès au tarmac ou de services aéronautiques restreints.",
+        "Tous les services sont fournis en conformité avec les réglementations locales, les procédures d'exploitation aéroportuaires, les protocoles FBO et les exigences de gouvernance du sponsor."
+      ],
+      "button": "Réserver maintenant"
+    },
+    "steps": {
+      "step1": {
+        "title": "Suivi des Vols en Temps Réel",
+        "description": "Votre Greeter dédié suit le statut du vol, les changements de porte, les retards et les arrivées précoces pour garantir un timing parfait."
+      },
+      "step2": {
+        "title": "Communication Directe avec le Chauffeur",
+        "description": "Nous coordonnons directement avec votre transporteur sélectionné pour aligner les heures d'arrivée et les lieux de prise en charge."
+      },
+      "step3": {
+        "title": "Escorte du Terminal au Véhicule",
+        "description": "Le voyageur est personnellement escorté de l'avion ou du point d'arrivée du terminal jusqu'au véhicule en attente, garantissant un soutien total et aucune confusion."
+      },
+      "step4": {
+        "title": "Assurer une Transition Fluide et Sécurisée",
+        "description": "Notre équipe assure une transition fluide, discrète et efficace entre l'environnement aéroportuaire et la prise en charge par le chauffeur."
+      }
+    },
+    "faqs": {
+      "title": "Transport Terrestre – FAQ Entreprise",
+      "subtitle": "Notre zone FAQ est le meilleur endroit pour trouver des réponses à vos questions. Notre équipe de support met constamment à jour les questions et réponses.",
+      "faqs": [
+        {
+          "q": "Comment le transport terrestre est-il assuré ?",
+          "a": "Le transport est coordonné par des prestataires de services de chauffeur agréés qui répondent aux exigences réglementaires, d'assurance et de normes de service."
+        },
+        {
+          "q": "Worldwide Greeter exploite-t-il des véhicules directement ?",
+          "a": "Non. Worldwide Greeter coordonne le transport et n'exploite pas de véhicules, sauf indication contraire explicite."
+        },
+        {
+          "q": "Est-ce adapté aux programmes de voyage gérés par les achats ?",
+          "a": "Oui. Les services sont structurés pour s'intégrer aux programmes de voyage d'entreprise, aux cadres d'achats et aux flux de travail des TMC."
+        },
+        {
+          "q": "Worldwide Greeter fournit-il des services d'assistance en escale FBO ou aéronautique ?",
+          "a": "Non. Worldwide Greeter coordonne uniquement le transport côté ville. Toutes les opérations aéronautiques et côté piste restent sous contrôle autorisé."
+        },
+        {
+          "q": "Les programmes saisonniers et de ski sont-ils pris en charge ?",
+          "a": "Oui. Les programmes de transport saisonniers, y compris les voyages de ski, sont pris en charge moyennant une planification préalable."
+        },
+        {
+          "q": "Des frais supplémentaires s'appliquent-ils pour l'équipement spécial ou les exigences saisonnières ?",
+          "a": "Oui. L'équipement supplémentaire, le stockage ou les aménagements saisonniers peuvent entraîner des frais. Un préavis est requis."
+        }
+      ]
+    },
+    "journey": {
+      "title": "Une Continuation Contrôlée du Voyage",
+      "description1": "Worldwide Greeter veille à ce que le transport terrestre soit une continuation contrôlée et conforme de l'expérience aéroportuaire.",
+      "description2": "Transport terrestre coordonné par Worldwide Greeter aligné sur la gouvernance d'entreprise, les exigences d'achat et les normes d'exploitation FBO.",
+      "points": ["Pas la vitesse, mais la précision", "Pas le volume, mais la gouvernance", "Pas l'exposition, mais la fiabilité"]
+    }
+  },
+  "GroundTransportationPartners": {
+    "hero": {
+      "title": "Nos partenaires"
+    }
+  },
+  "TravelAccessories": {
+    "hero": {
+      "title": "Accessoires de voyage"
+    },
+    "Rental": {
+      "title": "Location d'accessoires de voyage",
+      "subtitle": "Voyagez plus sûr, plus léger et plus confortable.",
+      "description": [
+        "Voyager avec des enfants, des bagages encombrants ou des objets spéciaux ajoute souvent du stress à un voyage déjà chargé. Worldwide Greeter facilite les choses en offrant une large gamme d'accessoires de voyage pratiques adaptés à vos besoins.",
+        "Des sièges auto, poussettes et porte-bébés aux adaptateurs de voyage, appareils Wi-Fi portables et aides à la mobilité, nous veillons à ce que chaque voyageur dispose de l'équipement approprié pour un voyage fluide. Nos accessoires sont bien entretenus, désinfectés et prêts à l'emploi, offrant tranquillité d'esprit aux familles et réduisant le fardeau du transport de matériel supplémentaire.",
+        "Avec Worldwide Greeter, vous pouvez vous concentrer sur le plaisir de votre voyage pendant que nous nous occupons des détails — rendant le voyage plus sûr, plus léger et plus confortable pour vous et vos proches."
+      ],
+      "button": "Réservez maintenant"
+    },
+    "features": {
+      "personalized": {
+        "title": "Service personnalisé",
+        "description": "Recevez une attention personnalisée et individuelle de notre équipe dévouée de professionnels, afin de garantir que vous obteniez le soutien et les conseils dont vous avez besoin."
+      },
+      "time": {
+        "title": "Gain de temps",
+        "description": "Évitez le stress et la confusion de la navigation dans les aéroports grâce à nos conseils et stratégies d'experts, conçus pour vous aider à traverser les terminaux de manière fluide et efficace."
+      },
+      "comfort": {
+        "title": "Confort & Soin",
+        "description": "Commencez votre aventure avec enthousiasme et confiance, explorez des paysages à couper le souffle et créez des souvenirs durables qui resteront avec vous pour toujours."
+      }
+    },
+    "travel_intro_1": "Nous savons que chaque instant compte. Que vous soyez en voyage en famille ou que vous luttiez contre la montre, le temps est une ressource précieuse que vous ne pouvez pas perdre dans les longues files d'attente de sécurité ou à essayer de comprendre la disposition de l'aéroport.",
+    "travel_intro_2": "Avec notre <span class=\"font-bold text-white\">programme Traveler Accessories</span>, Worldwide Greeter offre un transit accéléré et divers avantages qui vous aident à éviter un stress inutile lors de vos déplacements dans plus de 250 aéroports et destinations à travers le monde.",
+    "DedicatedTravelAssistant": {
+      "title": "C'est comme avoir un assistant de voyage dédié à portée de main",
+      "subtitle": "De nombreux services conçus pour vous faire gagner du temps et vous offrir une tranquillité d'esprit.",
+      "point1": {
+        "text": "Section Arrivées",
+        "description": "Nos agents d'accueil sont là pour vous guider de l'avion à votre chauffeur, assurant une expérience d'arrivée fluide."
+      },
+      "point2": {
+        "text": "Évitez les files d'attente",
+        "description": "Profitez d'un enregistrement privé pour vos vols au départ*, ainsi que d'un embarquement prioritaire et d'une assistance pour les bagages à main."
+      },
+      "point3": {
+        "text": "Service de voiturette disponible",
+        "description": "Bénéficiez d'un service de voiturette rapide qui vous transporte à travers les terminaux jusqu'à votre porte ou aux bagages."
+      },
+      "point4": {
+        "text": "Procédures douanières",
+        "description": "Nos agents vous guideront à travers le contrôle des passeports et le dédouanement accélérés, le cas échéant."
+      },
+      "point5": {
+        "text": "Processus de départ",
+        "description": "Votre agent vous attendra au bord du trottoir pour vous assister tout au long du départ, de l'enregistrement à l'envol."
+      },
+      "point6": {
+        "text": "Services autonomes",
+        "description": "Vous pouvez réserver des services d'accueil en option seule ou avec votre véhicule avec chauffeur."
+      },
+      "point7": {
+        "text": "Vols de correspondance",
+        "description": "Pour les correspondances, un agent vous accueillera à la sortie de la passerelle et vous aidera à rejoindre votre prochain vol."
+      },
+      "point8": {
+        "text": "Services de groupe",
+        "description": "Que vous voyagiez seul ou en groupe, nos services de conciergerie simplifient l'expérience de voyage."
+      },
+      "point9": {
+        "text": "Assistance bagages",
+        "description": "Quel que soit le nombre de valises, nos porteurs s'occuperont du transport de vos bagages jusqu'à votre véhicule."
+      },
+      "footer": "Les services peuvent varier selon l'aéroport. Veuillez contacter notre équipe de réservation pour plus de détails.",
+      "button": "Réserver maintenant"
+    }
+  },
+  "Arrival": {
+    "hero": { "title": "Arrivée" },
+    "VIPWelcome": {
+        "title": "Votre accueil VIP, à chaque fois",
+        "subtitle": "De la porte à la voiture, vivez une arrivée chaleureuse et fluide.",
+        "description": ["Worldwide Greeter veille à ce que votre arrivée ou départ soit sans stress. Nos agents vous accueillent au terminal, vous aident avec vos bagages et vous guident à chaque étape."],
+        "point1": "Réservez en ligne et recevez un e-mail de confirmation.",
+        "point2": "Obtenez les détails de votre agent et le point de rendez-vous.",
+        "point3": "Profitez d'un accompagnement personnalisé vers ou depuis votre vol.",
+        "button": "Réserver maintenant"
+    },
+    "intro": {
+      "title": "Assistance à l'arrivée structurée avec clarté et discrétion",
+      "subtitle": "De la porte à la voiture, vivez une arrivée chaleureuse et fluide.",
+      "description": [
+        "Worldwide Greeter offre une assistance à l'arrivée professionnelle pour une transition sereine de l'avion vers la zone publique.",
+        "Un agent dédié rencontre le voyageur à un endroit convenu pour l'orienter et le guider à travers le terminal.",
+        "Conçu pour réduire l'incertitude dans les aéroports inconnus ou complexes.",
+        "Nous ne fournissons pas de services d'immigration, de douane ou de contrôle de sécurité. Les autorités restent aux commandes.",
+        "Idéal pour les cadres, les programmes d'entreprise, les seniors et les familles."
+      ],
+      "point1": "Réservez en ligne et recevez un e-mail de confirmation.",
+      "point2": "Détails de l'agent et du point de rencontre.",
+      "point3": "Accompagnement chaleureux.",
+      "button": "Réserver maintenant"
+    },
+    "features": {
+      "personalized": { "title": "Service personnalisé", "description": "Attention individuelle de notre équipe dévouée." },
+      "time": { "title": "Gain de temps", "description": "Évitez la confusion grâce à nos conseils d'experts en navigation." },
+      "comfort": { "title": "Confort et Soin", "description": "Commencez votre aventure avec enthousiasme et confiance." }
+    },
+    "standards": {
+      "title": "Normes de service et limites opérationnelles",
+      "description": [
+        "Les services sont fournis dans des limites opérationnelles définies.",
+        "Nous ne fournissons pas :",
+        "Le personnel autorisé garde le contrôle en tout temps.",
+        "Services conformes aux réglementations locales et procédures aéroportuaires."
+      ],
+      "point1": "Contrôle de sécurité",
+      "point2": "Dédouanement accéléré",
+      "point3": "Accès côté piste",
+      "point4": "Traitement de l'immigration ou des douanes",
+      "button": "Réserver service arrivée"
+    }
+  },
+  "Departure": {
+    "hero": { "title": "Départ" },
+    "intro": {
+      "title": "Soutien au départ calme et coordonné",
+      "subtitle": "Voyagez plus sûr, plus léger et plus confortable.",
+      "description": [
+        "Worldwide Greeter assiste les voyageurs de l'entrée du terminal jusqu'à la remise à la compagnie aérienne.",
+        "Un agent guide le voyageur, aide à l'orientation et à la gestion du temps.",
+        "Précieux pendant les pics de voyage ou dans les grands aéroports.",
+        "N'inclut pas l'enregistrement, la sécurité ou le dédouanement accéléré.",
+        "Soutient les départs de cadres et les programmes de voyage d'entreprise."
+      ],
+      "point1": "Réservez en ligne et recevez une confirmation.",
+      "point2": "Détails de l'agent et instructions à l'avance.",
+      "point3": "Circulez sereinement avec un soutien guidé.",
+      "button": "Réserver maintenant"
+    },
+    "features": {
+      "personalized": { "title": "Service personnalisé", "description": "Attention individuelle pour le soutien dont vous avez besoin." },
+      "time": { "title": "Gain de temps", "description": "Déplacez-vous efficacement dans les terminaux." },
+      "comfort": { "title": "Confort et Soin", "description": "Découvrez des paysages et créez des souvenirs durables." }
+    },
+    "travelIntro": {
+      "p1": "Chaque moment compte. Le temps est une ressource précieuse.",
+      "p2": "Avec l'assistance au départ, évitez le stress dans plus de 450 aéroports."
+    },
+     "standards": {
+      "title": "Normes de service et limites opérationnelles",
+      "description": [
+        "Limites opérationnelles clairement définies.",
+        "Nous ne fournissons pas :",
+        "Les autorités restent en contrôle.",
+        "Conformité, discrétion et cohérence professionnelle."
+      ],
+      "point1": "Contrôle de sécurité",
+      "point2": "Dédouanement accéléré",
+      "point3": "Accès côté piste",
+      "point4": "Traitement de l'immigration ou des douanes",
+      "button": "Réserver service départ"
+    }
+  },
+  "Connection": {
+    "hero": { "title": "Correspondance" },
+    "intro": {
+      "title": "Soutien prévisible pour itinéraires avec escale",
+      "subtitle": "Votre évasion paisible du chaos aéroportuaire.",
+      "description": [
+        "Assistance pour les voyageurs en transfert entre vols dans le même aéroport.",
+        "Orientation et coordination du timing entre terminaux ou halls.",
+        "Bénéfique pour les escales courtes ou aéroports complexes.",
+        "Nous ne gérons pas la billetterie ou les changements de programme.",
+        "Fourni dans les zones publiques en respectant toutes les exigences."
+      ],
+      "point1": "Réservez en ligne et recevez une confirmation.",
+      "point2": "Détails de l'agent et point de rencontre.",
+      "point3": "Accompagnement personnalisé.",
+      "button": "Réserver maintenant"
+    },
+    "features": {
+      "personalized": { "title": "Service personnalisé", "description": "Attention individuelle par des professionnels." },
+      "time": { "title": "Gain de temps", "description": "Navigation fluide dans les terminaux." },
+      "comfort": { "title": "Confort et Soin", "description": "Commencez l'aventure avec confiance." }
+    },
+    "standards": {
+      "title": "Normes de service et limites opérationnelles",
+      "description": [
+        "Limites opérationnelles définies.",
+        "Nous ne fournissons pas :",
+        "Le personnel de l'aéroport reste aux commandes.",
+        "Respect des réglementations et discrétion."
+      ],
+      "point1": "Contrôle de sécurité",
+      "point2": "Dédouanement accéléré",
+      "point3": "Accès côté piste",
+      "point4": "Traitement de l'immigration ou des douanes",
+      "button": "Réserver service correspondance"
+    }
+  },
+  "contact": {
+    "hero": {
+      "title": "Contactez-nous"
+    }
+  },
+  "privacyPolicy": {
+    "title": "Politique de confidentialité",
+    "updatedAt": "Dernière mise à jour : 2025-09-01",
+
+    "intro": "Worldwide Greeter (« nous ») s’engage à protéger votre vie privée. Cette politique de confidentialité explique comment nous collectons, utilisons et protégeons vos informations personnelles lorsque vous visitez notre site web ou utilisez nos services.",
+
+    "sections": {
+      "whatWeCollect": "Quelles informations collectons-nous ?",
+      "howWeUse": "Comment utilisons-nous les informations collectées ?",
+      "doWeShare": "Partageons-nous vos informations ?",
+      "howWeProtect": "Comment protégeons-nous vos informations ?",
+      "smsConsent": "Consentement SMS",
+      "thirdParty": "Partage avec des tiers",
+      "yourConsent": "Votre consentement",
+      "changes": "Modifications de notre politique de confidentialité"
+    },
+
+    "whatWeCollectTitle": "Quelles informations collectons-nous ?",
+    "whatWeCollectDescription": "Nous collectons les informations suivantes auprès de vous :",
+    "personalInfo": {
+      "name": "Nom",
+      "phoneNumber": "Numéro de téléphone",
+      "email": "Adresse e-mail",
+      "billingAddress": "Adresse de facturation et postale",
+      "paymentInfo": "Informations de paiement"
+    },
+    "mobileData": {
+      "description": "Nous collectons également des informations à partir des appareils mobiles pour une meilleure expérience utilisateur :",
+      "location": "Données de localisation (GPS), si vous choisissez de les partager"
+    },
+
+    "howWeUseTitle": "Comment utilisons-nous les informations collectées ?",
+    "howWeUseDescription": "Les informations que nous collectons peuvent être utilisées de la manière suivante :",
+    "howWeUse": {
+      "personalize": "Pour personnaliser votre expérience et répondre à vos besoins",
+      "improve": "Pour améliorer notre site web et notre service client",
+      "transactions": "Pour traiter les transactions efficacement",
+      "emails": "Pour envoyer des e-mails périodiques avec mises à jour et promotions, avec votre consentement"
+    },
+
+    "doWeShareTitle": "Partageons-nous vos informations ?",
+    "doWeShareDescription": "Nous ne vendons ni ne partageons vos données personnelles avec des tiers. Vos informations sont uniquement utilisées pour fournir et améliorer nos services.",
+
+    "howWeProtectTitle": "Comment protégeons-nous vos informations ?",
+    "howWeProtectDescription": "Nous appliquons diverses mesures de sécurité pour protéger vos informations personnelles. Toutes les données sensibles sont transmises via la technologie SSL et cryptées dans la base de données de nos prestataires de paiement. Vos informations ne sont accessibles qu’aux personnes autorisées disposant de droits d’accès spéciaux et sont gardées confidentielles.",
+
+    "smsConsentTitle": "Consentement SMS",
+    "smsConsentDescription": "En fournissant votre numéro de téléphone, vous consentez à recevoir des SMS de Worldwide Greeter concernant vos réservations, mises à jour et offres spéciales. Nous ne partageons pas votre numéro ni votre consentement SMS avec des tiers. Vous pouvez vous désabonner à tout moment en suivant les instructions dans le SMS ou en contactant notre service client.",
+
+    "thirdPartyTitle": "Partage avec des tiers",
+    "thirdPartyDescription": "Nous ne partageons pas votre numéro de téléphone ni d’autres informations personnelles avec des tiers à des fins de marketing ou autres. Vos informations restent confidentielles et sont utilisées uniquement en interne.",
+
+    "yourConsentTitle": "Votre consentement",
+    "yourConsentDescription": "En utilisant notre site web ou nos services, vous consentez à notre politique de confidentialité.",
+
+    "changesTitle": "Modifications de notre politique de confidentialité",
+    "changesDescription": "Nous pouvons mettre à jour notre politique de confidentialité périodiquement. Nous vous informerons de tout changement en publiant la nouvelle politique sur notre site. Votre utilisation continue du site après des modifications vaut acceptation de la politique mise à jour."
+  },
+  "booking": {
+    "title": "Sélectionnez votre type de réservation",
+    "departing": "Départ",
+    "arrival": "Arrivée",
+    "connecting": "Correspondance",
+    "airport": "Aéroport",
+    "selectAirport": "Sélectionnez votre aéroport",
+    "selectAirportOptions": {
+      "ATL": "Hartsfield–Jackson Atlanta International Airport (ATL)",
+      "BNA": "Nashville Intl Airport (BNA)",
+      "BOS": "Boston Logan International Airport (BOS)",
+      "BRO": "Brownsville / South Padre Island Intl Airport (BRO)",
+      "CMH": "John Glenn Columbus International Airport (CMH)",
+      "DCA": "Ronald Reagan Washington National Airport (DCA)",
+      "DEN": "Denver International Airport (DEN)",
+      "DFW": "Dallas/Fort Worth Intl Airport (DFW)",
+      "FLL": "Fort Lauderdale-Hollywood International Airport (FLL)",
+      "LAX": "Los Angeles International Airport (LAX)",
+      "MCO": "Orlando International Airport (MCO)",
+      "ONT": "Ontario Intl Airport (ONT)",
+      "ORD": "Chicago O'Hare International Airport (ORD)",
+      "PBI": "Palm Beach Intl Airport (PBI)",
+      "PDX": "Portland International Airport (PDX)",
+      "PHX": "Phoenix Sky Harbor International Airport (PHX)",
+      "PSP": "Palm Springs Intl Airport (PSP)",
+      "RNO": "Reno–Tahoe Intl Airport (RNO)",
+      "SEA": "Seattle–Tacoma Intl Airport (SEA)",
+      "SFO": "San Francisco International Airport (SFO)",
+      "SJC": "San Jose Intl Airport (SJC)",
+      "SNA": "John Wayne Airport (SNA)",
+      "STL": "St. Louis Lambert Intl Airport (STL)",
+      "YEG": "Edmonton International Airport (YEG)",
+      "YQM": "Greater Moncton Roméo LeBlanc Intl Airport (YQM)",
+      "YTZ": "Billy Bishop Toronto City Airport (YTZ)",
+      "YVR": "Vancouver International Airport (YVR)",
+      "YWG": "Winnipeg James Armstrong Richardson Intl Airport (YWG)",
+      "YYC": "Calgary International Airport (YYC)"
+    },
+    "flightType": "Type de vol",
+    "selectFlightType": "Sélectionnez le type de vol",
+    "flightTypeOptions": {
+      "domestic": "National",
+      "international": "International"
+    },
+    "flightDate": "Date du vol",
+    "selectFlightDate": "Sélectionnez la date du vol",
+    "adults": "Adultes",
+    "selectAdults": "Sélectionnez les adultes",
+    "children": "Enfants",
+    "selectChildren": "Sélectionnez les enfants",
+    "infant": "Bébé",
+    "selectInfant": "Sélectionnez le bébé",
+    "bags": "Bagages",
+    "selectBags": "Sélectionnez le nombre de bagages",
+    "pets": "Animaux",
+    "selectPets": "Sélectionnez le nombre d'animaux",
+    "proceed": "Continuer",
+    "imageAlt": "Illustration de réservation",
+    "validationTypeRequired": "Le type de vol est requis",
+    "validationAirportRequired": "L’aéroport est requis",
+    "validationFlightTypeRequired": "Le type de réservation est requis",
+    "validationFlightDateRequired": "La date du vol est requise"
+  },
+  "comingSoon": {
+    "title": "Bientôt disponible",
+    "subtitle": "Votre accès aux services VIP d'aéroport et de conciergerie.",
+    "backHome": "Retour à l'accueil",
+    "noticeTitle": "Réservations disponibles",
+    "noticeSubtitle": "Notre site Web est actuellement en construction, mais vous pouvez toujours effectuer vos réservations via les contacts ci-dessous :",
+    "noticeBottom": "Disponible 24h/24 et 7j/7 pour les clients avec des réservations actives."
+  },
+  "login": {
+    "title": "Connexion",
+    "subtitle": "Bon retour ! Veuillez entrer vos identifiants.",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "forgotPassword": "Mot de passe oublié ?",
+    "emailPlaceholder": "Entrez votre adresse e-mail",
+    "passwordPlaceholder": "Entrez votre mot de passe",
+    "or": "Ou",
+    "google": "Se connecter avec Google",
+    "apple": "Se connecter avec Apple",
+    "validationEmailEmpty": "L'e-mail est requis",
+    "validationPasswordEmpty": "Le mot de passe est requis"
+  },
+  "signup": {
+    "createAccount": "Créez votre compte",
+    "title": "Titre",
+    "titles": {
+      "mr": "M.",
+      "ms": "Mlle",
+      "mrs": "Mme",
+      "dr": "Dr"
+    },
+    "selectTitle": "Sélectionner",
+    "firstName": "Prénom",
+    "lastName": "Nom de famille",
+    "email": "E-mail",
+    "emailPlaceholder": "Entrez votre adresse e-mail",
+    "phone": "Numéro de téléphone",
+    "password": "Mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "submit": "Créer un compte",
+    "or": "Ou",
+    "google": "Créer un compte avec Google",
+    "apple": "Créer un compte avec Apple",
+    "success": "Inscription réussie !",
+    "passwordRules": {
+      "length": "Au moins 8 caractères",
+      "uppercase": "Contient une lettre majuscule",
+      "specialChar": "Contient un caractère spécial",
+      "number": "Contient un chiffre",
+      "warning": "Le mot de passe ne satisfait pas tous les critères nécessaires ci-dessous."
+    },
+    "validation": {
+      "validationFirstName": "Le prénom est requis",
+      "validationLastName": "Le nom de famille est requis",
+      "validationEmail": "L'e-mail est requis",
+      "validationPassword": "Le mot de passe est requis",
+      "validationConfirmPassword": "La confirmation du mot de passe est requise",
+      "validationPasswordsMatch": "Les mots de passe ne correspondent pas",
+      "validationPhoneFormat": "Le numéro de téléphone doit être au format valide"
+    }
+  },
+  "bookingStep2": {
+    "departingFlightInfo": "Informations sur le vol de départ",
+    "connectingFlightInfo": "Informations sur le vol de correspondance",
+    "arrivalFlightInfo": "Informations sur le vol d'arrivée",
+    "flightNo": "Numéro de vol",
+    "airline": "Compagnie aérienne",
+    "date": "Date du vol",
+    "time": "Heure du vol",
+    "flight": "Vol",
+    "passenger": "Passager",
+    "checkout": "Paiement",
+    "haveDriver": "Avez-vous un chauffeur qui vous dépose à l'aéroport ?",
+    "yes": "Oui",
+    "no": "Non",
+    "companyName": "Nom de l'entreprise",
+    "confirmNumber": "Numéro de confirmation",
+    "driverName": "Nom du chauffeur",
+    "contactDetails": "Coordonnées",
+    "back": "Retour",
+    "proceed": "Continuer",
+    "selectDriverOption": "Avoir un chauffeur",
+    "validationRequired": "Ce champ est requis"
+  },
+  "bookingStep3": {
+    "passengerDetails": "Détails du passager",
+    "primaryPassenger": "Passager principal (personne de contact)",
+    "confirmationNumber": "PNR/Numéro de confirmation de la compagnie aérienne",
+    "confirmationNumberPlaceholder": "Entrez votre numéro",
+    "title": "Titre",
+    "selectTitle": "Sélectionnez un titre",
+    "firstName": "Prénom",
+    "firstNamePlaceholder": "Entrez votre prénom",
+    "lastName": "Nom de famille",
+    "lastNamePlaceholder": "Entrez votre nom de famille",
+    "gender": "Sexe",
+    "male": "Homme",
+    "female": "Femme",
+    "selectGender": "Sélectionnez votre sexe",
+    "age": "Âge",
+    "selectAge": "Sélectionnez votre âge",
+    "language": "Langue",
+    "selectLanguage": "Sélectionnez une langue",
+    "email": "Adresse e-mail",
+    "emailPlaceholder": "Entrez votre adresse e-mail",
+    "phone": "Numéro de téléphone",
+    "phonePlaceholder": "+33 - 123-456-789",
+    "note": "Remarque",
+    "enterNote": "Entrez votre remarque",
+    "smsConsent": "J'accepte de recevoir des notifications SMS concernant ma réservation.",
+    "back": "Retour",
+    "proceed": "Continuer",
+    "validationRequired": "Ce champ est requis",
+    "onlyPhoneChars": "Seuls les chiffres, +, - et espaces sont autorisés"
+  },
+  "bookingStep4": {
+    "bookInformation": "Informations de réservation",
+    "pnr": "PNR/Numéro de confirmation de la compagnie aérienne",
+    "title": "Titre",
+    "fullName": "Nom complet",
+    "email": "E-mail",
+    "phone": "Numéro de téléphone",
+    "gender": "Sexe",
+    "cancellationPolicyTitle": "Politique d'annulation",
+    "cancellationPolicyText": "Chez Worldwide Greeter, nous comprenons que les plans peuvent changer à tout moment. C'est pourquoi notre politique d'annulation est conçue pour vous offrir flexibilité et tranquillité d'esprit. Vous pouvez modifier ou annuler votre réservation sans frais jusqu'à 12 heures avant l'heure prévue de prise en charge.",
+    "summary": "Résumé",
+    "reservationDetails": "Détails de la réservation",
+    "reservationType": "Type de réservation",
+    "airport": "Aéroport",
+    "flightType": "Type de vol",
+    "flightDate": "Date du vol",
+    "adults": "Adultes",
+    "children": "Enfants",
+    "infant": "Nourrisson",
+    "bags": "Bagages",
+    "pets": "Animaux de compagnie",
+    "departureFlightInformation": "Informations sur le vol de départ",
+    "flightNo": "Numéro de vol",
+    "airline": "Compagnie aérienne",
+    "flightTime": "Heure du vol",
+    "hasDriverQuestion": "Avez-vous un chauffeur qui vous dépose à l'aéroport ?",
+    "yes": "Oui",
+    "no": "Non",
+    "companyName": "Nom de l'entreprise",
+    "confirmNumber": "Numéro de confirmation",
+    "driverName": "Nom du chauffeur",
+    "contactDetails": "Coordonnées",
+    "priceDetails": "Détails du prix",
+    "serviceAmount": "Montant du service",
+    "taxFees": "Taxes et frais",
+    "total": "Total",
+    "termsPrefix": "En cliquant ici, j'accepte les",
+    "terms": "Conditions générales",
+    "privacy": "Politique de confidentialité",
+    "and": "et",
+    "acceptTermsRequired": "Veuillez accepter les conditions générales pour continuer.",
+    "processing": "Traitement...",
+    "pay": "Payer la réservation"
+  },
+  "downloadTitle": "Téléchargez notre application mobile",
+  "downloadDesc": "Réservez, modifiez ou annulez facilement vos trajets où que vous soyez. Considérez-la comme la tranquillité d'esprit au creux de votre main.",
+  "conciergeApplication": {
+    "hero": {
+      "title": "S'inscrire en tant que Concierge"
+    }
+  },
+  "careers": {
+    "hero": {
+      "title": "Carrières chez Worldwide Greeter"
+    }
+  },
+  "CurbsideCoordination": {
+    "hero": {
+      "title": "Service de Coordination Dépose-Minute"
+    },
+    "info1": {
+      "title": "Transitions Coordonnées du Terminal au Véhicule",
+      "description": [
+        "Worldwide Greeter fournit une assistance au dépose-minute (curbside) pour favoriser des transitions fluides et bien synchronisées entre les environnements terminaux et l'accès au transport terrestre.",
+        "Nos services au dépose-minute sont conçus pour réduire l'incertitude, la congestion et les déplacements inutiles tout en maintenant la clarté, la discrétion et l'alignement opérationnel. La coordination est assurée conformément aux procédures d'accès aéroportuaires et aux normes d'exploitation côté ville."
+      ],
+      "button": "Réserver maintenant"
+    },
+    "info2": {
+      "title": "Coordination Structurée au Dépose-Minute",
+      "description": [
+        "L'assistance au dépose-minute se concentre sur le point de transition entre la sortie ou l'entrée du terminal et les zones d'accès aux véhicules.",
+        "Un greeter dédié prend en charge :",
+        "Cette approche structurée permet de s'assurer que les voyageurs, les bagages et les véhicules sont alignés, minimisant ainsi les retards et la confusion dans les environnements de dépose-minute encombrés."
+      ],
+      "point1": "Identification claire des lieux de prise en charge ou de dépose agréés",
+      "point2": "Alignement du timing entre la préparation du voyageur et l'arrivée du véhicule",
+      "point3": "Continuité entre les services d'assistance aéroportuaire et le transport terrestre"
+    },
+    "info3": {
+      "title": "Accès Dépose-Minute, Réglementations Aéroportuaires et Flux de Bagages",
+      "description": [
+        "Les zones d'accès au dépose-minute et côté ville des aéroports fonctionnent selon des règles spécifiques, des limitations de durée et des politiques d'application. Pour éviter les amendes pour stationnement non autorisé, les frais de stationnement payants inutiles ou le repositionnement de véhicule de dernière minute, Worldwide Greeter coordonne l'activité au dépose-minute en alignement avec les réglementations aéroportuaires et les procédures d'accès approuvées.",
+        "Lorsque la politique de l'aéroport le permet, les greeters peuvent guider et accompagner les bagages personnels à travers les terminaux publics et les zones côté ville pour favoriser un flux fluide de la sortie du terminal à l'accès au véhicule. Cette coordination se concentre sur le timing, la clarté de l'emplacement et la continuité plutôt que sur les services réglementés de manutention des bagages.",
+        "En gérant le timing au dépose-minute, le flux de bagages et la préparation des véhicules, Worldwide Greeter aide à réduire les manipulations supplémentaires, les déplacements évitables et les désagréments inutiles. Le résultat est une expérience au dépose-minute sans tracas qui respecte les règles de l'aéroport tout en favorisant une transition sereine vers le transport terrestre."
+      ],
+      "button": "Réserver maintenant"
+    },
+    "info4": {
+      "title": "Soutien Dépose-Minute aux Arrivées et Départs",
+      "description": [
+        "L'assistance au dépose-minute peut être fournie tant pour les voyageurs à l'arrivée qu'au départ.",
+        "Pour les arrivées, le service assure la coordination depuis la sortie du terminal, y compris la préparation du voyageur et des bagages accompagnants, jusqu'à l'accès au véhicule.",
+        "Pour les départs, il assure la coordination de l'entrée au terminal, l'alignement du timing et le transfert fluide du véhicule vers l'environnement du terminal.",
+        "Ce service est couramment fourni en conjonction avec l'assistance à l'arrivée, l'assistance au départ et le transport terrestre coordonné."
+      ]
+    },
+    "info5": {
+      "title": "Bagages et Effets Personnels",
+      "description": [
+        "Worldwide Greeter assure la coordination des bagages personnels à travers les zones publiques de l'aéroport pour maintenir la continuité et la préparation au dépose-minute.",
+        "Lorsque cela est autorisé :",
+        "Worldwide Greeter ne remplace pas les porteurs de l'aéroport, les bagagistes ou les services de bagages réglementés."
+      ],
+      "point1": "Les greeters peuvent aider par un guidage léger et l'accompagnement des bagages personnels",
+      "point2": "L'assistance est limitée aux zones terminales publiques et côté ville agréées",
+      "point3": "Les équipements volumineux, excédentaires ou spéciaux doivent être communiqués à l'avance"
+    },
+    "info6": {
+      "title": "Supervision Facilitée par la Technologie",
+      "description": [
+        "Worldwide Greeter exploite une plateforme technologique propriétaire permettant une coordination et une visibilité en temps réel.",
+        "Grâce à l'application Worldwide Greeter, les voyageurs, les assistants de direction et les coordinateurs de voyages peuvent recevoir des mises à jour en direct, communiquer sur le timing et suivre le statut de coordination avec visibilité GPS.",
+        "La technologie améliore la supervision tout en restant secondaire par rapport à la prestation de service sur place."
+      ]
+    },
+    "info7": {
+      "title": "Achats, Conformité et Périmètre Opérationnel",
+      "description": [
+        "Worldwide Greeter opère en tant que prestataire complémentaire d'assistance et de coordination aéroportuaire.",
+        "Nous ne fournissons ni ne remplaçons :",
+        "Tous les services au dépose-minute sont assurés dans les zones terminales publiques et côté ville agréées, conformément aux règles de l'aéroport, aux réglementations locales, aux exigences du sponsor et aux normes des prestataires de transport approuvés.",
+        "Le personnel autorisé de l'aéroport, des compagnies aériennes, des FBO, de la sécurité et du transport garde le contrôle à tout moment. Ce périmètre défini soutient l'examen des achats, l'alignement de la conformité et une prestation de service prévisible."
+      ],
+      "point1": "L'autorité aéroportuaire ou les fonctions opérationnelles",
+      "point2": "Les services des compagnies aériennes",
+      "point3": "Le contrôle de sécurité ou le dédouanement accéléré",
+      "point4": "L'accès côté piste (airside)",
+      "point5": "Le traitement de l'immigration ou des douanes",
+      "point6": "Les services réglementés de porteurs ou de manutention de bagages"
+    },
+    "steps": {
+      "step1": {
+        "title": "Réservez votre service en ligne",
+        "description": "Sélectionnez votre aéroport, votre terminal et les services dont vous avez besoin — qu'il s'agisse de Meet & Greet, de sécurité prioritaire ou d'assistance bagages. Notre système de réservation intuitif garantit un processus simple et rapide."
+      },
+      "step2": {
+        "title": "Confirmation Instantanée",
+        "description": "Une fois votre réservation terminée, vous recevrez un e-mail de confirmation avec tous les détails, y compris les points de rencontre et les coordonnées de votre concierge assigné."
+      },
+      "step3": {
+        "title": "Rencontrez votre Concierge",
+        "description": "Le jour de votre voyage, votre concierge dédié vous accueillera à l'endroit convenu. À partir de ce moment, il s'occupera de chaque détail — de l'enregistrement aux bagages et au contrôle de sécurité."
+      },
+      "step4": {
+        "title": "Profitez d'un voyage fluide",
+        "description": "Qu'il s'agisse de se détendre dans un salon VIP, de passer l'immigration en un clin d'œil ou de bénéficier d'un transport terrestre sans couture, vous vivrez un voyage aussi efficace que luxueux."
+      }
+    },
+    "journey": {
+      "title": "Un Point de Transition Calme",
+      "description1": "Worldwide Greeter existe pour apporter clarté et coordination à l'un des moments les plus sensibles au facteur temps du voyage.",
+      "description2": "Coordination au dépose-minute de Worldwide Greeter alignée sur la gouvernance d'entreprise, les réglementations aéroportuaires et les normes de voyage professionnelles",
+      "points": ["Pas la vitesse, mais le timing", "Pas la visibilité, mais le contrôle", "Pas la congestion, mais la continuité."]
+    }
+  },
+  "CorporateTravel": {
+    "hero": {
+      "title": "Voyages d'Affaires et d'Entreprise"
+    },
+    "airportAssistance": {
+      "title": "Assistance Aéroportuaire Structurée pour les Programmes de Voyage d'Entreprise",
+      "subtitle": "Des transferts fluides, même lors d'escales courtes",
+      "description": [
+        "Worldwide Greeter fournit des services professionnels d'accueil et d'assistance à l'aéroport ainsi qu'un transport terrestre coordonné, conçus pour les environnements de voyage d'affaires.",
+        "Nos services soutiennent les cadres voyageurs, les programmes de voyage d'entreprise et les itinéraires gérés avec clarté, discrétion et alignement opérationnel. Chaque prestation est réalisée pour répondre aux attentes de la gouvernance d'entreprise, de la révision des achats et des normes de service de niveau exécutif."
+      ],
+      "button": "Réserver maintenant"
+    },
+    "procurementCompliance": {
+      "title": "Conçu pour l'Approvisionnement et la Conformité",
+      "description": [
+        "Worldwide Greeter opère en tant que fournisseur d'assistance aéroportuaire supplémentaire et non opérationnel, avec un champ d'application et des limites de service clairement définis.",
+        "Notre modèle de service est structuré pour soutenir :",
+        "Nous ne remplaçons pas le personnel des compagnies aériennes, le personnel aéroportuaire, les services de sécurité, les autorités douanières ou d'immigration, ni les prestataires de transport agréés. Le personnel autorisé des aéroports, des compagnies aériennes, des FBO, de la sécurité et des transports reste maître de la situation à tout moment.",
+        "Cette clarté favorise une prestation de service prévisible et simplifie les processus d'approbation internes."
+      ],
+      "point1": "Évaluation des achats et intégration des fournisseurs",
+      "point2": "Exigences de conformité et de gestion des risques",
+      "point3": "Exécution cohérente du service sur tous les sites"
+    },
+    "travelManagement": {
+      "title": "Intégration aux Programmes de Gestion des Voyages",
+      "description": [
+        "Worldwide Greeter s'intègre parfaitement dans les environnements de voyage gérés et les flux de travail des agences de gestion de voyages.",
+        "Nos services s'alignent sur :",
+        "Nous favorisons la cohérence, la responsabilité et la visibilité sans ajouter de complexité opérationnelle ni perturber les processus de voyage établis."
+      ],
+      "point1": "Politiques de voyages d'affaires",
+      "point2": "Itinéraires gérés et règles du programme",
+      "point3": "Coordination avec les agences de gestion de voyages",
+      "point4": "Cadres de transport terrestre"
+    },
+    "executiveSupport": {
+      "title": "Assistance Executive et Support de Bureau",
+      "description": [
+        "Worldwide Greeter est conçu pour soutenir les assistants de direction, les chefs de cabinet et les bureaux de direction gérant des exigences de voyage complexes.",
+        "Nos services fournissent :",
+        "Cela permet aux assistants de direction de maintenir le contrôle et la surveillance tout en réduisant la charge administrative associée à la logistique aéroportuaire."
+      ],
+      "point1": "Soutien aéroportuaire structuré pour l'arrivée, le départ, la correspondance, le trottoir et le transport terrestre",
+      "point2": "Visibilité et communication en temps réel",
+      "point3": "Exécution prévisible pour les itinéraires sensibles au temps"
+    },
+    "executiveBusinessSupport": {
+      "title": "Soutien aux Cadres et Voyageurs d'Affaires",
+      "description": [
+        "Worldwide Greeter soutient les voyages d'affaires à toutes les étapes clés du voyage.",
+        "Les services sont conçus pour réduire les frictions, améliorer la précision du timing et assurer la continuité tout au long de l'expérience aéroportuaire. Le soutien est fourni avec discrétion et calme, permettant aux voyageurs de rester concentrés sur leurs priorités professionnelles plutôt que sur l'orientation dans l'aéroport.",
+        "Ce service est particulièrement précieux pour :"
+      ],
+      "point1": "Voyages de la direction exécutive",
+      "point2": "Engagements face aux clients",
+      "point3": "Itinéraires multi-segments ou internationaux",
+      "point4": "Aéroports inconnus ou à fort trafic"
+    },
+    "technologyOversight": {
+      "title": "Supervision Facilitée par la Technologie",
+      "description": [
+        "Worldwide Greeter exploite une plateforme technologique propriétaire prenant en charge la coordination, la communication et la visibilité en temps réel.",
+        "Grâce à l'application Worldwide Greeter, les équipes d'approvisionnement, les gestionnaires de voyages et les assistants de direction peuvent :",
+        "La technologie renforce la transparence et la confiance tout en restant secondaire par rapport à la prestation de service personnelle sur site."
+      ],
+      "point1": "Recevoir des mises à jour de service en direct",
+      "point2": "Communiquer directement avec le support sur site",
+      "point3": "Itinéraires multi-segments ou internationaux",
+      "point4": "Surveiller le timing et le positionnement avec la visibilité GPS"
+    },
+    "governanceAlignment": {
+      "title": "Gouvernance et Alignement Opérationnel",
+      "description": [
+        "Worldwide Greeter opère dans des limites opérationnelles clairement définies.",
+        "Nous ne fournissons pas :",
+        "Le personnel autorisé des aéroports, des compagnies aériennes, des FBO, de la sécurité et des transports reste maître de la situation à tout moment.",
+        "Tous les services sont fournis en conformité avec les réglementations locales, les procédures d'exploitation aéroportuaires et les exigences des sponsors, garantissant ainsi la conformité, la discrétion et la cohérence professionnelle."
+      ],
+      "point1": "Contrôle de sécurité",
+      "point2": "Dédouanement accéléré",
+      "point3": "Accès côté piste",
+      "point4": "Traitement de l'immigration ou des douanes"
+    },
+    "travelerProfiles": {
+      "title": "Des Normes Cohérentes pour tous les Profils de Voyageurs",
+      "description1": "Bien que conçu pour les voyages d'affaires et de direction, Worldwide Greeter applique la même norme professionnelle à tous les voyageurs bénéficiant des programmes d'entreprise.",
+      "description2": "Cela inclut les cadres, les employés, les clients en visite, les équipes de projet et les membres de la famille voyageant dans le cadre d'itinéraires organisés par l'entreprise, ainsi que les étudiants ou les voyageurs seniors associés à des programmes de voyage d'entreprise ou institutionnels."
+    },
+    "trustedPartner": {
+      "title": "Un partenaire de confiance pour les voyages d'entreprise",
+      "description1": "Worldwide Greeter existe pour soutenir les voyages d'affaires avec discipline, clarté et coordination professionnelle.",
+      "description2": "Notre objectif n'est pas le volume, mais la fiabilité.",
+      "description3": "L'assistance aéroportuaire et la coordination des transports terrestres de Worldwide Greeter sont alignées sur les normes d'approvisionnement, les exigences de conformité et les attentes en matière de voyages de direction.",
+      "points": ["Pas la vitesse, mais le contrôle.", "Pas la visibilité, mais la cohérence."]
+    }
+  }
+}

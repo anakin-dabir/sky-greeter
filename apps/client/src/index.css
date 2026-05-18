@@ -1,0 +1,6 @@
+@import "../../../packages/ui/src/styles/global.css";
+
+input,
+textarea {
+  background-color: white;
+}

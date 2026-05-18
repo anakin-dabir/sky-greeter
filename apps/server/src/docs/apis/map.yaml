@@ -1,0 +1,30 @@
+mapCalculateRoute:
+  post:
+    tags: [Map]
+    summary: Calculate route between two coordinates
+    description: >
+      Calculates a route using Google Routes API v2. Requires auth.
+      vehicleType controls travelMode: car => DRIVE, bike => TWO_WHEELER.
+    security:
+      - bearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: ../schemas/schemas.yaml#/MapRouteRequest }
+    responses:
+      "200":
+        description: Route calculated successfully
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/MapRouteResponse }
+      "400":
+        description: Validation error
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }

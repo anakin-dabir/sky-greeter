@@ -1,0 +1,59 @@
+<html>
+  <head>
+    <style>
+      body, html { margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f4f6f8; color: #1f2937; }
+      .container { max-width: 620px; margin: 24px auto; background-color: #ffffff; border-radius: 18px; overflow: hidden; border: 1px solid #e5e7eb; }
+      .header { padding: 28px 28px 18px; text-align: center; border-bottom: 1px solid #eef2f7; }
+      .header img { height: 32px; }
+      .title { font-size: 28px; font-weight: 700; margin: 18px 0 8px; color: #001c34; }
+      .subtitle { font-size: 15px; color: #667085; margin: 0; }
+      .content { padding: 24px 28px; }
+      .section { border: 1px solid #eef2f7; border-radius: 14px; padding: 16px 18px; margin-bottom: 18px; }
+      .row { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid #f5f7fa; }
+      .row:last-child { border-bottom: 0; }
+      .label { color: #6b7280; font-size: 14px; }
+      .value { color: #001c34; font-size: 14px; font-weight: 600; text-align: right; }
+      .note { background: #eef7ff; color: #285a8f; font-size: 13px; padding: 12px 14px; border-radius: 12px; margin-bottom: 18px; }
+      .list { margin: 0 0 18px 18px; padding: 0; color: #4b5563; font-size: 14px; line-height: 1.6; }
+      .button { display: inline-block; padding: 14px 24px; background: #001c34; color: #ffffff !important; text-decoration: none; border-radius: 999px; font-weight: 700; }
+      .footer { padding: 0 28px 24px; color: #6b7280; font-size: 13px; line-height: 1.6; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <img src="https://assets.worldwidegreeter.com/logo/logo-light-bg-v2.svg" alt="Worldwide Greeter" />
+        <div class="title">Booking Confirmed!</div>
+        <p class="subtitle">Your reservation has been received and confirmed. We are preparing your airport experience now.</p>
+      </div>
+
+      <div class="content">
+        <div class="section">
+          <div class="row"><div class="label">Booking ID:</div><div class="value">{{bookingId}}</div></div>
+          <div class="row"><div class="label">Status:</div><div class="value">Fully Paid</div></div>
+          <div class="row"><div class="label">Passenger:</div><div class="value">{{passengerName}}</div></div>
+          <div class="row"><div class="label">Flight:</div><div class="value">{{flightNo}}</div></div>
+          <div class="row"><div class="label">Airport:</div><div class="value">{{airport}}</div></div>
+          <div class="row"><div class="label">Package:</div><div class="value">{{packageTier}}</div></div>
+          <div class="row"><div class="label">Service:</div><div class="value">{{serviceType}}</div></div>
+          <div class="row"><div class="label">Transaction ID:</div><div class="value">{{transactionId}}</div></div>
+        </div>
+
+        <div class="note">Confirmation and status updates will also be available in your dashboard.</div>
+
+        <ul class="list">
+          <li>A concierge will be assigned within 24 hours.</li>
+          <li>You will receive updates by email and SMS.</li>
+          <li>You can track your service in real time from your booking dashboard.</li>
+        </ul>
+
+        <a href="{{dashboardUrl}}" class="button">View My Trips</a>
+      </div>
+
+      <div class="footer">
+        Support: +1 800 705 5518<br />
+        Email: info@worldwidegreeter.com
+      </div>
+    </div>
+  </body>
+</html>

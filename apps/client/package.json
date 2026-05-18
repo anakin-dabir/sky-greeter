@@ -1,0 +1,45 @@
+{
+  "name": "client",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:staging": "NODE_ENV=staging vite build",
+    "build:production": "NODE_ENV=production vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "generate:sitemap": "node src/utils/generateSitemap.js"
+  },
+  "dependencies": {
+    "@headlessui/react": "^2.2.9",
+    "@react-oauth/google": "^0.12.2",
+    "@tanstack/react-virtual": "^3.13.12",
+    "axios": "^1.12.2",
+    "dayjs": "^1.11.18",
+    "framer-motion": "^12.23.24",
+    "lucide-react": "^0.545.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-hook-form": "^7.65.0",
+    "react-i18next": "^16.0.1",
+    "react-icons": "^5.5.0",
+    "react-phone-number-input": "^3.4.12",
+    "react-router": "^7.9.4",
+    "react-simple-maps": "^3.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.37.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^5.0.4",
+    "babel-plugin-react-compiler": "19.1.0-rc.3",
+    "eslint": "^9.37.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "eslint-plugin-react-refresh": "^0.4.23",
+    "globals": "^16.4.0",
+    "vite": "npm:rolldown-vite@7.1.16",
+    "vite-plugin-node-polyfills": "^0.24.0"
+  }
+}

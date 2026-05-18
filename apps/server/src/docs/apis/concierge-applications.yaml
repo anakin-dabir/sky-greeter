@@ -1,0 +1,126 @@
+conciergeApply:
+  post:
+    tags: [Concierge Applications]
+    summary: Apply to become a concierge (public)
+    description: >
+      Public endpoint to submit a concierge application. Creates a ConciergeApplication record.
+      No auth required.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/schemas.yaml#/ConciergeApplicationCreateRequest
+    responses:
+      "201":
+        description: Application submitted successfully
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/ConciergeApplicationCreateResponse
+      "400":
+        description: Validation error
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+conciergeApplicationsList:
+  get:
+    tags: [Concierge Applications]
+    summary: List concierge applications (SUPER_ADMIN)
+    description: >
+      Returns all concierge applications, newest first.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    responses:
+      "200":
+        description: Applications retrieved
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/ConciergeApplicationListResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "403":
+        description: Forbidden
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+conciergeApplicationApprove:
+  patch:
+    tags: [Concierge Applications]
+    summary: Approve concierge application (SUPER_ADMIN)
+    description: >
+      Approves a PENDING application, creates a new User with role=CONCIERGE,
+      marks application as APPROVED and sends an approval email.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: ConciergeApplication id.
+        schema:
+          type: string
+          pattern: "^[a-fA-F0-9]{24}$"
+        example: "65b3a2d3f1c2a9e4b7c1d0aa"
+    responses:
+      "200":
+        description: Application approved
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/ConciergeApplicationApproveResponse
+      "400":
+        description: Already processed
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "404":
+        description: Application not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+conciergeApplicationReject:
+  patch:
+    tags: [Concierge Applications]
+    summary: Reject concierge application (SUPER_ADMIN)
+    description: >
+      Rejects a PENDING application, marks status=REJECTED, stores reviewer,
+      and sends rejection email.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: ConciergeApplication id.
+        schema:
+          type: string
+          pattern: "^[a-fA-F0-9]{24}$"
+        example: "65b3a2d3f1c2a9e4b7c1d0aa"
+    responses:
+      "200":
+        description: Application rejected
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/ConciergeApplicationRejectResponse
+      "400":
+        description: Already processed
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "404":
+        description: Application not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }

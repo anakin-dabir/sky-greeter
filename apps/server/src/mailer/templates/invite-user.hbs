@@ -1,0 +1,37 @@
+<html>
+  <head>
+    <style>
+      body, html { margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f4f4f4; color: #333333; } .container { max-width: 600px; margin: 0
+      auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; border: 1px solid rgba(128, 128, 128, 0.3); } .header { background-color:
+      #00090db2; font-weight: bold; font-size: 24px; color: #ffffff; padding: 20px; text-align: center; } .content { padding: 20px; text-align: center; }
+      .content h1 { font-size: 24px; color: #333333; } .content p { font-size: 16px; color: #666666; margin: 10px 0 20px; line-height: 1.5; } .role-badge {
+      background-color: #f4f4f4; padding: 4px 8px; border-radius: 4px; font-weight: bold; color: #333; border: 1px solid #ddd; } .button { display:
+      inline-block; padding: 15px 25px; font-size: 16px; font-weight: bold; background-color: black; color: white !important; border-radius: 55px;
+      text-decoration: none; margin-top: 20px; } .button:hover { background-color: #47b0f3; color: #001a24 !important; transition: 0.4 all linear; } .footer {
+      font-size: 14px; color: #999999; text-align: center; padding: 20px; border-top: 1px solid #eeeeee; } .disclaimer { font-size: 12px; color: #aaaaaa;
+      margin-top: 20px; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <img src="https://assets.worldwidegreeter.com/logo/logo-light-bg-v2.svg" alt="sky-greeter-logo" width="150" />
+      </div>
+      <div class="content">
+        <h1>Welcome to the Team!</h1>
+        <p>Hello <strong>{{name}}</strong>,</p>
+        <p>You have been invited to join the Worldwide Greeter platform as a <span class="role-badge">{{role}}</span>.</p>
+        <p>Your account has been created successfully. To access your dashboard and start accepting assignments, please set your secure password by clicking the
+          button below.</p>
+        <a href="{{link}}" class="button">Set Password & Login</a>
+        <p class="disclaimer">
+          For security reasons, this invitation link will expire in 24 hours.<br />
+          If you did not expect this invitation, please contact your administrator.
+        </p>
+      </div>
+      <div class="footer">
+        <p>&copy; Worldwide Greeter Team<br />If you need assistance, contact internal support.</p>
+      </div>
+    </div>
+  </body>
+</html>

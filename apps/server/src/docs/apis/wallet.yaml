@@ -1,0 +1,27 @@
+walletGet:
+  get:
+    tags: [Wallet]
+    summary: Get my wallet (CONCIERGE)
+    description: >
+      Returns the authenticated concierge's wallet summary.
+      If wallet does not exist, the backend creates it automatically.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CONCIERGE]
+    responses:
+      "200":
+        description: Wallet fetched successfully
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/WalletGetResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "403":
+        description: Forbidden (not concierge)
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }

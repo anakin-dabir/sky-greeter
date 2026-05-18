@@ -1,0 +1,5 @@
+packages:
+  - apps/*
+  - packages/*
+patchedDependencies:
+  react-native-callkeep: patches/react-native-callkeep.patch

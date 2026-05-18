@@ -1,0 +1,1465 @@
+{
+  "header": {
+    "home": "Domus",
+    "services": "Officia",
+    "aboutUs": "De Nobis",
+    "contactUs": "Contactum",
+    "login": "Login",
+    "register": "Registrare",
+    "blog": "Blog",
+    "careers": "Careers",
+    "carservicepartner": "Socii Servitii Vehiculorum",
+    "corporateTravel": "Iter Corporativum"
+  },
+  "services": {
+    "Arrival": "Adventus",
+    "Departure": "Profectio",
+    "FlightConnection": "Coniunctio Volatus",
+    "GroundTransportation": "Vectura Terrestris",
+    "curbsideCoordination": "Auxilium ad Crepidinem",
+    "MeetAndAssist": "Occursus et Auxilium",
+    "FastTrack": "Via Rapida",
+    "VIPLounge": "Aditus ad Exedram VIP",
+    "LuggageService": "Servitium Impedimentorum",
+    "TravelAccessories": "Instrumenta Itineris",
+    "AccessibleServices": "Servitia Accessibilia"
+  },
+  "footer": {
+    "contact": "Contactus",
+    "toll": "Vectigal",
+    "assistance": "Auxilium",
+    "address": "7887 E Belleview Ave, Suite 1100, Denver CO 80111",
+    "company": "Societas",
+    "aboutUs": "De Nobis",
+    "bookService": "Servitium Reservare",
+    "discoverServices": "Servitia Detegere",
+    "meetGreet": "Occasus et Auxilium",
+    "fastTrack": "Iter Celer",
+    "vipLounge": "Accessus VIP Aula",
+    "luggageService": "Servitium Sarcinarum",
+    "flightConnections": "Coniunctiones Volatus",
+    "groundTransport": "Transportatio Terrae",
+    "help": "Auxilium",
+    "faqs": "Interrogationes Frequentes",
+    "contactUs": "Contactum Nobis",
+    "rights": "Omnia Iura Reservata",
+    "terms": "Conditiones & Termini",
+    "privacy": "Politica Privata"
+  },
+  "hero1": {
+    "title": "Servitia VIP aeroportus et conciergerie sine labore per orbem terrarum",
+    "subtitle": "Omnia impedimenta vitate et fruere personalibus servitiis salutandi in aeroportibus per totum orbem. A securitate celeris peritus ad auxilium sarcinarum, facimus omnis iter sine difficultate.",
+    "bookNow": "Nunc Reserva",
+    "seeHow": "Vide quomodo operatur",
+    "trusted": "Aeroportus Fidentes",
+    "available": "Praesto",
+    "clients": "Clientes Laeti",
+    "rating": "Aestimatio"
+  },
+  "why_choose_us": {
+    "title": "Cur Worldwide Greeter eligas?",
+    "benefits": [
+      {
+        "heading": "Cura Corporata et VIP",
+        "description": "Hospitalitas primae classis cum auxilio perito pro moderatoribus et viatoribus illustribus."
+      },
+      {
+        "heading": "Investigatio GPS",
+        "description": "Visibilitas temporis veri pro salute et animi tranquillitate; sequere viatorem a porta usque ad currum."
+      },
+      {
+        "heading": "Iter sine Labore",
+        "description": "Sine confusione aeroportus, exspectationibus longis, aut nexibus amissis. Transitus leves et ducti."
+      },
+      {
+        "heading": "Transitiones Inconsutiles",
+        "description": "Conjunctiones faciles ad currus familiares vel vehicula luxuriosa, cum praecisione ordinatae."
+      },
+      {
+        "heading": "Salus Familiae et Minorum",
+        "description": "Salutatores dedicati pueros, senes, et caros solos iter facientes cum cura magna adjuvant."
+      },
+      {
+        "heading": "Pax Animi pro Familiis",
+        "description": "Propinqui iter directe inspicere possunt, scientes caros suos in omni gradu tutos esse."
+      }
+    ],
+    "premium": {
+      "title": "Experientia Praemium",
+      "airports": "Aeris portus",
+      "clients": "Felicissimi clientes",
+      "support": "Auxilium",
+      "rating": "Probatio"
+    },
+    "cards": [
+      {
+        "title": "Occasio Personaliter",
+        "desc": "Concierge dedicatus te ad portam tuam excipiet, praebens auxilium personale secundum necessitates tuas, ut experientiam itineris sine intermissione praebeat."
+      },
+      {
+        "title": "Servitia Tempus Servans",
+        "desc": "Evita taedium longorum ordinum utens nostris acceleratis securitatis et immigrationis servitiis, quae ad te celeriter et efficaciter perducunt."
+      },
+      {
+        "title": "Fiducia & Securitas",
+        "desc": "Servitia nostra plene licentiata et asserta sunt, tibi tranquillitatem animi praebens cum auxilio clientium 24/7 ad te quovis tempore adiuvandum."
+      },
+      {
+        "title": "Coverage Globalis",
+        "desc": "Praesto sumus in plus quam 500 aeris portibus per orbem terrarum, tibi peritiae locales et perspectiones afferens ad experientiam itineris tui emendandam."
+      },
+      {
+        "title": "Auxilium Securitatis",
+        "desc": "Ductus sine intermissione per puncta securitatis cum inspectione prioritaria et reprehensionibus sarcinarum pro te tractatis."
+      }
+    ]
+  },
+  "airport_concierge": {
+    "title": "Norma Definita pro Itineribus Ordinatis",
+    "subtitle": "Progressiones leves in servitiis vectorum",
+    "description": [
+      "Worldwide Greeter ut provisor supplementarius auxilii aeroportus operatur, motum levem per terminalia et areas terrestres adiuvans sine perturbatione operationum ordinatarum.",
+      "Ratio nostra coordinationem potius quam potestatem, subtilitatem potius quam celeritatem, et constantiam potius quam visibilitatem extollit. Hoc sinit integrationem inconsutilem in programmata itineris corporativa, itinera exsecutiva, et structuras vecturae terrestris ordinatas."
+    ],
+    "button": "Plus Discere",
+    "stats": {
+      "airports": "Aeroportus Fideles",
+      "available": "Praesto",
+      "clients": "Clientes Laeti",
+      "rating": "Aestimatio"
+    }
+  },
+  "airport_services": {
+    "title": "Fines Servitii",
+    "subtitle": "Worldwide Greeter adiutorium structum per omnes gradus praecipuos itineris praebet.",
+    "button": "Explorare",
+    "arrival": {
+      "title": "Adventus",
+      "desc": "Orientatio et ductio per terminale in aream terrestrem, cum continuatione ad crepidinem vel vecturam ulteriorem.",
+      "features": ["Comitatus sub adventu", "Clara orientatio terminalis", "Transitus ad servitium crepidinis", "Molitio sarcinarum"]
+    },
+    "departure": {
+      "title": "Profectio",
+      "desc": "Ductio ordinata ab introitu terminalis usque ad traditionem societati volandi, curans tempus et fluxum levem.",
+      "features": ["Auxilium ductum ab introitu", "Observantia temporis traditionis", "Ratio expedita ad moras vitandas", "Molitio sarcinarum"]
+    },
+    "connection": {
+      "title": "Connexio",
+      "desc": "Auxilium structum inter volatus, inter quae viae inventio et coordinatio temporis per terminalia.",
+      "features": ["Motus ductus in terminalibus", "Coordinatio connexionum artarum", "Scientia recens de volatu", "Molitio sarcinarum"]
+    },
+    "curbside_assistance": {
+      "title": "Auxilium ad Crepidinem",
+      "desc": "Coordinatio inter exitum terminalis et aditum vehiculi, claritatem loci et consensum temporis extollens.",
+      "features": ["Rectae zonae ascensus ad crepidinem", "Confusio et frequentia minuta", "Auxilium cum rebus personalibus", "Molitio sarcinarum"]
+    },
+    "coordinated_ground_transportation": {
+      "title": "Vectura Terrestris Ordinata",
+      "desc": "Vectura terrestris cum temporis accuratone et rationibus claris administratur.",
+      "features": ["Coordinatio vecturae terrestris", "Consensus cum rhedariis peritis", "Translationes urbis et aeroportus fideles", "Molitio sarcinarum"]
+    },
+    "meet_assist": {
+      "title": "Occurre & Adiuvare",
+      "desc": "Adiutor personalis te convenit ad adventum/discessum cum calida salutatione et ductu per aëroportum.",
+      "features": ["Comitatus Personalem", "Signum Salutatorium", "Auxilium Sarcinarum"]
+    },
+    "travel_accessories": {
+      "title": "Accessoria Viatoris",
+      "desc": "Praebens sedes raedarum, curricula infantium, et alia accessoria itineris locanda.",
+      "features": ["Securitas praecipua", "Cursus citatus immigrationis", "Auxilium portorii"]
+    },
+    "vip_lounge": {
+      "title": "Accessus Triclinium VIP",
+      "desc": "Quiesce in triclinio praemio cum potiones gratuitae, Wi-Fi, et sedibus commodis.",
+      "features": ["Triclinium Praemium", "Cibus & Potiones", "Wi-Fi & Repletionem"]
+    },
+    "luggage_services": {
+      "title": "Officia Sarcinarum",
+      "desc": "Plena administratio sarcinarum ab check-in usque ad collectionem, inclusa auxilio pro sarcinarum superfluis.",
+      "features": ["Administratio Sarcinarum", "Sarcina Superflua", "Optio Repositio"]
+    },
+    "ground_transport": {
+      "title": "Transportatio Terrae",
+      "desc": "Transitus vehiculorum luxuriosorum inter terminales, deversoria et urbes cum conductoribus professionalibus.",
+      "features": ["Vehicula Luxuriosa", "Conductores Professionales", "Transitus Urbium"]
+    },
+    "flight_connections": {
+      "title": "Coniunctiones Volatus",
+      "desc": "Auxilium continuum pro volatibus coniunctis, inclusa mutatione terminalium et subsidio pro coniunctionibus arctis.",
+      "features": ["Ductio Coniunctionis", "Transitus Terminalium", "Updates Volatus"]
+    }
+  },
+  "discover": {
+    "tagline": "Incipe tuam adventuram",
+    "title": "Disce omnia quae Worldwide Greeter praebet",
+    "button": "Servitium nostrum Reserva"
+  },
+  "howWorks": {
+    "title": "Quomodo Worldwide Greeter Operatur",
+    "subtitle": "Experire seamless auxilium aeroportu in quattuor simplicibus gradibus. Semel reserva, ubique fruere.",
+    "step1": {
+      "title": "Elige aeroportum tuum",
+      "description": "Elige ex plus quam 500 aeroportibus per orbem et determina terminalem tuum et genus servitii (adventus, discessus, vel coniunctio)."
+    },
+    "step2": {
+      "title": "Reserva servitium tuum",
+      "description": "Inscribe tuae volatus informationes et informationes vectores, et elige ex nostris praemium servitiis additis."
+    },
+    "step3": {
+      "title": "Occurre tuo Greeter",
+      "description": "Concierge noster professionalis te conveniet in loco designato cum signo salutatorio personalizato."
+    },
+    "step4": {
+      "title": "Frui VIP Tractatione",
+      "description": "Quiesce dum omnia tractamus, ab securitate via celeri ad auxilium sarcinarum et transportatio terrae."
+    }
+  },
+  "testimonials": {
+    "title": "Ab viatoribus per orbem terrarum fide dignum",
+    "subtitle": "Adiunge te ad milia clientium contentorum qui iter suum cum Worldwide Greeter auxerunt.",
+    "viewAll": "Omnes opiniones videre",
+    "items": {
+      "1": {
+        "text": "Ut qui per annum plus quam ducentos dies iter facio, Worldwide Greeter necessarius factus est. Constantia inter diversa aeroportus mirabilis est.",
+        "name": "Sarah Johnson",
+        "role": "Negotiorum Executiva",
+        "company": "Goldman Sachs"
+      },
+      "2": {
+        "text": "Worldwide Greeter iter meum mutavit. Exceptio ad Heathrow impeccabilis erat, et celer transitus nexum arctum fieri permisit.",
+        "name": "Michael Chen",
+        "role": "Blogographus Itineris",
+        "company": "Wanderlust Weekly"
+      },
+      "3": {
+        "text": "Cum apparatu cinematographico iter facere olim molestum erat. Worldwide Greeter subsidium sarcinarum et honor VIP omnia levia fecit.",
+        "name": "Emma Rodriguez",
+        "role": "Productrix Pellicularum",
+        "company": "Sunset Studios"
+      },
+      "4": {
+        "text": "Ab accessu ad aulam ad tractationem sarcinarum, Worldwide Greeter commoditatem mihi denuo definivit.",
+        "name": "Laura Smith",
+        "role": "Consiliaria",
+        "company": "Boston Consulting Group"
+      },
+      "5": {
+        "text": "Cum liberis iter semper onerosum fuit. Auxilium familiae a Worldwide Greeter omnia lenia et sine cura fecit.",
+        "name": "David Williams",
+        "role": "Parens & Iter frequens",
+        "company": "N/A"
+      }
+    }
+  },
+  "cta": {
+    "offer": "Accipe 10% de prima reservatione tua",
+    "heading": "Mane certior de consiliis itinerum",
+    "description": "Accipe consilia itineraria exclusiva, duces aeroportuum, et speciales oblationes in cistam tuam electronicam. Iunge te cum milibus viatorum prudentium qui numquam occasionem amittunt.",
+    "placeholder": "Inscribe tuum electronicum",
+    "success": "Subscriptio prospera!",
+    "errorRequired": "Electronicum necessarium est",
+    "submit": "Mitte",
+    "feature1": "Oblationes itinerum exclusivas",
+    "feature2": "Consilia interna aeroportuum",
+    "feature3": "Nulla spamma, quovis tempore discedere potes"
+  },
+  "contactSupport": {
+    "title": "Contactus & Subsidium",
+    "subtitle": "Continge cum nostra perita turma. Adsumus ut te adiuvemus in quacumque quaestione de officiis aeroportuariis praebendis.",
+    "quickService": {
+      "title": "Celer Servitium",
+      "bookingIssues": {
+        "title": "Problemata Reservationis",
+        "desc": "Difficultates cum reservatione tua? Nostri reservationis periti 24/7 praesto sunt ad auxilium cum reservationibus, mutationibus et cessationibus."
+      },
+      "serviceInquiries": {
+        "title": "Interrogationes Servitii",
+        "desc": "Quaestiones de nostris officiis, pretiis, vel disponibilitate? Nostra turma clientium potest providere informationes exactas de omnibus nostris oblationibus."
+      },
+      "corporateAccount": {
+        "title": "Ratio Corporativa",
+        "desc": "Interessatus es in tarifis corporativis vel reservationibus coetuum? Contacta nostram turmam evolutionis negotii pro solutionibus personalizatis."
+      }
+    },
+    "emergency": {
+      "title": "Ad-vocatio auxilium",
+      "subtitle": "Si iam ad aeroportum adsum et auxilio immediato opus est:",
+      "phone": "800 705 5518",
+      "bottom": "Disponibile 24/7 pro clientibus cum reservationibus activis"
+    },
+    "form": {
+      "firstName": "Praenomen",
+      "email": "Inscriptionem Electronica",
+      "phone": "Numerus Telephonicus",
+      "subject": "Subiectum",
+      "subjects": {
+        "booking": "Problemata Reservationis",
+        "service": "Interrogatio Servitii",
+        "corporate": "Ratio Corporativa"
+      },
+      "message": "Nuntius",
+      "submit": "Mitte nuntium tuum"
+    },
+    "cards": {
+      "phone": {
+        "title": "Auxilium Telephonicum",
+        "subtitle": "",
+        "desc": "Disponibile 24/7"
+      },
+      "email": {
+        "title": "Auxilium Electronica",
+        "subtitle": "",
+        "desc": "Responsio intra 4 horas"
+      },
+      "headquarters": {
+        "title": "Praetorium",
+        "subtitle": "",
+        "desc": "Denver CO 80111"
+      },
+      "businessHours": {
+        "title": "Horae Negotii",
+        "subtitle": "Supportum Clientium 24/7",
+        "desc": "Orbis Terrarum Coverage"
+      }
+    }
+  },
+  "faq": {
+    "title": "Quaestiones Frequentissimae",
+    "subtitle": "Area nostra FAQ optimum locum praebet ad responsa quaerenda. Communitas et subsidium nostrum questions et responsa constanter renovant.",
+    "q1": "Quid in servitio Worldwide Greeter includitur?",
+    "a1": "Servitium nostrum comprehendit personalem salutem ad portam tuam, auxilium cum sarcinis, securitatem et immigrationem celerem, renovationes informationum volatus et auxilium personalem per totam experientiam aeroportualem. Consilia Premium et VIP includunt accessum ad lounges et vecturas luxuriosas.",
+    "q2": "Quam ante tempus debet reservare?",
+    "a2": "Suadetur reservationem saltem 24 horas ante faciendam ad praestantiam disponibilitatis. Ultima minuta reservationes usque ad 2 horas ante volatum fieri possunt secundum disponibilitatem.",
+    "q3": "Quos aeroportus servitis?",
+    "a3": "Worldwide Greeter operatur in plus quam 500 aeroportibus per orbem, inter omnes principales nodos internationales. Disponibilitatem verificare potes durante reservatione vel contactum subsidium ad confirmationem.",
+    "q4": "Quas linguas concierges vestri loquuntur?",
+    "a4": "Team nostrum concierges plus quam 20 linguas loquitur, inter Anglicum, Hispanice, Francogallice, Germanice, Arabicum, Mandarinum, Iaponice.",
+    "q5": "Servitia praebetis pro pueris soli iter facientibus?",
+    "a5": "Certe! Specialiter in minoribus non comitantibus operam damus et cum personalibus aeriae cooperamur ad salutem et commoditatem praestandam. Documenta addita requiruntur."
+  },
+  "about": {
+    "hero": {
+      "title": "De Worldwide Greeter",
+      "subtitle": "Worldwide Greeter creatus est ut ordinem, claritatem, et firmitatem itineribus ultra terminalia aeroportus daret."
+    },
+    "info1": {
+      "title": "Ubique Terrarum Sumus",
+      "subtitle": "Iter Tuum, Elevatum",
+      "description": [
+        "Societas sumus mundana ad itinera adiuvanda, praecipue in officiis excipiendi et rhedariis coordinandis.",
+        "In aeroportibus et FBO operam navamus ut transitus a terminali ad vehiculum cum diligentia fiat.",
+        "Worldwide Greeter vehicula non regit, sed provisores licentiatos sub uno ordine firmo coordinat."
+      ]
+    },
+    "info2": {
+      "title": "Qui Simus",
+      "description": [
+        "Turma peritorum itineris cum experientia in operationibus corporativis et aëronauticis.",
+        "Exspectationes moderatorum et necessitates procurationis intellegimus."
+      ]
+    },
+    "info3": {
+      "title": "Quid Faciamus",
+      "description": [
+        "Auxilium aeroportus et rhedarios per retem mundanam provisoribus probatis praebemus.",
+        "Officia nostra adiuvant:",
+        "Omnia sub modo adiumenti ordinati, non modo emptionis instanter."
+      ],
+      "point1": "Programmata itineris corporativa",
+      "point2": "Itinera secundum regulas procurationis",
+      "point3": "Itinera per FBO adiuta",
+      "point4": "Viatores singuli et familiae"
+    },
+    "info4": {
+      "title": "Quomodo Operemur",
+      "description": [
+        "Vectura terrestris ut continuatio experientiae aeroportus geritur.",
+        "Coordinatio punctum temporis et claritatem traditionis extollit.",
+        "Technologia adiuvat, sed cura humana in centro manet."
+      ],
+      "button": "Nunc Adhibere"
+    },
+    "ourCulture": {
+      "title": "Cultura Nostra",
+      "description": "Apud Worldwide Greeter, cultura nos regit in operibus et officiis.",
+      "points": [
+        { "title": "Salus Prima", "description": "Salus hospitum et sodalium numquam neglegitur." },
+        { "title": "Observantia Sine Exceptione", "description": "Omnem hospitem cum dignitate tractamus." },
+        { "title": "Servitium est Norma", "description": "Experientias leves per coordinationem praebemus." },
+        { "title": "Civitas Mundi", "description": "Mores locales et leges ubique observamus." },
+        { "title": "Potestas Excellendi", "description": "Sodales ad agendum et decernendum incitantur." },
+        { "title": "Una Turma, Una Missio", "description": "Conatus unitus ad exitus constantes necesse est." },
+        { "title": "Plus Quam Munus", "description": "Locus professionalis ad excellentiam et incrementum." }
+      ]
+    },
+    "steps": {
+      "step1": { "title": "In Linea Adhibe", "description": "Elige aeroportum et officia quae eges." },
+      "step2": { "title": "Confirmatio Instanter", "description": "Epistulam electronicam cum omnibus notitiis accipe." },
+      "step3": { "title": "Conveni Concierge", "description": "Comes tuus te in loco constituto excipiet." },
+      "step4": { "title": "Itere Leve Fruere", "description": "Iter efficax et luxuriosum experire." }
+    },
+    "philosophy": {
+      "title": "Philosophia Nostra",
+      "description1": "Iter optime succedit cum bene ordinatum est.",
+      "description2": "Normas corporativas cum servitio fideli adiuvamus.",
+      "points": ["Non festinanter, sed tempestive.", "Non involute, sed coordinate.", "Non modo negotium, sed professionaliter gestum."]
+    }
+  },
+  "MeetAndAssist": {
+    "hero": {
+      "title": "Occurre et Adiuvat"
+    },
+    "VIPWelcome": {
+      "title": "Tuum VIP Salutem, Semper",
+      "subtitle": "Ab porta ad carrum, experire calidum et sine difficultatibus adventum.",
+      "description": [
+        "Worldwide Greeter efficit ut adventus vel discessus tuus sine stress fiat. Nostri greeters professionales te in terminali conveniunt, auxilio tuo cum sarcinis sunt, et te per omnia gradus ducunt — iter tuum faciens lenem et personalem."
+      ],
+      "point1": "Servitium tuum online reserva et confirmationem electronicam accipe.",
+      "point2": "Accipe details tui greeter personalis et puncti conventus.",
+      "point3": "Frui calida et personalis escorta ad vel ab tuo volatu.",
+      "button": "Nunc Reserva"
+    },
+    "features": {
+      "personalized": {
+        "title": "Servitium Personalizatum",
+        "description": "Accipe attentionem personalem et singularem a nostro dedicato turma professionalium, ut auxilium et directionem quam necesse habes recipias."
+      },
+      "time": {
+        "title": "Tempus Servans",
+        "description": "Vitae molestiam et confusione navigationis aeroportus vitare cum nostris consiliis et strategiis peritis, quae adiuvant te per terminalia facile et efficaciter movere."
+      },
+      "comfort": {
+        "title": "Commodum & Cura",
+        "description": "Incipe tuam adventuram cum studio et fiducia, dum in ignota terra ingredieris, mira loca detegis et memorias duraturas effingis."
+      }
+    },
+    "arriving": {
+      "title": "Adventus",
+      "description": [
+        "Sive clientes domum redeunt sive ad locum feriarum aut negotii veniunt, salutator Worldwide Greeter dedicatus ad portam eos benigne excipiet. Salutator eos per totum processum adiuvabit, curans ut omnia eorum desideria expleantur et vectura terrestris sine labore ordinetur. A cura sarcinarum usque ad cognitionem loci praebendam, salutator studet ut adventus quam levissimus et iucundissimus sit."
+      ],
+      "button": "Servitium Adventus Reservare"
+    },
+    "departing": {
+      "title": "Discessus",
+      "description": [
+        "Worldwide Greeter clientes ad marginem viae benigne excipiet cum ad aeroportum pervenerint. Sarcinas adiuvabunt, brevem descriptionem formae aeroportus dabunt, et eos per recognitionem et securitatem ducent. Worldwide Greeter cum eis manebit donec navem petant, levem transitionem curans dum aeroplanum ad volatum se movet."
+      ],
+      "button": "Servitium Discessus Reservare"
+    },
+    "connecting": {
+      "title": "Nexus",
+      "description": [
+        "In adventu volatus eorum, clientes a salutatore Worldwide Greeter dedicato benigne excipientur. Hic salutator auxilium personatum praebebit, eos per aeroportum ducens, sarcinas adiuvans, et levem transitionem curans dum ad volatum nexum petendum se parant."
+      ],
+      "button": "Servitium Nexūs Reservare"
+    }
+  },
+  "FastTrack": {
+    "hero": {
+      "title": "Cursus Celer"
+    },
+    "Time": {
+      "title": "Praeteri Lineas, Tempus Serva",
+      "subtitle": "Accessus prioritarius per securitatem et immigrationem",
+      "description": [
+        "Facile naviga per securitatem aut immigrationem cum nostri Fast Track Tesserae, quae tibi praebent accessum ad viam exclusivam. Praemitte ad iter tuum recte incipere. Fruere praemio securitatis experientia cum via dedicata, permittens te evadere turmas et sollicitudinem, et recta ad tabernas, popinas, et conclavia. Noster servitium immigrationis celeris praebet viam solum pro te, cum numero limitato tesserae per horam ad vere acceleratam experientiam praestandum. Apertum omnibus vectigalibus omnium aeriarum et cabinarum, transgredieris fines citius et paratus eris ad proximum adventum."
+      ],
+      "point1": "Add Fast Track ad reservationem tuam",
+      "point2": "Comes tuus te obvium faciet ad punctum inspectionis",
+      "point3": "Transi per vias securitatis prioritarias",
+      "button": "Nunc Book"
+    }
+  },
+  "VIPLounge": {
+    "hero": {
+      "title": "Accessus ad Triclinium VIP"
+    },
+    "Info": {
+      "title": "Quiesce ante volatum",
+      "subtitle": "Serena fuga tua a tumultu aëroportus.",
+      "description": [
+        "Quamlibet classem cubiculorum pro iter tuo eligas, possumus tibi praebere accessum exclusivum ad triclinium. Hoc sinit te relaxare in ambiente tranquillo, longe a tumultu terminalis occupati. Frui potiones gratuitae, sedes commodas, et tranquillitate ad revigilandum ante volatum tuum."
+      ],
+      "button": "Nunc Reserva"
+    },
+    "features": {
+      "personalized": {
+        "title": "Servitium Personalizatum",
+        "description": "Accipe attentionem personalem et singularem a nostro dedicato turma professionalium, ut auxilium et directionem quam necesse habes recipias."
+      },
+      "time": {
+        "title": "Tempus Servans",
+        "description": "Vitae molestiam et confusione navigationis aeroportus vitare cum nostris consiliis et strategiis peritis, quae adiuvant te per terminalia facile et efficaciter movere."
+      },
+      "comfort": {
+        "title": "Commodum & Cura",
+        "description": "Incipe tuam adventuram cum studio et fiducia, dum in ignota terra ingredieris, mira loca detegis et memorias duraturas effingis."
+      }
+    },
+    "LoungeExperience": {
+      "title": "Commoda Reservationis Exedrae Aeroportus cum Worldwide Greeter",
+      "subtitle": "Consolatio et Commoditas Incomparabilis",
+      "point1": { "text": "Commoditates Omnia Inclusiva", "description": "Fruere bellariis, potionibus, et cibis lautis gratis." },
+      "point2": { "text": "Privatum et Tranquillum", "description": "Effuge turbam et fruere caelo pacato." },
+      "point3": { "text": "Aditus Sine Labore", "description": "Vita series et intra in exedras quae plerumque viatoribus optimis servantur." },
+      "button": "Quiesce cum Elegantia"
+    },
+    "LoungeAmenities": {
+      "title": "Commoditates quas in Exedris Sociis Nostris Exspectare Potes",
+      "subtitle": "Designata ad omnes necessitates tuas explendas, a relaxatione usque ad laborem.",
+      "point1": { "text": "Bellaria et Potiones Gratis", "description": "Gusta varietatem bellariorum, cibos lautos, et genera potionum." },
+      "point2": { "text": "Sedes Commodae et Zonae Quietis", "description": "Inveni asylum tuum cum sedibus commodis et locis quietis privatis." },
+      "point3": {
+        "text": "Internet Celer et Commoditates Negotii",
+        "description": "Mane nexus cum interrete celeri, stationibus onerandi, et locis laboris dedicatis."
+      },
+      "point4": { "text": "Aditus ad Balnea", "description": "Refice te in mora longa cum aditu ad balnea munda et privata." },
+      "point5": { "text": "Oblectamentum et Informatio", "description": "Utere TV, libellis, et actis diurnis ut oblecteris et certior fias." },
+      "button": "Reserva Experientiam Tuam Exedrae Nunc"
+    },
+    "LoungeBookingSteps": {
+      "title": "Gradus ad Cellam Tuam Servandam",
+      "subtitle": "Simplex, Commodum, et Sine Labore",
+      "point1": {
+        "text": "1. Elige Aditum Cellae cum Reservas",
+        "description": "Includite reservationes cellae in servitio tuo Airport Butler cum conventum ordinas."
+      },
+      "point2": {
+        "text": "2. Auxilium Personatum a Nostra Concierge Team",
+        "description": "Minister experientiae hospitum dedicatus aditum tuum confirmabit et singula dabit."
+      },
+      "point3": {
+        "text": "3. Relaxa et Fruitur Visitatione Tua",
+        "description": "Veni ad cellam tuam et utere commoditatibus exclusivis ad experientiam tuam augendam."
+      },
+      "button": "Augere Reservationem Tuam Hodie!"
+    }
+  },
+  "LuggageService": {
+    "hero": {
+      "title": "Servitium Sarcinarum"
+    },
+    "Info": {
+      "title": "Levis et sine angore iter",
+      "subtitle": "Gravam rem nobis relinquas",
+      "description": [
+        "Comprehensiva nostra administratio sarcinarum onus itineris levat, curando omnem aspectum sarcinarum tuarum. Ab initio registrationis in aëroporto usque ad finalem traditionem ad destinatum, curamus ut sarcinae tuae tuto transportentur et tractentur, ita ut iter tui fruaris."
+      ],
+      "point1": "Eligere genus servitii",
+      "point2": "Communica informationes de collectio/traditio",
+      "point3": "Ceterum nos curamus",
+      "button": "Nunc Reserva"
+    },
+    "steps": {
+      "step1": {
+        "title": "Servitium Portatoris",
+        "description": "Noster dedicatus staff te adiuvabit sarcinas tuas a margine directas ad portam portando, experientia leni et sine labore praestanda."
+      },
+      "step2": {
+        "title": "Repositio Sarcinarum",
+        "description": "Praebemus solutiones temporarias tutas pro rebus tuis, ut tranquilla mente tempus fruaris."
+      },
+      "step3": {
+        "title": "Servitium Traditionis",
+        "description": "Sarcinae tuae commode ad domum vel deversorium tuum tradentur, ut sine cura de sarcinis relaxare possis."
+      }
+    }
+  },
+  "FlightConnection": {
+    "hero": {
+      "title": "Servitium Coniunctionis Volatus"
+    },
+    "Info": {
+      "title": "Omnem coniunctionem in tempore faciens",
+      "subtitle": "Transitus lenes etiam per brevissimas subsistentias",
+      "description": [
+        "Volatus tuos tempore reali observamus, omnia mutationes aut morae diligenter spectantes. Sic efficimus ut ad volatum coniunctum tuo tempore pervenias, iter leniter experiendo."
+      ],
+      "point1": "Adventus",
+      "point2": "Comitatus Transitus",
+      "point3": "Ad portam sequentem Adventus",
+      "button": "Nunc Reserva"
+    }
+  },
+  "GroundTransportation": {
+    "hero": {
+      "title": "Servitia Rhedarii pro Vectura Terrestri Universali"
+    },
+    "Info": {
+      "title": "Socii Praelati Servitii Rhedarii",
+      "subtitle": "",
+      "description": [
+        "Worldwide Greeter retem probatam provisorum peritorum vecturae terrestris per mercatus mundi praecipuos servat. Omnes socii secundum criteria definita examinantur, inter quae obsequium legibus, tegimen assecurationis, normae salutis, constantia servitii, et peritia gradus ducum.",
+        "Provisores probati aestimantur ad adiuvanda programmata itineris corporativi, itinera ab emptione directa, et motus vectorum cum FBO congruentis.",
+        "Rectores itineris, adiutores ducum, et greges emptionis socios probatos recensere, formas provisorum adire, et directe cum provisoribus vecturae agere possunt qui necessitatibus programmatis et finibus foederum congruunt.",
+        "Haec forma in sociis fulta flexibilitatem sinit dum gubernationem, fidem, et qualitatem servitii per programmata itineris universalia conservat."
+      ],
+      "button": "Socios Praelatos Videre",
+      "button2": "Scribere ut Numereris"
+    },
+    "partners": {
+      "visit": "Situm Invisere",
+      "rocky": {
+        "title": "Rocky's Worldwide Chauffeured Transportation",
+        "desc": "Societas vecturae terrestris internationalis quae servitium fidele et praestantissimum clientibus corporativis et personis illustribus praebet."
+      },
+      "carey": {
+        "title": "Carey International",
+        "desc": "Societas universalis vecturae cum rhedario quae rhedas luxuriosas, currus ducum, et servitia translationis aeroportus praebet."
+      },
+      "empire": {
+        "title": "EmpireCLS Worldwide Chauffeured Services",
+        "desc": "Servitia rhedarum luxuriosarum et societas itineris negotii quae urbes praecipuas Civitatum Foederatarum servat."
+      },
+      "boston": {
+        "title": "BostonCoach",
+        "desc": "Unum ex antiquissimis et maximis servitiis vecturae cum rhedario in Civitatibus Foederatis, rhedas luxuriosas et itinera negotii praebens."
+      }
+    },
+    "Info2": {
+      "title": "Vectura Terrestris Ordinata pro Itinere Corporativo et Directo",
+      "subtitle": "Translationes luxuriosae ad commodum tuum",
+      "description": [
+        "Worldwide Greeter vecturam terrestrem ordinatam praebet ut partem structurae auxilii itineris pro ducibus itinerantibus et programmatis itineris corporativi.",
+        "Ordinatio vecturae terrestris continuitatem ultra aeroportum adiuvat, transitus certos inter terminalia, FBO, et loca ulteriora praestans.",
+        "Omnis ordinatio secundum rationes aeroportus et normas provisorum vecturae fit, cum cura prudentiae, temporis, et claritatis operativae."
+      ],
+      "button": "Nunc Adhibere"
+    },
+    "Info3": {
+      "title": "Ordinatio Vecturae et Gubernatio Gradus Programmatis",
+      "description": [
+        "Worldwide Greeter vecturam terrestrem tantum per provisores rhedarii probatos et licentiatos ordinat.",
+        "Vecturae ordinatio structa est ad adiuvandum:",
+        "Vectura terrestris habetur ut pars programmatis, non ut servitium mercatus aut vectura ad libitum.",
+        "Worldwide Greeter rhedas non regit nec provisores licentiatos substituit nisi scripto declaratum sit."
+      ],
+      "point1": "Accuratio itineris et observantia horarii",
+      "point2": "Potestas locorum definitorum pro ascensu et descensu",
+      "point3": "Obsequium rationibus aeroportus et FBO",
+      "point4": "Constantia inter programmata itineris corporativi et emptionis"
+    },
+    "Info4": {
+      "title": "Ordinatio cum FBO et Rationibus Aeroportus",
+      "description": [
+        "Worldwide Greeter vecturam ordinat habita ratione terminalium commercialium et FBO.",
+        "Ordinatio operativa comprehendit:",
+        "Worldwide Greeter aditus ad partem volatilem non habet nec servitia moliendi aviationis praebet.",
+        "Omnes operationes aviationis sub potestate personarum aeroportus et FBO manent."
+      ],
+      "point1": "Ordinatio cum rationibus adventus et profectionis FBO",
+      "point2": "Observantia zonarum ascensus et regularum aditus",
+      "point3": "Consensus temporis inter aeroplanum et parationem rhedae",
+      "point4": "Evitatio frequentiae ad crepidinem",
+      "button": "Nunc Adhibere"
+    },
+    "Info5": {
+      "title": "Ordinatio Vehiculorum et Munera Electiva",
+      "description": [
+        "Vectura secundum itinera, personas, et necessitates loci ordinatur. Vehicula propter salutem, obsequium, et commodum eliguntur.",
+        "Si petitur, Worldwide Greeter munera electiva per provisores probatos ordinare potest, inter quae:",
+        "Munera electiva secundum facultatem et leges loci praebentur. Notitia praevia necessaria est."
+      ],
+      "point1": "Sedes salutis pro infantibus et pueris",
+      "point2": "Instrumenta pro nartatione et capsulae clausae",
+      "point3": "Spatium additum pro sarcinis copiosis"
+    },
+    "Info6": {
+      "title": "Programmata Itineris Temporalis et Nartationis",
+      "description": [
+        "Worldwide Greeter programmata vecturae pro locis hiemalibus et nartatione adiuvat.",
+        "Ordinatio temporalis rationem habet:",
+        "Haec programmata apta sunt pro conventibus corporativis et itineribus familiarum."
+      ],
+      "point1": "Condiciones hiemales et consilium itineris",
+      "point2": "Electio vehiculi idonei",
+      "point3": "Ratio vecturae instrumentorum",
+      "point4": "Consilium pro temporibus frequentissimis"
+    },
+    "Info7": {
+      "title": "Ordinatio ad Crepidinem et Partem Terrestrem",
+      "description": [
+        "Vectura terrestris cum operationibus crepidinis iungitur ad transitus certos faciendos.",
+        "Worldwide Greeter adiuvat:",
+        "Haec ratio perturbationes et moras minuit."
+      ],
+      "point1": "Consensus inter exitum terminalis et adventum vehiculi",
+      "point2": "Communicatio clara de locis ascensus",
+      "point3": "Continuitas inter auxilia aeroportus et vecturam"
+    },
+    "Info8": {
+      "title": "Vigilantia Programmatis Technologia Fulta",
+      "description": [
+        "Worldwide Greeter suggestum proprium ad coordinationem et communicationem in tempore reali administrat.",
+        "Persona auctorizata potest:",
+        "Technologia vigilantiam adiuvat, sed coordinatio humana praecipua manet."
+      ],
+      "point1": "Nuntios recentes de statu vecturae accipere",
+      "point2": "De mutationibus temporis vel itineris communicare",
+      "point3": "Locum vehiculi per GPS observare"
+    },
+    "Info9": {
+      "title": "Fines Servitii et Obsequium",
+      "description": [
+        "Worldwide Greeter intra fines operativos et legum clare definitos operatur.",
+        "Non praebemus examen securitatis, aditum volatilem, aut servitia aviationis restricta.",
+        "Omnia servitia secundum leges loci et rationes FBO praestantur."
+      ],
+      "button": "Nunc Adhibere"
+    },
+    "steps": {
+      "step1": {
+        "title": "Observatio Volatus in Tempore Reali",
+        "description": "Greeter tuus statum volatus et moras observat ad tempus perfectum servandum."
+      },
+      "step2": {
+        "title": "Communicatio Directa cum Rhedario",
+        "description": "Directe cum provisore vecturae ordinamus pro locis et temporibus ascensus."
+      },
+      "step3": {
+        "title": "Comitatus a Terminali ad Vehiculum",
+        "description": "Itinerans a terminali ad vehiculum comitatur, ut auxilium totum praebeatur."
+      },
+      "step4": {
+        "title": "Transitus Levis et Tutus",
+        "description": "Grex noster transitum levem et prudentem ab aeroportu ad curam rhedarii praestat."
+      }
+    },
+    "faqs": {
+      "title": "Vectura Terrestris – FAQ Corporativa",
+      "subtitle": "Locus FAQ est optimus ad responsa invenienda. Gregem nostrum continenter renovat.",
+      "faqs": [
+        {
+          "q": "Quomodo vectura terrestris praebetur?",
+          "a": "Vectura per provisores rhedarii probatos et licentiatos ordinatur qui normis legum et assecurationis satisfaciunt."
+        },
+        {
+          "q": "Num Worldwide Greeter rhedas ipsam regit?",
+          "a": "Non. Worldwide Greeter vecturam tantum ordinat et rhedas non regit."
+        },
+        {
+          "q": "Num hoc aptum est pro programmatis emptionis?",
+          "a": "Ita. Servitia cum programmatis corporativis et TMC iunguntur."
+        },
+        {
+          "q": "Num Worldwide Greeter servitia FBO praebet?",
+          "a": "Non. Worldwide Greeter tantum vecturam terrestrem ordinat."
+        },
+        {
+          "q": "Num programmata nartationis adiuvantur?",
+          "a": "Ita. Haec programmata cum consilio praevio adiuvantur."
+        },
+        {
+          "q": "Num pretia addita pro instrumentis specialibus solvenda sunt?",
+          "a": "Ita. Pro instrumentis vel necessitatibus temporis pretia addita esse possunt."
+        }
+      ]
+    },
+    "journey": {
+      "title": "Continuatio Itineris Gubernata",
+      "description1": "Worldwide Greeter praestat vecturam terrestrem continuationem aeroportus certam esse.",
+      "description2": "Vectura terrestris Worldwide Greeter cum gubernatione corporativa et normis FBO congruit.",
+      "points": ["Non celeritas, sed accuratio", "Non multitudo, sed gubernatio", "Non ostentatio, sed fides"]
+    }
+  },
+  "GroundTransportationPartners": {
+    "hero": {
+      "title": "Socii Nostri"
+    }
+  },
+  "TravelAccessories": {
+    "hero": {
+      "title": "Accessoria Viatoris"
+    },
+    "Rental": {
+      "title": "Conductio Accessoria Viatoris",
+      "subtitle": "Tutius, levatius et commodius iter facias.",
+      "description": [
+        "Iter cum pueris, sarcinis ingentibus, aut rebus specialibus saepe addit sollicitudinem ad iam occupatum iter. Worldwide Greeter facilius reddit per amplam varietatem commodorum accessoriarum conductarum aptarum necessitatibus tuis.",
+        "A sellis autocinetorum, carrucis puerorum, et portatoribus ad adaptatores itineris, instrumenta Wi-Fi portabilia, et subsidia mobilitatis, curamus ut quisque viator aditum habeat ad rectam apparatum pro iter leni. Accessoria nostra bene servata, sanitata et ad iter parata sunt, familias tranquillitate praebent et onus extra sarcinarum minuunt.",
+        "Cum Worldwide Greeter, potes frui itinere tuo dum nos curamus de singulis — iter tutius, levius et commodius pro te et caris tuis faciens."
+      ],
+      "button": "Nunc Book"
+    },
+    "features": {
+      "personalized": {
+        "title": "Servitium Personalizatum",
+        "description": "Accipe attentionem personalem ab nostro dedicated team professionalium, curantes ut auxilium et directionem quam necessarium habes recipias."
+      },
+      "time": {
+        "title": "Tempus Servans",
+        "description": "Vitae molestiam et confusionem in navigando per aeroportum vitare cum nostris consiliis et rationibus expertis, quae adiuvant ut terminales leniter et efficaciter transire possis."
+      },
+      "comfort": {
+        "title": "Commoditas et Cura",
+        "description": "Incipe adventuram tuam cum ardore et fiducia, dum terras incognitas detegis, mirabiles landscapes inspicis et memorias diuturnas creas."
+      }
+    },
+    "travel_intro_1": "Scimus momentum quodque interesse. Sive cum familia iter facis sive contra horologium curris, tempus res pretiosa est quam in longis custodiarum seriebus aut in aeroportus forma cognoscenda perdere non potes.",
+    "travel_intro_2": "Per <span class=\"font-bold text-white\">Programma Accessoriae Viatoris</span> nostrum, Worldwide Greeter transitum celerem et varia beneficia praebet quae te adiuvant ad vitandum laborem supervacaneum dum per plus quam ducentos quinquaginta aeroportus et loca in toto orbe iter facis.",
+    "DedicatedTravelAssistant": {
+      "title": "Sicut Adiutorem Itineris Dedicatum ad Digitos Habere",
+      "subtitle": "Multa servitia ad tempus servandum et tranquillitatem animi praebendam designata.",
+      "point1": {
+        "text": "Sectio Adventuum",
+        "description": "Salutatores nostri adsunt ut te sine labore ab aeroplano ad rhedarium ducant, adventum levem curantes."
+      },
+      "point2": {
+        "text": "Praeterire Series",
+        "description": "Fruitur recognitione privata pro volatibus discedentibus*, una cum ascensu praecipuo et auxilio sarcinarum."
+      },
+      "point3": {
+        "text": "Vehiculum Parvum Praesto",
+        "description": "Experire servitium vehiculi celeris quod te per terminalia ad portam aut ad sarcinas vehit."
+      },
+      "point4": {
+        "text": "Rationes Portorii",
+        "description": "Salutatores nostri te per recognitionem diplomatum et portoria citata ducent, ubi fieri potest."
+      },
+      "point5": {
+        "text": "Ratio Discessus",
+        "description": "Salutator tuus ad marginem viae exspectabit ut te per totum discessum adiuvet, a recognitione usque ad volatum."
+      },
+      "point6": {
+        "text": "Servitia Solitaria",
+        "description": "Servitia salutatoris solitaria aut cum vehiculo rhedarii reservare potes."
+      },
+      "point7": {
+        "text": "Volatus Nexi",
+        "description": "Pro volatibus nexis, salutator te ad exitum viae aeriae excipiet et ad proximum volatum ducet."
+      },
+      "point8": {
+        "text": "Servitia Gregis",
+        "description": "Sive solus sive cum magno grege iter facis, servitia nostra itineris experientiam simpliciorem reddunt."
+      },
+      "point9": {
+        "text": "Auxilium Sarcinarum",
+        "description": "Quotcumque sarcinas habes, portitores nostri eas a recognitione usque ad vehiculum tuum portabunt."
+      },
+      "footer": "Servitia et facultates pro aeroportu differre possunt. Quaeso, manipulum nexuum nostrorum ad singula petenda adi.",
+      "button": "Nunc Reserva"
+    }
+  },
+  "Arrival": {
+    "hero": { "title": "Adventus" },
+    "VIPWelcome": {
+        "title": "Gratus VIP, omni tempore",
+        "subtitle": "A porta ad vehiculum, adventum calidum et levem experire.",
+        "description": ["Worldwide Greeter praestat adventum vel profectionem sine sollicitudine. Comites nostri te excipient, sarcinas adiuvabunt, et per omnes gradus ducent."],
+        "point1": "Adhibe online et confirmationem accipe.",
+        "point2": "Notitias comitis et loci conventus accipe.",
+        "point3": "Comitatum calidum et personalem fruere.",
+        "button": "Nunc Adhibere"
+    },
+    "intro": {
+      "title": "Auxilium Adventus Ordinatum cum Claritate",
+      "subtitle": "A porta ad vehiculum, adventum levem experire.",
+      "description": [
+        "Worldwide Greeter auxilium adventus praebet pro transitione placida ab itinere aereo.",
+        "Comes designatus viatorem in loco constituto excipit et per terminale ducit.",
+        "Auxilium ad incertitudinem minuendam in aeroportibus ignotis.",
+        "Non praebemus immigrationem vel examen securitatis. Auctoritates praesunt.",
+        "Aptum exsecutivis, familiis, et senioribus."
+      ],
+      "point1": "Adhibe online et confirmationem accipe.",
+      "point2": "Notitias comitis accipe.",
+      "point3": "Comitatum personalem fruere.",
+      "button": "Nunc Adhibere"
+    },
+    "features": {
+      "personalized": { "title": "Servitium Personale", "description": "Cura individualis a turma nostra." },
+      "time": { "title": "Tempus Servans", "description": "Confusiionem vita cum consiliis nostris expertis." },
+      "comfort": { "title": "Solatium et Cura", "description": "Incipe iter cum fiducia et gaudio." }
+    },
+    "standards": {
+      "title": "Normae Servitii et Fines Operandi",
+      "description": [
+        "Servitia intra fines definitos praestantur.",
+        "Non praebemus:",
+        "Persone aeroportus et securitatis praesunt.",
+        "Secundum regulas locales et ordinem professionalem."
+      ],
+      "point1": "Examen securitatis",
+      "point2": "Celeritas officialis",
+      "point3": "Aditus volatilem",
+      "point4": "Immigratio vel telonium",
+      "button": "Adhibe Servitium Adventus"
+    }
+  },
+  "Departure": {
+    "hero": { "title": "Profectio" },
+    "intro": {
+      "title": "Auxilium Profectionis Tranquillum",
+      "subtitle": "Iter fac tutius et commodius.",
+      "description": [
+        "Worldwide Greeter viatores adiuvat ab introitu terminalis ad traditionem.",
+        "Comes ductum praebet et tempus administrat.",
+        "Valde utile in temporibus frequentibus.",
+        "Non includit check-in vel examen securitatis.",
+        "Adiuvat profectiones exsecutivas et programmata corporativa."
+      ],
+      "point1": "Adhibe online et confirmationem accipe.",
+      "point2": "Notitias comitis antea accipe.",
+      "point3": "Per terminale tranquille cum auxilio move.",
+      "button": "Nunc Adhibere"
+    },
+    "features": {
+      "personalized": { "title": "Servitium Personale", "description": "Cura individualis pro auxilio egente." },
+      "time": { "title": "Tempus Servans", "description": "Efficaciter per terminalia move." },
+      "comfort": { "title": "Solatium et Cura", "description": "Novos locos inveni et memorias fac." }
+    },
+    "travelIntro": {
+      "p1": "Scimus omne momentum interesse. Tempus res pretiosa est.",
+      "p2": "Cum auxilio profectionis, Worldwide Greeter transitum levem praebet in 450 aeroportibus."
+    },
+     "standards": {
+      "title": "Normae Servitii et Fines Operandi",
+      "description": [
+        "Fines operandi clare definiti.",
+        "Non praebemus:",
+        "Auctoritates omni tempore praesunt.",
+        "Obsequium et constantia professionalis."
+      ],
+      "point1": "Examen securitatis",
+      "point2": "Celeritas officialis",
+      "point3": "Aditus volatilem",
+      "point4": "Immigratio vel telonium",
+      "button": "Adhibe Servitium Profectionis"
+    }
+  },
+  "Connection": {
+    "hero": { "title": "Connexio" },
+    "intro": {
+      "title": "Auxilium pro Itineribus Coniunctis",
+      "subtitle": "Effugium placidum a tumultu aeroportus.",
+      "description": [
+        "Auxilium praebemus viatoribus inter volatus in eodem aeroportu.",
+        "Focus in ductu et coordinatione temporis inter terminalia.",
+        "Utile pro connexionibus brevibus vel aeroportibus ignotis.",
+        "Non administramus tesseras vel mutationes volatus.",
+        "In areis publicis secundum regulas praestatur."
+      ],
+      "point1": "Adhibe online et confirmationem accipe.",
+      "point2": "Notitias comitis accipe.",
+      "point3": "Comitatum personalem fruere.",
+      "button": "Nunc Adhibere"
+    },
+    "features": {
+      "personalized": { "title": "Servitium Personale", "description": "Cura individualis a peritis." },
+      "time": { "title": "Tempus Servans", "description": "Leve move per terminalia." },
+      "comfort": { "title": "Solatium et Cura", "description": "Incipe iter cum fiducia." }
+    },
+    "standards": {
+      "title": "Normae Servitii et Fines Operandi",
+      "description": [
+        "Fines operandi definiti.",
+        "Non praebemus:",
+        "Persone aeroportus praesunt.",
+        "Secundum regulas locales et prudentiam."
+      ],
+      "point1": "Examen securitatis",
+      "point2": "Celeritas officialis",
+      "point3": "Aditus volatilem",
+      "point4": "Immigratio vel telonium",
+      "button": "Adhibe Servitium Connexionis"
+    }
+  },
+  "contact": {
+    "hero": {
+      "title": "Contactum Nobis"
+    }
+  },
+  "privacyPolicy": {
+    "title": "Consilium de Secretis",
+    "updatedAt": "Novissime renovatum: 2025-09-01",
+
+    "intro": "Worldwide Greeter (“nos”) tuendam secretum tuum pollicetur. Hoc consilium de secretis explicat quomodo informationes personales tuas colligamus, utamur et tueamur cum nostrum locum invisitas aut officia nostra uteris.",
+
+    "sections": {
+      "whatWeCollect": "Quas informationes colligimus?",
+      "howWeUse": "Quomodo informationes collectas utimur?",
+      "doWeShare": "Num informationes tuas communicamus?",
+      "howWeProtect": "Quomodo informationes tuas tuemur?",
+      "smsConsent": "Consensus SMS",
+      "thirdParty": "Communicatio cum Tertiis",
+      "yourConsent": "Consensus tuus",
+      "changes": "Mutationes Consilii de Secretis"
+    },
+
+    "whatWeCollectTitle": "Quas informationes colligimus?",
+    "whatWeCollectDescription": "Ex te colligimus has informationes:",
+    "personalInfo": {
+      "name": "Nomen",
+      "phoneNumber": "Numerus Telephonicus",
+      "email": "Inscriptionis Electronicae",
+      "billingAddress": "Oratio Solutionis et Epistularis",
+      "paymentInfo": "Informationes Solutionis"
+    },
+    "mobileData": {
+      "description": "Etiam colligimus informationes ex machinis mobilibus ad meliorem usum:",
+      "location": "Data loci (GPS), si communicare vis"
+    },
+
+    "howWeUseTitle": "Quomodo informationes collectas utimur?",
+    "howWeUseDescription": "Informationes collectas his modis uti possumus:",
+    "howWeUse": {
+      "personalize": "Ut experientiam tuam accommodemus et necessitatibus respondeamus",
+      "improve": "Ut nostrum locum et servitium clientium emendemus",
+      "transactions": "Ut transactiones efficaciter pertractemus",
+      "emails": "Ut epistulas electronicas de renovandis et promovendis mittamus, cum consensu tuo"
+    },
+
+    "doWeShareTitle": "Num informationes tuas communicamus?",
+    "doWeShareDescription": "Non vendimus nec communicamus notitias tuas personales cum tertiis. Informationes tuae tantum ad officia praebenda et melioranda utuntur.",
+
+    "howWeProtectTitle": "Quomodo informationes tuas tuemur?",
+    "howWeProtectDescription": "Varia consilia securitatis adhibemus ut informationes tuas personales tueamur. Omnes notitiae sensibiles per SSL transmittuntur et in basi datorum persolventium cryptantur. Informationes tuae solum iis cum iure speciali patefiunt et secretum servantur.",
+
+    "smsConsentTitle": "Consensus SMS",
+    "smsConsentDescription": "Numerum telephonicum tuum praebendo, consentis accipere SMS a Worldwide Greeter de reservationibus, renovationibus et oblationibus specialibus. Non communicamus consensum SMS aut numerum telephonicum tuum cum tertiis. Potest desinere quovis tempore praecepta in SMS secutus aut servitium clientium contactus.",
+
+    "thirdPartyTitle": "Communicatio cum Tertiis",
+    "thirdPartyDescription": "Non communicamus numerum telephonicum tuum nec alias notitias personales cum tertiis ad mercaturam vel alias res. Informationes tuae interne tantum adhibentur et secreto servantur.",
+
+    "yourConsentTitle": "Consensus tuus",
+    "yourConsentDescription": "Nostro loco vel officiis utendo, consensum das huic consilio de secretis.",
+
+    "changesTitle": "Mutationes Consilii de Secretis",
+    "changesDescription": "Consilium nostrum de secretis periodicum renovare possumus. De mutationibus certiorem te faciemus novum consilium in nostro loco publicando. Continuatio usus post mutationes significat consensum tuum ad consilium renovatum."
+  },
+  "booking": {
+    "title": "Elige Genus Reservationis",
+    "departing": "Profectio",
+    "arrival": "Adventus",
+    "connecting": "Coniunctio",
+    "airport": "Aeriportus",
+    "selectAirport": "Elige tuum aeriportum",
+    "selectAirportOptions": {
+      "ATL": "Hartsfield–Jackson Atlanta International Airport (ATL)",
+      "BNA": "Nashville Intl Airport (BNA)",
+      "BOS": "Boston Logan International Airport (BOS)",
+      "BRO": "Brownsville / South Padre Island Intl Airport (BRO)",
+      "CMH": "John Glenn Columbus International Airport (CMH)",
+      "DCA": "Ronald Reagan Washington National Airport (DCA)",
+      "DEN": "Denver International Airport (DEN)",
+      "DFW": "Dallas/Fort Worth Intl Airport (DFW)",
+      "FLL": "Fort Lauderdale-Hollywood International Airport (FLL)",
+      "LAX": "Los Angeles International Airport (LAX)",
+      "MCO": "Orlando International Airport (MCO)",
+      "ONT": "Ontario Intl Airport (ONT)",
+      "ORD": "Chicago O'Hare International Airport (ORD)",
+      "PBI": "Palm Beach Intl Airport (PBI)",
+      "PDX": "Portland International Airport (PDX)",
+      "PHX": "Phoenix Sky Harbor International Airport (PHX)",
+      "PSP": "Palm Springs Intl Airport (PSP)",
+      "RNO": "Reno–Tahoe Intl Airport (RNO)",
+      "SEA": "Seattle–Tacoma Intl Airport (SEA)",
+      "SFO": "San Francisco International Airport (SFO)",
+      "SJC": "San Jose Intl Airport (SJC)",
+      "SNA": "John Wayne Airport (SNA)",
+      "STL": "St. Louis Lambert Intl Airport (STL)",
+      "YEG": "Edmonton International Airport (YEG)",
+      "YQM": "Greater Moncton Roméo LeBlanc Intl Airport (YQM)",
+      "YTZ": "Billy Bishop Toronto City Airport (YTZ)",
+      "YVR": "Vancouver International Airport (YVR)",
+      "YWG": "Winnipeg James Armstrong Richardson Intl Airport (YWG)",
+      "YYC": "Calgary International Airport (YYC)"
+    },
+    "flightType": "Genus Volatus",
+    "selectFlightType": "Elige Genus Volatus",
+    "flightTypeOptions": {
+      "domestic": "Domesticus",
+      "international": "Internationalis"
+    },
+    "flightDate": "Dies Volatus",
+    "selectFlightDate": "Elige Diem Volatus",
+    "adults": "Adultus",
+    "selectAdults": "Elige Adultos",
+    "children": "Liberi",
+    "selectChildren": "Elige Liberos",
+    "infant": "Infans",
+    "selectInfant": "Elige Infantem",
+    "bags": "Sarcinae",
+    "selectBags": "Elige Numerum Sarcinarum",
+    "pets": "Animalia Domestica",
+    "selectPets": "Elige Numerum Animalium",
+    "proceed": "Procedere",
+    "imageAlt": "Imago reservationis",
+    "validationTypeRequired": "Genus volatus requiritur",
+    "validationAirportRequired": "Aëroportus requiritur",
+    "validationFlightTypeRequired": "Genus reservationis requiritur",
+    "validationFlightDateRequired": "Dies volatus requiritur"
+  },
+  "comingSoon": {
+    "title": "Mox adveniet",
+    "subtitle": "Porta tua ad ministeria VIP aeroportus et conciergii.",
+    "backHome": "Redi ad Homepage",
+    "noticeTitle": "Reservationes Disponibiles",
+    "noticeSubtitle": "Pagina nostra nunc in progressu est, sed adhuc potes tuae reservationes per contactus infra facere:",
+    "noticeBottom": "Disponibile 24/7 pro clientibus cum reservationibus activis."
+  },
+  "login": {
+    "title": "Initium",
+    "subtitle": "Iterum bene veneris! Quaeso, tuas credenciales intra.",
+    "email": "Epistula electronica",
+    "password": "Tessera",
+    "submit": "Ingredi",
+    "forgotPassword": "Tesseram oblitus es?",
+    "emailPlaceholder": "Insere tuam epistulam electronicam",
+    "passwordPlaceholder": "Insere tuam tesseram",
+    "or": "Vel",
+    "google": "Ingredi per Google",
+    "apple": "Ingredi per Apple",
+    "validationEmailEmpty": "Epistula electronica necessaria est",
+    "validationPasswordEmpty": "Tessera necessaria est"
+  },
+  "signup": {
+    "createAccount": "Crea Rationem Tuam",
+    "title": "Titulus",
+    "titles": {
+      "mr": "Dom.",
+      "ms": "Domina",
+      "mrs": "Domina",
+      "dr": "Dr."
+    },
+    "selectTitle": "Selige",
+    "firstName": "Praenomen",
+    "lastName": "Nomen",
+    "email": "Epistula",
+    "emailPlaceholder": "Inserere inscriptionem tuam electronica",
+    "phone": "Numerus Telephonicus",
+    "password": "Clavis",
+    "confirmPassword": "Confirma Clavem",
+    "submit": "Crea Rationem",
+    "or": "Aut",
+    "google": "Crea Rationem cum Google",
+    "apple": "Crea Rationem cum Apple",
+    "success": "Registratio perfecta!",
+    "passwordRules": {
+      "length": "Saltem 8 characteres",
+      "uppercase": "Continet litteram maiusculam",
+      "specialChar": "Continet characterem speciale",
+      "number": "Continet numerum",
+      "warning": "Clavis non satisfacit omnibus criteriis necessitatis infra."
+    },
+    "validation": {
+      "validationFirstName": "Praenomen requiritur",
+      "validationLastName": "Nomen requiritur",
+      "validationEmail": "Epistula requiritur",
+      "validationPassword": "Clavis requiritur",
+      "validationConfirmPassword": "Confirmatio clavem requiritur",
+      "validationPasswordsMatch": "Claves non concordant",
+      "validationPhoneFormat": "Numerus telephonicus debet esse forma valida"
+    }
+  },
+  "bookingStep2": {
+    "departingFlightInfo": "Informationes de volatu discessus",
+    "connectingFlightInfo": "Informationes de volatu conexo",
+    "arrivalFlightInfo": "Informationes de volatu adventus",
+    "flightNo": "Numerus volatus",
+    "airline": "Societas aeria",
+    "date": "Dies volatus",
+    "time": "Hora volatus",
+    "flight": "Volatus",
+    "passenger": "Vector",
+    "checkout": "Solutio",
+    "haveDriver": "Habesne aurigam te ad aeroportum deducentem?",
+    "yes": "Ita",
+    "no": "Non",
+    "companyName": "Nomen societatis",
+    "confirmNumber": "Numerus confirmationis",
+    "driverName": "Nomen aurigae",
+    "contactDetails": "Singula contactus",
+    "back": "Retro",
+    "proceed": "Procedere",
+    "selectDriverOption": "Habere aurigam",
+    "validationRequired": "Hoc campus requiritur"
+  },
+  "bookingStep3": {
+    "passengerDetails": "Singula vectoris",
+    "primaryPassenger": "Vector principalis (persona contactus)",
+    "confirmationNumber": "PNR/Numerus confirmationis societatis aeriae",
+    "confirmationNumberPlaceholder": "Numerum tuum insere",
+    "title": "Titulus",
+    "selectTitle": "Elige titulum",
+    "firstName": "Praenomen",
+    "firstNamePlaceholder": "Praenomen insere",
+    "lastName": "Nomen",
+    "lastNamePlaceholder": "Nomen insere",
+    "gender": "Sexus",
+    "male": "Masculus",
+    "female": "Femina",
+    "selectGender": "Sexum elige",
+    "age": "Aetas",
+    "selectAge": "Aetatem elige",
+    "language": "Lingua",
+    "selectLanguage": "Linguam elige",
+    "email": "Inscripto electronico",
+    "emailPlaceholder": "Inscriptionem tuam insere",
+    "phone": "Numerus telephonicus",
+    "phonePlaceholder": "+39 - 123-456-789",
+    "note": "Nota",
+    "enterNote": "Notam tuam insere",
+    "smsConsent": "Assentior nuntios SMS de mea reservatione accipere.",
+    "back": "Retro",
+    "proceed": "Procedere",
+    "validationRequired": "Hoc campus requiritur",
+    "onlyPhoneChars": "Sola numeri, +, - et spatia licita sunt"
+  },
+  "bookingStep4": {
+    "bookInformation": "Informationes reservationis",
+    "pnr": "PNR/Numerus confirmationis societatis aeriae",
+    "title": "Titulus",
+    "fullName": "Nomen plenum",
+    "email": "Inscripto",
+    "phone": "Numerus telephonicus",
+    "gender": "Sexus",
+    "cancellationPolicyTitle": "Consilium de cancellatione",
+    "cancellationPolicyText": "Apud Worldwide Greeter intellegimus consilia subito mutari posse. Ideo consilium nostrum de cancellatione ita dispositum est ut flexibilitatem et tranquillitatem mentis tibi praebeat. Potes tuam reservationem mutare vel delere sine ullis sumptibus usque ad 12 horas ante horam constitutam.",
+    "summary": "Summarium",
+    "reservationDetails": "Singula reservationis",
+    "reservationType": "Typus reservationis",
+    "airport": "Aeroportus",
+    "flightType": "Typus volatus",
+    "flightDate": "Dies volatus",
+    "adults": "Adultis",
+    "children": "Pueri",
+    "infant": "Infans",
+    "bags": "Sarcinae",
+    "pets": "Animalia domestica",
+    "departureFlightInformation": "Informationes de volatu discessus",
+    "flightNo": "Numerus volatus",
+    "airline": "Societas aeria",
+    "flightTime": "Hora volatus",
+    "hasDriverQuestion": "Habesne aurigam te ad aeroportum deducentem?",
+    "yes": "Ita",
+    "no": "Non",
+    "companyName": "Nomen societatis",
+    "confirmNumber": "Numerus confirmationis",
+    "driverName": "Nomen aurigae",
+    "contactDetails": "Singula contactus",
+    "priceDetails": "Singula pretii",
+    "serviceAmount": "Summa servitii",
+    "taxFees": "Tributa et sumptus",
+    "total": "Totum",
+    "termsPrefix": "Hic cliccando, assentior Worldwide Greeter",
+    "terms": "Termini et condiciones",
+    "privacy": "Consilium secretum",
+    "and": "et",
+    "acceptTermsRequired": "Quaeso accipe Terminos et Conditiones ut procedas.",
+    "processing": "In processu...",
+    "pay": "Solvere reservationem"
+  },
+  "downloadTitle": "App Mobile Nostram Depone",
+  "downloadDesc": "Facile est itinera reservare, mutare, aut removere dum in via es. Puta hoc esse securitatem animi in manu tua.",
+  "conciergeApplication": {
+    "hero": {
+      "title": "Ut Concierge Registrare"
+    }
+  },
+  "careers": {
+    "hero": {
+      "title": "Cursus Honoris apud Worldwide Greeter"
+    }
+  },
+  "CurbsideCoordination": {
+    "hero": {
+      "title": "Servitium Coordinationis ad Crepidinem"
+    },
+    "info1": {
+      "title": "Transitus Ordinati a Terminali ad Vehiculum",
+      "description": [
+        "Worldwide Greeter auxilium ad crepidinem praebet ut transitus leves et opportune inter terminalia et aditus ad vecturam terrestrem foveantur.",
+        "Servitia nostra ad crepidinem designata sunt ad incertitudinem, frequentiam, et motum supervacaneum minuendum, servata claritate, prudentia, et ordine operativo. Coordinatio secundum rationes aditus aeroportus et normas operandi terrestres praestatur."
+      ],
+      "button": "Nunc Adhibere"
+    },
+    "info2": {
+      "title": "Coordinatio ad Crepidinem Structa",
+      "description": [
+        "Auxilium ad crepidinem in puncto transitus inter exitum vel introitum terminalis et areas aditus vehiculorum versatur.",
+        "Greeter designatus adiuvat in:",
+        "Haec ratio structa praestat ut itinerantes, sarcinae, et vehicula congruant, moras et confusionem in locis frequentibus minuendo."
+      ],
+      "point1": "Claritas locorum ascensus vel descensus probatorum",
+      "point2": "Consensus temporis inter parationem itinerantis et adventum vehiculi",
+      "point3": "Continuitas inter auxilia aeroportus et vecturam terrestrem"
+    },
+    "info3": {
+      "title": "Aditus Crepidinis, Regulae Aeroportus, et Fluxus Sarcinarum",
+      "description": [
+        "Areae aditus ad crepidinem aeroportus sub regulis certis, finibus temporis, et rationibus coercitionis operantur. Ad multas supervacaneas vel repositionem vehiculi novissimo tempore vitandam, Worldwide Greeter actus ad crepidinem cum regulis aeroportus et rationibus probatis coordinat.",
+        "Ubi licet, greeters sarcinas personales per terminalia publica et areas terrestres comitari possunt ut fluxus levis ab exitu terminalis ad vehiculum foveatur. Haec coordinatio in tempore et claritate loci versatur potius quam in servitiis moliendi sarcinas ordinatis.",
+        "Gubernando tempus, fluxum sarcinarum, et parationem vehiculi, Worldwide Greeter moliendi laborem et incommoda supervacanea minuit. Exitus est experientia ad crepidinem tranquilla quae regulas aeroportus observat."
+      ],
+      "button": "Nunc Adhibere"
+    },
+    "info4": {
+      "title": "Auxilium ad Crepidinem pro Adventu et Profectione",
+      "description": [
+        "Auxilium ad crepidinem tam migrantibus quam adventantibus praeberi potest.",
+        "Pro adventantibus, servitium coordinationem ab exitu terminalis usque ad aditum vehiculi adiuvat.",
+        "Pro migrantibus, coordinationem introitus in terminale et transitionem levem a vehiculo ad aeroportum adiuvat.",
+        "Hoc servitium una cum Auxilio Adventus, Auxilio Profectionis, et Vectura Terrestri Ordinata praestari solet."
+      ]
+    },
+    "info5": {
+      "title": "Sarcinae et Res Personales",
+      "description": [
+        "Worldwide Greeter coordinationem sarcinarum personalium per areas publicas adiuvat ut continuitas ad crepidinem servetur.",
+        "Ubi licet:",
+        "Worldwide Greeter non substituit portitores aeroportus vel servitia sarcinarum ordinata."
+      ],
+      "point1": "Greeters in levi ductione et comitatu sarcinarum personalium adiuvare possunt",
+      "point2": "Auxilium tantum in terminalibus publicis et areis terrestribus probatis praebetur",
+      "point3": "Sarcinae permagnae vel instrumenta specialia antea nuntiari debent"
+    },
+    "info6": {
+      "title": "Vigilantia Technologia Fulta",
+      "description": [
+        "Worldwide Greeter suggestum technologicum proprium administrat quod coordinationem in tempore reali adiuvat.",
+        "Per applicationem Worldwide Greeter, itinerantes et adiutores nuntios recentes accipere et statum coordinationis per GPS sequi possunt.",
+        "Technologia vigilantiam auget, sed coordinatio humana praecipua manet."
+      ]
+    },
+    "info7": {
+      "title": "Emptio, Obsequium, et Finis Operandi",
+      "description": [
+        "Worldwide Greeter ut provisor supplementarius auxilii et coordinationis aeroportus operatur.",
+        "Non praebemus nec substituimus:",
+        "Omnia servitia ad crepidinem intra areas publicas probatas praestantur, secundum regulas aeroportus et normas provisorum vecturae.",
+        "Persona auctorizata aeroportus, securitatis, et vecturae omni tempore praestat. Hic finis definitus emptionem et obsequium legum adiuvat."
+      ],
+      "point1": "Potestatem aeroportus vel munera operativa",
+      "point2": "Servitia societatum volandi",
+      "point3": "Examen securitatis aut celeritatem officialem",
+      "point4": "Aditum volatilem (Airside)",
+      "point5": "Rationes immigrationis vel telonii",
+      "point6": "Servitia portitorum vel moliendi sarcinas ordinata"
+    },
+    "steps": {
+      "step1": {
+        "title": "Servitium tuum in Interreti Adhibe",
+        "description": "Elige aeroportum, terminale, et servitia quae tibi opus sunt. Ratio nostra facilis processum celerem praestat."
+      },
+      "step2": {
+        "title": "Confirmatio Instantanea",
+        "description": "Postquam adhibuisti, nuntium confirmationis accipies cum omnibus singulis et notitiis de comite tuo."
+      },
+      "step3": {
+        "title": "Inveni Comitem Tuum",
+        "description": "Die itineris, comes tuus te in loco constituto excipiet. Ex eo tempore, omnia curabit — a registratione usque ad sarcinas."
+      },
+      "step4": {
+        "title": "Itinere Leve Fruere",
+        "description": "Sive in taberna VIP quiescis, sive per immigrationem celeriter transis, iter experiere quod est tam efficax quam luxuriosum."
+      }
+    },
+    "journey": {
+      "title": "Punctum Transitus Tranquillum",
+      "description1": "Worldwide Greeter adest ut claritatem et coordinationem in tempore angustissimo itineris afferat.",
+      "description2": "Coordinatio ad crepidinem Worldwide Greeter cum gubernatione corporativa et regulis aeroportus congruit",
+      "points": ["Non celeritas, sed tempus", "Non visibilitas, sed potestas", "Non frequentia, sed continuitas."]
+    }
+  },
+  "CorporateTravel": {
+    "hero": {
+      "title": "Iter Corporativum et Negotii"
+    },
+    "airportAssistance": {
+      "title": "Auxilium Aeroportus Ordinatum pro Programmatis Itineris Corporativi",
+      "subtitle": "Translationes leves, etiam in brevibus moris",
+      "description": [
+        "Worldwide Greeter servitia perita occursus et auxilii in aeroportu ac vecturam terrestrem ordinatam praebet, ad necessitates itineris corporativi accommodata.",
+        "Servitia nostra duces itinerantes, programmata itineris societatum, et itinera directa adiuvant cum claritate, prudentia, et consilio operativo. Quodque officium praestatur ut exspectationibus gubernationis corporativae, recognitionis emptionum, et normis servitii gradus ducum satisfaciat."
+      ],
+      "button": "Nunc Adhibere"
+    },
+    "procurementCompliance": {
+      "title": "Pro Emptione et Obsequio Designatum",
+      "description": [
+        "Worldwide Greeter ut supplementarium, non-operativum auxilii aeroportus provisor operatur, cum finibus servitii clare definitis.",
+        "Forma servitii nostri structa est ad adiuvandum :",
+        "Non substituimus operarios aeroplanorum, personas aeroportus, servitia securitatis, auctoritates consuetudinum vel immigrationis, aut provisores vecturae licentiatos. Personae auctorizatae aeroportus, aeroplani, FBO, securitatis, et vecturae omni tempore potestatem retinent.",
+        "Haec claritas servitii praestationem praedictibilem adiuvat et processus approbationis internae simplificat."
+      ],
+      "point1": "Aestimatio emptionis et inductio venditorum",
+      "point2": "Necessitates obsequii et administrationis periculi",
+      "point3": "Constans servitii exsecutio per loca"
+    },
+    "travelManagement": {
+      "title": "Integritio cum Programmatis Administrationis Itineris",
+      "description": [
+        "Worldwide Greeter sine ulla difficultate cum locis itineris directis et operibus societatum administrationis itineris iungitur.",
+        "Servitia nostra congruunt cum :",
+        "In constantia, fide, et perspicuitate laboramus sine ulla difficultate operativa addita aut processibus itineris statutis perturbatis."
+      ],
+      "point1": "Politicae itineris corporativi",
+      "point2": "Itinera directa et regulae programmatis",
+      "point3": "Ordinatio societatis administrationis itineris",
+      "point4": "Structurae vecturae terrestris"
+    },
+    "executiveSupport": {
+      "title": "Auxilium Ducum et Subsidium Officii",
+      "description": [
+        "Worldwide Greeter designatus est ad adiuvandos adiutores ducum, principes officialium, et officia executiva quae necessitates itineris complexas administrant.",
+        "Servitia nostra praebent :",
+        "Hoc sinit adiutores ducum potestatem et vigilantiam retinere, dum onus administrativum cum logistica aeroportus coniunctum minuitur."
+      ],
+      "point1": "Auxilium aeroportus ordinatum per adventum, profectionem, coniunctionem, crepidinem, et vecturam terrestrem",
+      "point2": "Perspicuitas et communicatio in tempore reali",
+      "point3": "Exsecutio praedictibilis pro itineribus tempori subiectis"
+    },
+    "executiveBusinessSupport": {
+      "title": "Auxilium Ducum et Itinerantium Negotii",
+      "description": [
+        "Worldwide Greeter itinera negotii per omnes gradus praecipuos itineris adiuvat.",
+        "Servitia designata sunt ad difficultates minuendas, accurationem temporis meliorem faciendam, et continuitatem per omnem experientiam aeroportus praestandam. Auxilium cum prudentia et aequo animo datur, sinit itinerantes in negotiis potius quam in navigatione aeroportus versari.",
+        "Hoc servitium praecipue utile est pro :"
+      ],
+      "point1": "Itinere ducum exsecutivorum",
+      "point2": "Congressionibus cum clientibus",
+      "point3": "Itineribus multi-partitis sive internationalibus",
+      "point4": "Aeroportibus ignotis aut frequentissimis"
+    },
+    "technologyOversight": {
+      "title": "Vigilantia Technologia Fulta",
+      "description": [
+        "Worldwide Greeter suggestum technologicum proprium administrat, quod coordinationem, communicationem, et perspicuitatem in tempore reali adiuvat.",
+        "Per applicationem Worldwide Greeter, greges emptionis, rectores itineris, et adiutores ducum possunt :",
+        "Technologia perspicuitatem et fiduciam auget, dum secundas partes agit post servitium personale in loco praestitum."
+      ],
+      "point1": "Nuntios recentes de servitio accipere",
+      "point2": "Directe cum auxilio in loco communicare",
+      "point3": "Itinera multi-partita sive internationalia",
+      "point4": "Tempus et locum per visibilitatem GPS observare"
+    },
+    "governanceAlignment": {
+      "title": "Gubernatio et Ordinatio Operativa",
+      "description": [
+        "Worldwide Greeter intra fines operativas clare definitas operatur.",
+        "Non praebemus :",
+        "Personae auctorizatae aeroportus, aeroplani, FBO, securitatis, et vecturae omni tempore potestatem retinent.",
+        "Omnia servitia secundum praecepta loci, rationes operandi aeroportus, et postulata sponsoris praestantur, ut obsequium, prudentia, et constantia perita serventur."
+      ],
+      "point1": "Examen securitatis",
+      "point2": "Expeditio transitus",
+      "point3": "Aditus ad partem volatilem",
+      "point4": "Processus immigrationis vel consuetudinum"
+    },
+    "travelerProfiles": {
+      "title": "Normae Constantes inter Genera Itinerantium",
+      "description1": "Quamvis ad itinera corporativa et ducum designatus sit, Worldwide Greeter eandem normam peritam omnibus itinerantibus sub programmatis societatum praebet.",
+      "description2": "Hoc duces, operarios, clientes visitantes, greges operis, et familiares sub itineribus a societate paratis comprehendit, necnon studiosos aut seniores itinerantes cum programmatis itineris corporativis vel institutionalibus coniunctos."
+    },
+    "trustedPartner": {
+      "title": "Socius Fidatissimus pro Itinere Corporativo",
+      "description1": "Worldwide Greeter adest ad itinera corporativa cum disciplina, claritate, et ordinatione perita adiuvanda.",
+      "description2": "Non in multitudine, sed in fide laboramus.",
+      "description3": "Auxilium aeroportus et ordinatio vecturae terrestris Worldwide Greeter cum normis emptionis, necessitatibus obsequii, et exspectationibus itineris ducum congruunt.",
+      "points": ["Non celeritas, sed potestas.", "Non visibilitas, sed constantia."]
+    }
+  }
+}

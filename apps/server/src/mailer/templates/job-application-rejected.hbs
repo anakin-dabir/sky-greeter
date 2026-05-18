@@ -1,0 +1,110 @@
+<html>
+  <head>
+    <style>
+      body, html {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        color: #333333;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid rgba(128, 128, 128, 0.3);
+      }
+
+      .header {
+        background-color: #00090db2;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .content {
+        padding: 24px;
+        text-align: left;
+      }
+
+      .content h1 {
+        font-size: 22px;
+        margin-bottom: 12px;
+        color: #333333;
+      }
+
+      .content p {
+        font-size: 15px;
+        color: #666666;
+        margin: 10px 0;
+        line-height: 1.6;
+      }
+
+      .notice {
+        background-color: #fff6ed;
+        border: 1px solid #f5c2a6;
+        padding: 12px 14px;
+        border-radius: 6px;
+        font-size: 14px;
+        color: #8a3b12;
+        margin: 16px 0;
+      }
+
+      .footer {
+        font-size: 13px;
+        color: #999999;
+        text-align: center;
+        padding: 18px;
+        border-top: 1px solid #eeeeee;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="header">
+        <img
+          src="https://assets.worldwidegreeter.com/logo/logo-light-bg-v2.svg"
+          alt="Worldwide Greeter"
+          width="150"
+        />
+      </div>
+
+      <div class="content">
+        <h1>Application Update</h1>
+
+        <p>Hello <strong>{{fullName}}</strong>,</p>
+
+        <p>
+          Thank you for your interest in the
+          <strong>{{jobTitle}}</strong> position at Worldwide Greeter.
+        </p>
+
+        <p>
+          After careful review, we’re unable to proceed with your application
+          at this time.
+        </p>
+
+        {{#if rejectionReason}}
+        <div class="notice">
+          <strong>Reason:</strong> {{rejectionReason}}
+        </div>
+        {{/if}}
+
+        <p>
+          We appreciate the time you took to apply and encourage you to
+          consider future opportunities with us.
+        </p>
+      </div>
+
+      <div class="footer">
+        <p>
+          © Worldwide Greeter Team<br />
+          This is an automated message. Please do not reply.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

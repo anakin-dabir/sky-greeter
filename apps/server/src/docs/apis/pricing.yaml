@@ -1,0 +1,262 @@
+pricingCalculatorPolicy:
+  get:
+    tags: [Pricing]
+    summary: Get active pricing policy (public)
+    description: Returns the currently active pricing policy configuration. No authentication required.
+    responses:
+      "200":
+        description: Active pricing policy
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data: { type: object }
+
+  put:
+    tags: [Pricing Admin]
+    summary: Upsert active pricing policy (SUPER_ADMIN)
+    description: Creates or fully replaces the active pricing policy.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { type: object }
+    responses:
+      "200":
+        description: Policy upserted
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+
+pricingCalculatorQuote:
+  post:
+    tags: [Pricing]
+    summary: Calculate pricing quote
+    description: Returns a price estimate based on airport, package, travelers, and add-ons.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER, CONCIERGE, SUPER_ADMIN]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [packageTier]
+            properties:
+              airport:
+                type: object
+                properties:
+                  code: { type: string, example: "JFK" }
+                  tier: { type: string, example: "TIER_1" }
+              packageTier: { type: string, enum: [SILVER, GOLD, PLATINUM] }
+              travelers:
+                type: object
+                properties:
+                  adults: { type: integer, example: 2 }
+                  children: { type: integer, example: 1 }
+              addOns:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    key: { type: string }
+                    quantity: { type: integer }
+              schedule:
+                type: object
+                properties:
+                  serviceDateTime: { type: string, format: date-time }
+                  bookingDateTime: { type: string, format: date-time }
+                  isPeakWindow: { type: boolean }
+    responses:
+      "200":
+        description: Quote calculated
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data: { type: object }
+
+pricingCalculatorPayout:
+  post:
+    tags: [Pricing]
+    summary: Calculate payout quote
+    description: Returns a concierge payout estimate for a given booking configuration.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [CUSTOMER, CONCIERGE, SUPER_ADMIN]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { type: object }
+    responses:
+      "200":
+        description: Payout quote calculated
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data: { type: object }
+
+pricingPolicySection:
+  patch:
+    tags: [Pricing Admin]
+    summary: Update a pricing policy section (SUPER_ADMIN)
+    description: |
+      Partial update of a named pricing policy section.
+      Supported sections: airport-tiers, base-packages, add-ons, dynamic-rules, cancellation, payouts.
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - name: section
+        in: path
+        required: true
+        schema:
+          type: string
+          enum: [airport-tiers, base-packages, add-ons, dynamic-rules, cancellation, payouts]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { type: object }
+    responses:
+      "200":
+        description: Section updated
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+      "400":
+        description: Unknown section
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+pricingRoot:
+  get:
+    tags: [Pricing Admin]
+    summary: List all pricing configs (SUPER_ADMIN)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    responses:
+      "200":
+        description: Pricing list
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data:
+                  type: array
+                  items: { type: object }
+
+  post:
+    tags: [Pricing Admin]
+    summary: Create pricing config (SUPER_ADMIN)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { type: object }
+    responses:
+      "200":
+        description: Created
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+
+pricingActive:
+  get:
+    tags: [Pricing]
+    summary: Get active pricing (public)
+    description: Returns the currently active pricing configuration. No authentication required.
+    responses:
+      "200":
+        description: Active pricing
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data: { type: object }
+
+pricingById:
+  get:
+    tags: [Pricing]
+    summary: Get pricing by id
+    security:
+      - bearerAuth: []
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    responses:
+      "200":
+        description: Pricing config
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                message: { type: string }
+                data: { type: object }
+
+  patch:
+    tags: [Pricing Admin]
+    summary: Update pricing config (SUPER_ADMIN)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { type: object }
+    responses:
+      "200":
+        description: Updated
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse
+
+  delete:
+    tags: [Pricing Admin]
+    summary: Delete pricing config (SUPER_ADMIN)
+    security:
+      - bearerAuth: []
+    x-accessRoles: [SUPER_ADMIN]
+    parameters:
+      - $ref: ../schemas/schemas.yaml#/PathMongoId
+    responses:
+      "200":
+        description: Deleted
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SuccessResponse

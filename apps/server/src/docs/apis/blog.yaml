@@ -1,0 +1,69 @@
+blogPublicList:
+  get:
+    tags: [Blog]
+    summary: List public blog posts
+    description: Paginated website blog feed. Returns published posts only.
+    parameters:
+      - name: search
+        in: query
+        required: false
+        schema: { type: string }
+        example: "airport"
+      - name: tag
+        in: query
+        required: false
+        schema: { type: string }
+        example: "Travel Tips"
+      - name: page
+        in: query
+        required: false
+        schema: { type: integer, minimum: 1, default: 1 }
+      - name: limit
+        in: query
+        required: false
+        schema: { type: integer, minimum: 1, maximum: 100, default: 9 }
+    responses:
+      "200":
+        description: Blog posts fetched
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/BlogPublicListResponse }
+
+blogRecentList:
+  get:
+    tags: [Blog]
+    summary: List recent public blog posts
+    description: Returns the most recent published posts, prioritizing featured posts.
+    parameters:
+      - name: limit
+        in: query
+        required: false
+        schema: { type: integer, minimum: 1, maximum: 12, default: 3 }
+    responses:
+      "200":
+        description: Recent blog posts fetched
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/BlogRecentPostsResponse }
+
+blogPublicGet:
+  get:
+    tags: [Blog]
+    summary: Get a public blog post by slug
+    parameters:
+      - name: slug
+        in: path
+        required: true
+        schema: { type: string }
+        example: "5-tips-for-a-stress-free-airport-journey"
+    responses:
+      "200":
+        description: Blog post fetched
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/BlogPublicGetResponse }
+      "404":
+        description: Blog post not found
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }

@@ -1,0 +1,43 @@
+serviceGetPrice:
+  get:
+    tags: [Service]
+    summary: Get service price by serviceType and number of adults
+    description: >
+      Returns the computed price for a given service (by id) and number of adults.
+      Requires authentication.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: serviceType
+        in: path
+        required: true
+        description: Service id (Mongo ObjectId string).
+        schema:
+          type: string
+          pattern: "^[a-fA-F0-9]{24}$"
+        example: "65b3a2d3f1c2a9e4b7c1d0aa"
+      - name: noOfAdults
+        in: path
+        required: true
+        description: Number of adults (min 1).
+        schema:
+          type: integer
+          minimum: 1
+        example: 2
+    responses:
+      "200":
+        description: Price fetched successfully
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/ServicePriceResponse
+      "400":
+        description: Validation error
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }

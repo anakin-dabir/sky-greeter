@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@ui/*": ["../../packages/ui/src/*"],
+      "@config": ["../../packages/config/index"]
+    }
+  },
+  "include": ["src", "../../packages", "../admin-dashboard/src/components/ServicePopularity.jsx", "../admin-dashboard/src/components/Leaderboard.jsx", "../admin-dashboard/src/components/AirportLeaderboard.jsx", "../server/src/pipelines", "../server/src/utils/uploadToR2.js"]
+}

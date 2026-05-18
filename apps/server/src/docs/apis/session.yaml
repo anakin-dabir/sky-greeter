@@ -1,0 +1,44 @@
+sessionList:
+  get:
+    tags: [Session]
+    summary: List my active sessions
+    description: >
+      Returns active sessions (exp > now). The backend also adds an `isActive` flag
+      for the current session via pipeline and excludes the `user` field.
+      Uses numeric pagination unless overridden by query (factory default).
+    security:
+      - bearerAuth: []
+    responses:
+      "200":
+        description: Active sessions list (with optional pagination meta if you later enable it)
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SessionListResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
+
+sessionEndAll:
+  post:
+    tags: [Session]
+    summary: End all other active sessions
+    description: >
+      Ends all active sessions for the authenticated user except the current session
+      (sets exp=1). Useful for "Log out of all devices".
+    security:
+      - bearerAuth: []
+    responses:
+      "200":
+        description: Sessions ended successfully
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/schemas.yaml#/SessionEndAllResponse
+      "401":
+        description: Unauthorized
+        content:
+          application/json:
+            schema: { $ref: ../schemas/schemas.yaml#/ErrorResponse }
